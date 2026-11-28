@@ -10,7 +10,8 @@ Sign-in settings apply to the Users.au project. Test each enabled path with a re
 | Passwordless and passkeys | Enable email verification codes and passkeys according to the project's policy. Test code delivery, passkey enrollment, and the fallback available on a new device. |
 | Social login | Configure the providers you want to offer and register the provider callback on your Users.au project domain. Test first sign-in and existing-account linking. |
 | Multi-factor authentication | Configure the additional verification step separately from the initial sign-in method. Two codes delivered to the same mailbox still depend on the same mailbox. |
-| Registration and recovery | Check who can register, what users must verify, and how they recover access. Exercise each flow from an unauthenticated browser. |
+| Email code after password | Choose whether a correct password, or a Facebook or Microsoft sign-in, also needs the code sent to the account's email: off, on a new browser (the browser is remembered for 30 days and asked again after a password change), or every time. New browsers is the default. Accounts with an authenticator app, and projects that require multi-factor authentication, use that step instead; the email code does not count as a second factor. |
+| Registration and recovery | Check who can register and how they recover access. A new account is created only after the code sent to its email address is entered. Exercise each flow from an unauthenticated browser. |
 | CAPTCHA | Configure the provider and the actions it protects. Test it on the project domain before requiring it. |
 
 ## Sessions and account access
