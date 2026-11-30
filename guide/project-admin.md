@@ -4,13 +4,15 @@ Sign-in settings apply to the Users.au project. Test each enabled path with a re
 
 ## Sign-in and account access
 
+The page follows the order people sign in. **What people will see** beside it lists every way in as a row of steps, with the default first, and updates as you change settings. Nothing changes for users until you save; the save step tells you whether any active account would be locked out or must set something up first.
+
 | Area | What to configure |
 | --- | --- |
-| Login flow | Choose whether people enter their identifier and password together or enter their identifier first. Check which passwordless and passkey options are compatible with the selected flow. |
-| Passwordless and passkeys | Enable email verification codes and passkeys according to the project's policy. Test code delivery, passkey enrollment, and the fallback available on a new device. |
-| Social login | Configure the providers you want to offer and register the provider callback on your Users.au project domain. Test first sign-in and existing-account linking. |
-| Multi-factor authentication | Configure the additional verification step separately from the initial sign-in method. Two codes delivered to the same mailbox still depend on the same mailbox. |
-| Registration and recovery | Check who can register, what users must verify, and how they recover access. Exercise each flow from an unauthenticated browser. |
+| Who can get in | Whether new people can create an account, and the first screen: email first (recommended), or email and password together. |
+| How people prove it's them | Turn password, email code, passkey and third-party accounts on or off, and choose the default people see after their email. Configure the providers you offer and register the provider callback on your Users.au project domain. A switch that can't change under the current settings says why. |
+| Is a password enough on its own | **Basic**: the password is enough. **New browsers also need an email code** (recommended, the default): the browser is then remembered for 30 days and asked again after a password change. **Every sign-in needs an email code**. **Strict**: an authenticator app or passkey every time, or passkey only; email-code sign-in is turned off. The email code also follows Facebook and Microsoft sign-in, because they don't confirm email addresses. Accounts with an authenticator app use it instead of the email code. The email code is not a second factor: two codes to the same mailbox still depend on that mailbox. Only Strict counts as multi-factor authentication. |
+| After sign-in | Whether to suggest adding a passkey, and how often. |
+| Registration and recovery | Check who can register and how they recover access. A new account is created only after the code sent to its email address is entered. Exercise each flow from an unauthenticated browser. |
 | CAPTCHA | Configure the provider and the actions it protects. Test it on the project domain before requiring it. |
 
 ## Sessions and account access
