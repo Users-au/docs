@@ -11,6 +11,7 @@ Read the discovery document at your project's sign-in origin, for example `https
 | UserInfo | `GET /api/user` |
 | Pushed Authorization Request (PAR) | `POST /oauth/par` |
 | Start branded account or logout navigation | `POST /oauth/context` |
+| [Sign out](#sign-out) of Users.au | `GET /logout` |
 
 For request and response details of every endpoint, see the [API reference](api-reference.md).
 
@@ -29,9 +30,40 @@ A confidential authorization-code client with PAR enabled can post its request f
 
 Supported integrations can send a trusted context with an application name, optional brand assets and home, support or sign-out URLs. Resolve these from verified backend configuration. Use a fresh purpose-bound `/oauth/context` request when opening hosted account management or signing out. The supplied context controls appearance and navigation. Your application checks membership and permissions on its own backend.
 
+## Sign out {#sign-out}
+
+Users.au keeps its own session for the project in the browser, separate from your application's session. If your sign-out ends only the application session, the next **Sign in** finds the Users.au session still active and returns straight away with the same account. The person cannot switch accounts. Every integration has to end both sessions.
+
+When a person signs out of your application:
+
+1. Accept sign-out only as a CSRF-protected POST.
+2. End the application session: sign the user out, invalidate the session, issue a new CSRF token and discard stored tokens.
+3. Send the browser to the project's `/logout` with the page to return to:
+
+   ```text
+   https://identity.example.com/logout?continue=https%3A%2F%2Fapp.example.com%2F
+   ```
+
+   Use a top-level navigation, such as a redirect. Do not use `fetch` or a frame: the request has to carry the browser's Users.au session. Users.au ends its session and redirects to `continue`.
+
+Users.au follows `continue` only when it matches one of these addresses exactly, including any trailing slash:
+
+- a path on the Users.au origin, such as `/login`;
+- the project's default website address, return address after direct sign-in, or return address after sign-out;
+- a redirect URI registered on an active OAuth client of the project.
+
+Otherwise Users.au sends the person to the project's return address after sign-out, or to its sign-in page when none is set. The discovery document does not list an `end_session_endpoint`, so build the URL from the issuer. A confidential client with PAR can open a branded sign-out with an [`/oauth/context`](api-reference.md#context) request for `purpose=logout`; its `links.logout_url` sets the return address.
+
+Sign-out can also start at Users.au. When a person signs out from the hosted account page, Users.au sends them to the project's **Return address after sign-out**: by default, the website address followed by `/logout`. That address has to end the application session too and show a signed-out page. It must not send the browser back to Users.au `/logout`, or the two redirects would loop.
+
+The Laravel Client, Laravel Starter Kit, Frontend Client and Next.js Starter Kit already sign out of Users.au. With [Laravel Socialite](../integrations/socialite-provider.md) or another OIDC client, add these steps yourself.
+
+To check it, sign in, sign out, then select **Sign in** again. Users.au must show its sign-in page instead of returning with the previous account. Sign in with a second account and confirm the application shows that account.
+
 ## Troubleshoot the flow
 
 - **Before login** — check the project host, Client ID, allowed scope and exact redirect URI.
 - **On callback** — check the browser kept the initiating session, that state and PKCE match, and that the code was exchanged once.
 - **On ID token validation** — check the `openid` scope, the issuer's signing key, token audience and nonce.
 - **On UserInfo** — use an access token issued by the same project and check the scopes granted to the app.
+- **After sign-out** — if **Sign in** returns at once with the previous account, the application ended only its own session. Send the browser to `/logout` as described in [Sign out](#sign-out).

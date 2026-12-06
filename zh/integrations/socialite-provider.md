@@ -10,6 +10,21 @@ composer require users-au/socialite-provider
 2. 按当前 Laravel 版本的说明登记 `SocialiteWasCalled` 事件监听器。
 3. 通过 `Socialite::driver('usersau')->redirect()` 发起登录。在回调中调用 `Socialite::driver('usersau')->user()`，验证 state 并获取资料。
 4. 通过签发方和用户主体标识关联本地账户。建立会话前，检查应用的成员资格与权限。
+5. 退出时同时退出应用和 Users.au。Socialite 不处理这一步；缺少它时，下次登录会直接带着同一个账户返回。见[退出登录](../guide/oauth-oidc.md#sign-out)。
+
+```php
+Route::post('/logout', function (Request $request) {
+    Auth::logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return redirect()->away(config('services.usersau.host').'/logout?'.http_build_query([
+        'continue' => url('/'),
+    ]));
+})->name('logout');
+```
+
+`continue` 必须与项目中保存的某个返回地址或已登记的回调地址完全一致。
 
 Provider 2 将标准 `sub` 用作 Socialite ID，将 `picture` 映射为头像，并通过 `getRaw()` 提供已授权的声明。可选声明可能缺失。Client Secret 应保存在后端。
 

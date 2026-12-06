@@ -10,6 +10,21 @@ composer require users-au/socialite-provider
 2. Register the provider's `SocialiteWasCalled` listener using the instructions for your Laravel version.
 3. Start sign-in with `Socialite::driver('usersau')->redirect()`. Use `Socialite::driver('usersau')->user()` from your callback to obtain the profile with state validation.
 4. Link to a local account by the issuer and provider subject. Apply local membership and permissions before opening a session.
+5. Sign out of Users.au as well as your application. Socialite does not do this, and without it the next sign-in returns with the same account. See [Sign out](../guide/oauth-oidc.md#sign-out).
+
+```php
+Route::post('/logout', function (Request $request) {
+    Auth::logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return redirect()->away(config('services.usersau.host').'/logout?'.http_build_query([
+        'continue' => url('/'),
+    ]));
+})->name('logout');
+```
+
+`continue` has to match a return address saved in the project, or a registered redirect URI, exactly.
 
 Provider 2 uses the standard `sub` as the Socialite ID, maps the avatar from `picture` and exposes granted claims through `getRaw()`. Optional claims can be absent. Keep the client secret on the server.
 
