@@ -14,6 +14,6 @@ Users.au hosts sign-in and account management for your project. Your application
 
 - Test a successful sign-in, a cancelled sign-in and a rejected callback.
 - Test membership and role checks in your application after sign-in. Use the provider issuer and subject together to identify the account.
-- Check logout in both the application and the hosted account. Test the return link separately from the OAuth callback.
+- Check [sign-out](oauth-oidc.md#sign-out) in both directions. After signing out of the application, **Sign in** must show the Users.au sign-in page, so the person can switch accounts. Signing out from the hosted account page must end the application session too. Test the return address separately from the OAuth callback.
 - For browser clients, configure the application origin for cross-origin token and UserInfo calls. Compare the scheme, hostname and port when diagnosing a failure.
 - Test the [project sign-in and recovery settings](project-admin.md) with a separate browser session.

@@ -14,6 +14,7 @@ Every project has its own origin, for example `https://identity.example.com`. Al
 | [`/api/interface-preferences`](#preferences) | GET, PATCH | Bearer access token | Language, time zone and theme |
 | [`/oauth/par`](#par) | POST | Client credentials (Basic) | Pushed authorization request |
 | [`/oauth/context`](#context) | POST | Client credentials (Basic) | Branded account or sign-out navigation |
+| [`/logout`](#logout) | GET | User session (browser) | End the Users.au session |
 
 ## Conventions
 
@@ -348,6 +349,21 @@ Authentication, client policy, response (`201` with `request_uri` and `expires_i
 - `/logout?client_id=<client-id>&request_uri=<request_uri>` for `purpose=logout`.
 
 The reference works once and only for its purpose; it cannot be used at `/oauth/authorize`. Guests are asked to sign in first and then return to their account page. Create a new context each time you open account management or sign out. The branded context stays active for one hour.
+
+## Sign out {#logout}
+
+```http
+GET /logout?continue=<return-url>
+```
+
+Ends the person's Users.au session in this browser, then redirects. Open it as a top-level browser navigation after your application has ended its own session. See [Sign out](oauth-oidc.md#sign-out) for the full flow.
+
+| Parameter | Notes |
+| --- | --- |
+| `continue` | Optional. The page to return to. Followed only when it exactly matches a path on the project origin, one of the project's return addresses, or a registered redirect URI of an active OAuth client. |
+| `client_id`, `request_uri` | For a branded sign-out created with [`/oauth/context`](#context). |
+
+Without an allowed `continue`, Users.au redirects to the project's return address after sign-out, or shows its sign-in page when none is set. The discovery document does not list this endpoint.
 
 ## Errors at a glance
 

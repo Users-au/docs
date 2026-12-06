@@ -14,6 +14,7 @@ Users.au 项目公开 HTTP 端点的参考。登录流程的叙述说明见 [OAu
 | [`/api/interface-preferences`](#preferences) | GET、PATCH | Bearer Access Token | 语言、时区和主题 |
 | [`/oauth/par`](#par) | POST | 客户端凭据（Basic） | 推送授权请求 |
 | [`/oauth/context`](#context) | POST | 客户端凭据（Basic） | 带品牌信息的账户管理或退出导航 |
+| [`/logout`](#logout) | GET | 用户会话（浏览器） | 结束 Users.au 会话 |
 
 ## 通用约定
 
@@ -348,6 +349,21 @@ Content-Type: application/x-www-form-urlencoded
 - `purpose=logout`：`/logout?client_id=<client-id>&request_uri=<request_uri>`。
 
 该引用只能使用一次，并且只适用于对应的用途，不能用于 `/oauth/authorize`。访客会先被要求登录，再回到账户页面。每次打开账户管理或退出登录都应新建一个 context。带品牌信息的上下文保持一小时有效。
+
+## 退出登录 {#logout}
+
+```http
+GET /logout?continue=<return-url>
+```
+
+结束该浏览器中的 Users.au 会话，然后跳转。应用先结束自己的会话，再以顶层页面跳转打开此地址。完整流程见[退出登录](oauth-oidc.md#sign-out)。
+
+| 参数 | 说明 |
+| --- | --- |
+| `continue` | 可选，退出后返回的页面。只有与项目源地址上的路径、项目的返回地址之一，或未撤销 OAuth 客户端已登记的回调地址完全一致时才会跳转。 |
+| `client_id`、`request_uri` | 用于通过 [`/oauth/context`](#context) 创建的带品牌信息的退出流程。 |
+
+`continue` 不符合要求或未提供时，Users.au 跳转到项目的退出登录后返回地址；没有设置时显示登录页。Discovery 文档中不列出此端点。
 
 ## 常见错误
 
