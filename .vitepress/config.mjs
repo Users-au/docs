@@ -41,6 +41,8 @@ function navigation(prefix, labels, website) {
         items: [
           { text: labels.integrate, link: `${prefix}/integrations/` },
           { text: 'Frontend Client', link: `${prefix}/integrations/frontend-client` },
+          { text: 'iOS SDK', link: `${prefix}/integrations/ios-client` },
+          { text: 'Android SDK', link: `${prefix}/integrations/android-client` },
           { text: 'Laravel Client', link: `${prefix}/integrations/laravel-client` },
           { text: 'Laravel Socialite', link: `${prefix}/integrations/socialite-provider` },
           { text: 'Laravel Starter Kit', link: `${prefix}/integrations/laravel-starter-kit` },
