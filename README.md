@@ -4,6 +4,8 @@ English and Simplified Chinese documentation for the Users.au identity platform.
 
 - [English documentation](https://docs.users.au/)
 - [简体中文文档](https://docs.users.au/zh/)
+- iOS SDK — [English](integrations/ios-client.md) · [简体中文](zh/integrations/ios-client.md) · [Source](https://github.com/Users-au/ios-client)
+- Android SDK — [English](integrations/android-client.md) · [简体中文](zh/integrations/android-client.md) · [Source](https://github.com/Users-au/android-client)
 - Synology DSM with OpenID Connect — [English](integrations/synology-dsm.md) · [简体中文](zh/integrations/synology-dsm.md)
 
 ## Development

@@ -3,6 +3,8 @@
 | Application | Guide | What it provides |
 | --- | --- | --- |
 | Vanilla JavaScript or TypeScript, Vue 3, React, browser-based Next.js | [Frontend Client](frontend-client.md) | Browser sign-in with authorization code and PKCE. |
+| Native iOS app | [iOS SDK](ios-client.md) | Hosted sign-in with Swift and the system authentication sheet. |
+| Native Android app | [Android SDK](android-client.md) | Hosted sign-in with Kotlin and browser Custom Tabs. |
 | An existing Laravel application | [Laravel Client](laravel-client.md) | Routes, configuration, migrations and local account integration. |
 | An existing Laravel app with custom authentication controllers | [Laravel Socialite](socialite-provider.md) | A Users.au OAuth provider for Socialite. |
 | A new Laravel application | [Laravel Starter Kit](laravel-starter-kit.md) | An example app with a login page and an authenticated dashboard. |
