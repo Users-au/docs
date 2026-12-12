@@ -52,6 +52,9 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
     concurrency: docs-production
     environment:
       name: production
@@ -67,13 +70,16 @@ jobs:
         with:
           name: docs-site
           path: site
+      - name: Authenticate Vercel with GitHub OIDC
+        uses: vercel/authenticate-cli-action@1d60c0e74a487523ecfe0345df7d8045e187d70a # v1.0.0
+        with:
+          team: ${{ vars.VERCEL_ORG_ID }}
+          policy: ${{ vars.VERCEL_OIDC_POLICY_ID }}
       - name: Deploy the checked site
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           : "${VERCEL_ORG_ID:?Set VERCEL_ORG_ID in the production environment}"
           : "${VERCEL_PROJECT_ID:?Set VERCEL_PROJECT_ID in the production environment}"
-          : "${VERCEL_TOKEN:?Set VERCEL_TOKEN in the production environment}"
+          : "${VERCEL_TOKEN:?Vercel OIDC authentication must provide VERCEL_TOKEN}"
 
           remote_main="$(git ls-remote origin refs/heads/main | cut -f1)"
           if [[ "$remote_main" != "$GITHUB_SHA" ]]; then
