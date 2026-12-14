@@ -2,6 +2,14 @@
 
 Use the Next.js Starter Kit for server-side sign-in with NextAuth v4. It includes a dashboard, an option to restrict access to selected Users.au accounts, and an example Vercel deployment.
 
+## Try the live demo
+
+Open the [Starter sign-in demo](https://usersau-nextjs-starter.vercel.app/auth/login?callbackUrl=%2Fdashboard). Choose **Redirect sign-in** to sign in on the hosted Users.au page and continue to the dashboard. To try **Modal sign-in**, edit the sample note and open the modal. Finish authorization inside the dialog to return to the same draft.
+
+The modal uses an OAuth application explicitly approved by Users.au for its registered origin. It requires a browser that supports partitioned cookies for cross-site frames. For an approved direct OAuth client, set `USERSAU_PAR_ENABLED=false` and `USERSAU_EMBEDDED_LOGIN_ENABLED=true` in the Starter deployment. Both flows use the registered callback and S256 PKCE, and the server exchanges the authorization code.
+
+## Set up the Starter Kit
+
 ```sh
 git clone https://github.com/Users-au/nextjs-starter-kit.git
 cd nextjs-starter-kit

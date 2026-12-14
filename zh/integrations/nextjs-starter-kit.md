@@ -2,6 +2,14 @@
 
 使用 Next.js Starter Kit 与 NextAuth v4 在服务端完成登录。模板包含登录后控制台、仅允许选定 Users.au 账户访问的选项，以及 Vercel 部署示例。
 
+## 试用在线演示
+
+打开 [Starter 登录演示](https://usersau-nextjs-starter.vercel.app/auth/login?callbackUrl=%2Fdashboard)。选择 **Redirect sign-in**，在 Users.au 托管页面登录后进入控制台。体验 **Modal sign-in** 时，先编辑示例便笺，再打开弹层。在弹层内完成授权后，就能继续编辑原来的草稿。
+
+弹层使用一个已经 Users.au 批准、允许从登记来源嵌入登录的 OAuth 应用。浏览器需要支持跨站框架的分区 Cookie。若你的直连 OAuth 客户端已获批准，在 Starter 的部署环境设置 `USERSAU_PAR_ENABLED=false` 和 `USERSAU_EMBEDDED_LOGIN_ENABLED=true`。两种方式都使用已登记的回调地址和 S256 PKCE，由服务端交换授权码。
+
+## 配置 Starter Kit
+
 ```sh
 git clone https://github.com/Users-au/nextjs-starter-kit.git
 cd nextjs-starter-kit
