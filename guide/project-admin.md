@@ -21,6 +21,20 @@ The project session timeout is configured in minutes. It controls the hosted Use
 
 In the user admin area you can manage accounts and inspect sign-in activity. Use [Profile collection](profiles-preferences.md) to choose which optional identity fields to collect and which ones administrators control.
 
+## Set up a custom sign-in domain {#custom-sign-in-domain}
+
+1. In **Settings → Custom Domain**, add the hostname you want people to use for sign-in, such as `auth.example.com`.
+2. If the domain shows **Not active yet**, select **Finish setup**. Add the DNS record shown there at your domain provider. Users.au checks the record, sets up HTTPS, and checks that the domain opens correctly. Return to the domain list to check the status.
+3. When the domain is **Verified**, select **Manage → Use as primary domain** if you want to make it your main sign-in address. Use **Copy for website manager** to share the current and new addresses with the person who manages your site, and coordinate the change with them.
+
+### Update the connected website
+
+In the website's Users.au settings, change the sign-in address to the new one, for example `https://auth.example.com`. Common field names are `USERSAU_HOST`, **Issuer**, or **Base URL**. If the website configures OAuth endpoints separately, use the new address for discovery, authorization, token exchange and UserInfo. Open **Integration → OAuth Management** in Users.au and view the app's configuration for the current URLs. Reload or redeploy the website if it needs that to pick up configuration changes.
+
+If your application uses the OIDC issuer as part of its account key, have the website developer map the new issuer to the existing accounts before switching.
+
+Start a fresh sign-in from the website and confirm you can return to it after signing in. If the website keeps sending you back to sign in, check which Users.au address the website opens first. An authorization request sent to the old domain can land on the new domain's sign-in page, where the browser has a separate session. Update the website's Users.au address and try again. If the website's own address and callback path stay the same, keep its registered callback URL.
+
 ## Appearance and return links
 
 Set project branding and test the hosted sign-in and account pages. Use the same project origin for discovery, token exchange and UserInfo. Confirm all registered callbacks and passkey enrolment when changing domains.
