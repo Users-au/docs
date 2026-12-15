@@ -8,6 +8,12 @@
 
 弹层使用一个已经 Users.au 批准、允许从登记来源嵌入登录的 OAuth 应用。浏览器需要支持跨站框架的分区 Cookie。若你的直连 OAuth 客户端已获批准，在 Starter 的部署环境设置 `USERSAU_PAR_ENABLED=false` 和 `USERSAU_EMBEDDED_LOGIN_ENABLED=true`。两种方式都使用已登记的回调地址和 S256 PKCE，由服务端交换授权码。
 
+### Safari 登录弹窗白屏
+
+打开 Safari 的 Web Inspector，进入 **网络（Network）** 面板，然后重新打开弹窗。找到 iframe 发往 Users.au `/oauth/authorize` 的首次请求。如果返回 `403`，检查请求头 `Referer` 是否携带已登记的应用源地址，包括协议和非默认端口。Users.au 用这个请求头核对嵌入式登录是从哪个应用打开的。
+
+如果缺少 `Referer`，先把 iframe 的 `referrerpolicy` 设为 `strict-origin`，并将 `src` 设为授权网址，再把 iframe 插入页面。如果父页面使用 `same-origin` 来源策略，而应用在插入 iframe 之后才修改 `src`，Safari 可能会省略这个请求头。重新打开弹窗，确认请求携带应用源地址，且登录表单正常显示。如果请求头已携带正确的源地址但仍返回 `403`，请核对已批准的应用源地址、OAuth 客户端和完整的回调地址。排查期间可以通过 **Redirect sign-in** 继续登录。 [iframe 来源策略](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/iframe#referrerpolicy)
+
 ## 配置 Starter Kit
 
 ```sh

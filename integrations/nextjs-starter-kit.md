@@ -8,6 +8,12 @@ Open the [Starter sign-in demo](https://usersau-nextjs-starter.vercel.app/auth/l
 
 The modal uses an OAuth application explicitly approved by Users.au for its registered origin. It requires a browser that supports partitioned cookies for cross-site frames. For an approved direct OAuth client, set `USERSAU_PAR_ENABLED=false` and `USERSAU_EMBEDDED_LOGIN_ENABLED=true` in the Starter deployment. Both flows use the registered callback and S256 PKCE, and the server exchanges the authorization code.
 
+### Blank sign-in dialog in Safari
+
+In Safari Web Inspector, open **Network** and reopen the dialog. Inspect the iframe’s first request to Users.au’s `/oauth/authorize`. If it returns `403`, check that the `Referer` request header contains the application’s registered origin, including the scheme and any non-default port. Users.au uses this header to check where the embedded sign-in was opened.
+
+If `Referer` is missing, set the iframe’s `referrerpolicy` to `strict-origin` and set its `src` to the authorization URL before inserting the iframe into the page. Safari can omit the header when a page with a `same-origin` referrer policy changes the `src` of an iframe already in the page. Reopen the dialog and check that the request sends the origin and the sign-in form appears. If the header is present and the request still returns `403`, verify the approved origin, OAuth client and exact callback URL. Use **Redirect sign-in** to continue while you diagnose the embedded flow. [Iframe referrer policy](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#referrerpolicy)
+
 ## Set up the Starter Kit
 
 ```sh
