@@ -9,6 +9,8 @@ description: "Choose a Users.au SDK, starter kit or guide for JavaScript, Vue, R
 | Vanilla JavaScript or TypeScript, Vue 3, React, browser-based Next.js | [Frontend Client](frontend-client.md) | Browser sign-in with authorization code and PKCE. |
 | Native iOS app | [iOS SDK](ios-client.md) | Hosted sign-in with Swift and the system authentication sheet. |
 | Native Android app | [Android SDK](android-client.md) | Hosted sign-in with Kotlin and browser Custom Tabs. |
+| Try an iOS example | [iOS Starter Kit](ios-client.md#run-the-starter-kit) | SwiftUI example with project setup, sign-in and session controls. |
+| Try an Android example | [Android Starter Kit](android-client.md#run-the-starter-kit) | Jetpack Compose example with project setup, sign-in and session controls. |
 | An existing Laravel application | [Laravel Client](laravel-client.md) | Routes, configuration, migrations and local account integration. |
 | An existing Laravel app with custom authentication controllers | [Laravel Socialite](socialite-provider.md) | A Users.au OAuth provider for Socialite. |
 | A new Laravel application | [Laravel Starter Kit](laravel-starter-kit.md) | An example app with a login page and an authenticated dashboard. |
