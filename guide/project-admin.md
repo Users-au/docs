@@ -19,7 +19,7 @@ The page follows the order people sign in. **What people will see** beside it li
 
 The project session timeout is configured in minutes. It controls the hosted Users.au session. The connected application's session has its own settings. OAuth token lifetimes are set per application under **Token security** in **Integration → OAuth Management**; see [token lifetimes](api-reference.md#token-lifetimes). Test what happens when the hosted session expires while an application session is still open.
 
-In the user admin area you can manage accounts and inspect sign-in activity. Use [Profile collection](profiles-preferences.md) to choose which optional identity fields to collect and which ones administrators control.
+In the user admin area you can manage accounts and inspect sign-in activity. Sign-in activity is kept for one year, then deleted. Use [Profile collection](profiles-preferences.md) to choose which optional identity fields to collect and which ones administrators control.
 
 ## Set up a custom sign-in domain {#custom-sign-in-domain}
 
