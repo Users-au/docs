@@ -1,3 +1,7 @@
+---
+description: "用 users-au/laravel-client 为已有 Laravel 应用接入 Users.au 托管登录。"
+---
+
 # Laravel Client
 
 通过 `users-au/laravel-client` 为已有 Laravel 应用接入托管登录。安装前查看所选版本支持的 PHP 与 Laravel 版本。

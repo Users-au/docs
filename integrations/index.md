@@ -1,3 +1,7 @@
+---
+description: "Choose a Users.au SDK, starter kit or guide for JavaScript, Vue, React, Next.js, iOS, Android, Laravel, Socialite or Synology DSM."
+---
+
 # Choose an integration
 
 | Application | Guide | What it provides |

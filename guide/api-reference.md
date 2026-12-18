@@ -1,3 +1,7 @@
+---
+description: "Reference for the Users.au HTTP endpoints: discovery, JWKS, authorize, token, UserInfo, preferences, PAR, context, logout and the User Management API."
+---
+
 # API reference
 
 Reference for the public HTTP endpoints of a Users.au project. For the sign-in flow in narrative form, read [OAuth 2.0 and OpenID Connect](oauth-oidc.md). For claims and scopes, read [Profiles and interface preferences](profiles-preferences.md).
@@ -9,7 +13,8 @@ Every project has its own origin, for example `https://identity.example.com`. Al
 | [`/.well-known/openid-configuration`](#discovery) | GET | None | OIDC discovery document |
 | [`/.well-known/jwks.json`](#jwks) | GET | None | ID token signing key |
 | [`/oauth/authorize`](#authorize) | GET | User session (browser) | Start authorization |
-| [`/oauth/token`](#token) | POST | Client credentials | Exchange a code, refresh a token |
+| [`/oauth/token`](#token) | POST | Client credentials | Exchange a code, refresh a token, or issue a server application token |
+| [`/api/management/v1/users`](#user-management) and subpaths | GET, PATCH, POST | Server application Bearer token | List, edit, block and invite users |
 | [`/api/user`](#userinfo) | GET | Bearer access token | UserInfo |
 | [`/api/interface-preferences`](#preferences) | GET, PATCH | Bearer access token | Language, time zone and theme |
 | [`/oauth/par`](#par) | POST | Client credentials (Basic) | Pushed authorization request |
@@ -107,6 +112,10 @@ No user session. Authenticate the client with HTTP Basic (`client_secret_basic`)
 
 Each refresh token works once. A successful refresh returns a new access token and a new refresh token, and revokes the old ones: store the new refresh token and discard the old one. Requesting a scope that the original grant did not include fails with `invalid_scope`. Refreshing cannot add permissions. After you change the scopes your application requests, start a new authorization to obtain a grant with the new scopes.
 
+### Client credentials
+
+Server applications obtain an access token with `grant_type=client_credentials` and an explicit `scope`. See [User management](#user-management) for setup and an example request.
+
 ### Errors
 
 Failed requests return an OAuth 2.0 error object with `error` and `error_description`, and often a `hint`.
@@ -115,7 +124,7 @@ Failed requests return an OAuth 2.0 error object with `error` and `error_descrip
 | --- | --- | --- |
 | 400 | `invalid_grant` | The code was already used or is expired or revoked, the PKCE `code_verifier` does not match, or the refresh token is invalid, revoked or already used. |
 | 400 | `invalid_request` | A parameter is missing or invalid, including a `redirect_uri` that differs from the one used for authorization. |
-| 400 | `invalid_scope` | A refresh request asked for a scope the original grant did not include. |
+| 400 | `invalid_scope` | The original grant or server application does not have the requested scope. |
 | 400 | `unsupported_grant_type` | Unknown `grant_type`. |
 | 401 | `invalid_client` | Wrong Client ID or secret. |
 
@@ -133,7 +142,7 @@ Failed requests return an OAuth 2.0 error object with `error` and `error_descrip
 
 ### Token lifetimes {#token-lifetimes}
 
-`expires_in` is in seconds. Lifetimes depend on the application's **Token security** setting in **Integration → OAuth Management**:
+`expires_in` is in seconds. Lifetimes depend on the application's **Token security** setting in **Connected applications (OAuth)**:
 
 | Setting | Access token | Refresh token | PKCE |
 | --- | --- | --- | --- |
@@ -142,7 +151,7 @@ Failed requests return an OAuth 2.0 error object with `error` and `error_descrip
 
 Legacy applications keep their lifetimes until an administrator turns on current token security; the change applies to tokens issued after that, including the next refresh. Read `expires_in` from the response instead of hard-coding the lifetime, and treat any `401` from a resource endpoint as the cue to refresh or sign in again. Before switching an application, check that it refreshes the access token when a request returns `401`.
 
-`id_token` is present when the granted scopes include `openid` and either the authorization request carried a `nonce`, or ID tokens are enabled for the application in **Integration → OAuth Management**. Without both a `nonce` and that setting, the response has no `id_token`; send a `nonce` with every OIDC sign-in. The ID token is returned again when a refresh token is exchanged for an application that has ID tokens enabled.
+`id_token` is present when the granted scopes include `openid` and either the authorization request carried a `nonce`, or ID tokens are enabled for the application in **Connected applications (OAuth)**. Without both a `nonce` and that setting, the response has no `id_token`; send a `nonce` with every OIDC sign-in. The ID token is returned again when a refresh token is exchanged for an application that has ID tokens enabled.
 
 ### ID token
 
@@ -252,7 +261,7 @@ Send only the fields you want to change. Returns the new snapshot. The request n
 
 ## Pushed authorization request (PAR) {#par}
 
-A confidential client can send its authorization request from a trusted backend and give the browser only a short-lived reference. It is available to confidential authorization-code clients whose **Pushed Authorization Requests (PAR)** switch is enabled in **Integration → OAuth Management**.
+A confidential client can send its authorization request from a trusted backend and give the browser only a short-lived reference. It is available to confidential authorization-code clients whose **Pushed Authorization Requests (PAR)** switch is enabled in **Connected applications (OAuth)**.
 
 ```http
 POST /oauth/par
@@ -364,6 +373,88 @@ Ends the person's Users.au session in this browser, then redirects. Open it as a
 | `client_id`, `request_uri` | For a branded sign-out created with [`/oauth/context`](#context). |
 
 Without an allowed `continue`, Users.au redirects to the project's return address after sign-out, or shows its sign-in page when none is set. The discovery document does not list this endpoint.
+
+## User management {#user-management}
+
+Use the User Management API from your server to manage end users in a single Users.au project. The Project Owner can open **Connected applications (OAuth)**, create an application of type **Server application**, and copy its Client ID and secret during setup. Then open that application and enable each permission it needs under **User management permissions**. New server applications start with no permissions. Store the secret and access tokens on your server.
+
+Send a form-encoded token request to your project's `/oauth/token`, with a space-separated list of the permissions you need.
+
+```sh
+curl --fail-with-body "$USERSAU_ORIGIN/oauth/token" \
+  --user "$USERSAU_CLIENT_ID:$USERSAU_CLIENT_SECRET" \
+  --data 'grant_type=client_credentials' \
+  --data-urlencode 'scope=users:read users:invite'
+```
+
+The response contains `access_token`, `token_type` (`Bearer`) and `expires_in` (seconds). Request a new token with the same grant when it expires. The token endpoint returns `400 invalid_scope` if a requested permission has not been granted. Changing an application's permissions or resetting its secret revokes its existing access tokens. Use your project's origin for both the token request and the API calls.
+
+| Method and path | Permission | Success |
+| --- | --- | --- |
+| `GET /api/management/v1/users` | `users:read` | `200` with the first or next page |
+| `GET /api/management/v1/users/{id}` | `users:read` | `200` with one user in `data` |
+| `PATCH /api/management/v1/users/{id}` | `users:write` | `204` |
+| `POST /api/management/v1/users/{id}/block` | `users:block` | `204` |
+| `POST /api/management/v1/users/{id}/unblock` | `users:block` | `204` |
+| `POST /api/management/v1/users` | `users:invite` | `201` with User ID and invitation status |
+| `POST /api/management/v1/users/{id}/invitations` | `users:invite` | `200` with invitation status |
+
+### List and edit users
+
+```sh
+curl --fail-with-body "$USERSAU_ORIGIN/api/management/v1/users?limit=50&status=active" \
+  --header "Authorization: Bearer $USERSAU_ACCESS_TOKEN" \
+  --header 'Accept: application/json'
+```
+
+The list returns `data` and `next_cursor`. Send the returned value as `cursor` with the same filters to fetch the next page. `next_cursor` is `null` at the end. Users are ordered by ascending ID.
+
+| Query parameter | Meaning |
+| --- | --- |
+| `limit` | Page size from 1 to 100. Defaults to 50. |
+| `search` | Search by name or email, or supply an exact User ID. |
+| `status` | `active`, `blocked`, `verified` or `unverified`. Omit it to include all statuses. |
+| `cursor` | The opaque `next_cursor` from the previous page. |
+
+For example, `GET /api/management/v1/users/42` returns:
+
+```json
+{
+  "data": {
+    "id": "42",
+    "name": "Sam Lee",
+    "email": "sam@example.com",
+    "email_verified": true,
+    "blocked_at": null,
+    "created_at": "2026-12-18T00:00:00+00:00"
+  }
+}
+```
+
+The string `id` matches the user's OIDC `sub` on the same project. To edit a user, send JSON containing the fields you want to change. `name` and `email` are editable. Changing the email clears its verification status. To edit optional profile fields, send them in a `profile` object using the names in [Profiles and interface preferences](profiles-preferences.md). The project must allow admins to edit each supplied field.
+
+Blocking a user prevents sign-in across the project and revokes the user's Users.au sessions and tokens. Handle any sessions stored by your own application separately. Unblocking allows the user to sign in again.
+
+### Create and invite a user
+
+Send JSON with `name` and `email` to `POST /api/management/v1/users`. Users.au creates an unverified account and sends a first sign-in invitation using the project's sign-in settings. If the project requires a password and the invitation cannot let the user choose one, supply `password` and `password_confirmation`, or update your project's sign-in settings before inviting users.
+
+```json
+{"id":"42","invitation_status":"invitation_sent"}
+```
+
+A `201` means the account was created. Check `invitation_status` for the delivery outcome. If sending fails, keep the returned ID and retry through `POST /api/management/v1/users/{id}/invitations`. Creating another user with the same email returns `422`. Invitation sends are rate-limited.
+
+| Status | Meaning |
+| --- | --- |
+| `invitation_sent` | The mail provider accepted the invitation. |
+| `invitation_blocked` | The account is blocked. Resend returns `409`. |
+| `invitation_throttled` | An invitation was sent or attempted recently. Resend returns `429`. |
+| `invitation_failed` | Users.au could not send the invitation. Resend returns `502`. |
+
+### Management API errors
+
+A missing, expired or revoked token, or a token issued to another application type, returns `401`. A token without the endpoint's required scope returns `403 insufficient_scope`. A user ID that does not exist in the project returns `404`. Invalid fields return `422` with field messages in `errors`. A request above the API limits returns `429`. Management API responses carry `Cache-Control: no-store`.
 
 ## Errors at a glance
 

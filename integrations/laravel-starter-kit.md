@@ -1,3 +1,7 @@
+---
+description: "Start a new Laravel application with Users.au sign-in, Blade views and an authenticated dashboard."
+---
+
 # Laravel Starter Kit
 
 Start a Laravel application with hosted Users.au sign-in, Blade views and an authenticated dashboard. Install the PHP, Composer and Node.js versions listed by the repository.

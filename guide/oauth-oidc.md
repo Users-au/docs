@@ -1,3 +1,7 @@
+---
+description: "Sign people in with Users.au using OAuth 2.0 and OpenID Connect: discovery, authorization code with PKCE, ID tokens, UserInfo, PAR and sign-out."
+---
+
 # OAuth 2.0 and OpenID Connect
 
 Read the discovery document at your project's sign-in origin, for example `https://identity.example.com/.well-known/openid-configuration`. Use its issuer and endpoint URLs for the same project.
@@ -7,7 +11,7 @@ Read the discovery document at your project's sign-in origin, for example `https
 | Discovery | `GET /.well-known/openid-configuration` |
 | Signing keys (JWKS) | `GET /.well-known/jwks.json` |
 | Authorize | `GET /oauth/authorize` |
-| Exchange code or refresh tokens | `POST /oauth/token` |
+| Exchange code, refresh tokens, or issue a [server application](server-user-management.md) token | `POST /oauth/token` |
 | UserInfo | `GET /api/user` |
 | Pushed Authorization Request (PAR) | `POST /oauth/par` |
 | Start branded account or logout navigation | `POST /oauth/context` |
@@ -59,6 +63,10 @@ Sign-out can also start at Users.au. When a person signs out from the hosted acc
 The Laravel Client, Laravel Starter Kit, Frontend Client and Next.js Starter Kit already sign out of Users.au. With [Laravel Socialite](../integrations/socialite-provider.md) or another OIDC client, add these steps yourself.
 
 To check it, sign in, sign out, then select **Sign in** again. Users.au must show its sign-in page instead of returning with the previous account. Sign in with a second account and confirm the application shows that account.
+
+## Server applications {#server-applications}
+
+A backend that manages users instead of signing them in uses a **Server application** and the client credentials grant. Its token represents the application, not a person, and is used with the User Management API. See [Manage users from your server](server-user-management.md).
 
 ## Troubleshoot the flow
 

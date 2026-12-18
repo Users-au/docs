@@ -1,3 +1,7 @@
+---
+description: "Users.au HTTP 端点参考：Discovery、JWKS、授权、Token、UserInfo、偏好、PAR、上下文、退出登录和 User Management API。"
+---
+
 # API 参考
 
 Users.au 项目公开 HTTP 端点的参考。登录流程的叙述说明见 [OAuth 2.0 与 OpenID Connect](oauth-oidc.md)，声明和 scope 见[资料与界面偏好](profiles-preferences.md)。
@@ -9,7 +13,8 @@ Users.au 项目公开 HTTP 端点的参考。登录流程的叙述说明见 [OAu
 | [`/.well-known/openid-configuration`](#discovery) | GET | 无 | OIDC Discovery 文档 |
 | [`/.well-known/jwks.json`](#jwks) | GET | 无 | ID Token 签名公钥 |
 | [`/oauth/authorize`](#authorize) | GET | 用户会话（浏览器） | 发起授权 |
-| [`/oauth/token`](#token) | POST | 客户端凭据 | 交换授权码、刷新 Token |
+| [`/oauth/token`](#token) | POST | 客户端凭据 | 交换授权码、刷新令牌或签发服务端应用令牌 |
+| [`/api/management/v1/users`](#user-management) 及其子路径 | GET、PATCH、POST | 服务端应用的 Bearer 令牌 | 列出、编辑、封禁和邀请用户 |
 | [`/api/user`](#userinfo) | GET | Bearer Access Token | UserInfo |
 | [`/api/interface-preferences`](#preferences) | GET、PATCH | Bearer Access Token | 语言、时区和主题 |
 | [`/oauth/par`](#par) | POST | 客户端凭据（Basic） | 推送授权请求 |
@@ -107,6 +112,10 @@ Content-Type: application/x-www-form-urlencoded
 
 每个 Refresh Token 只能使用一次。刷新成功会返回新的 Access Token 和新的 Refresh Token，并使旧的失效：请保存新的 Refresh Token，丢弃旧的。请求原授权中没有的 scope 会返回 `invalid_scope`。刷新无法增加权限。修改应用请求的 scope 后，需重新发起授权以获得带新 scope 的授权。
 
+### 客户端凭据授权
+
+服务端应用使用 `grant_type=client_credentials` 和明确的 `scope` 获取访问令牌。配置步骤和请求示例见[用户管理](#user-management)。
+
 ### 错误
 
 失败的请求返回 OAuth 2.0 错误对象，含 `error` 和 `error_description`，通常还有 `hint`。
@@ -115,7 +124,7 @@ Content-Type: application/x-www-form-urlencoded
 | --- | --- | --- |
 | 400 | `invalid_grant` | 授权码已使用、已过期或已撤销，PKCE `code_verifier` 不匹配，或 Refresh Token 无效、已撤销或已使用过。 |
 | 400 | `invalid_request` | 参数缺失或无效，包括 `redirect_uri` 与授权时使用的不一致。 |
-| 400 | `invalid_scope` | 刷新时请求了原授权中没有的 scope。 |
+| 400 | `invalid_scope` | 原授权或服务端应用没有所请求的权限。 |
 | 400 | `unsupported_grant_type` | `grant_type` 未知。 |
 | 401 | `invalid_client` | Client ID 或密钥错误。 |
 
@@ -133,7 +142,7 @@ Content-Type: application/x-www-form-urlencoded
 
 ### Token 有效期 {#token-lifetimes}
 
-`expires_in` 的单位是秒。有效期取决于应用在 **Integration → OAuth Management** 中的 **Token security（令牌安全）** 设置：
+`expires_in` 的单位是秒。有效期取决于应用在 **应用接入（OAuth）** 中的 **Token security（令牌安全）** 设置：
 
 | 设置 | Access Token | Refresh Token | PKCE |
 | --- | --- | --- | --- |
@@ -142,7 +151,7 @@ Content-Type: application/x-www-form-urlencoded
 
 旧版应用会保持原有效期，直到管理员开启当前令牌安全设置；切换后签发的 Token（包括下一次刷新）使用新有效期。请从响应中读取 `expires_in`，不要硬编码有效期；资源端点返回 `401` 时，刷新 Token 或重新登录。切换应用前，请确认它在请求返回 `401` 时会刷新 Access Token。
 
-获准的 scope 包含 `openid`，并且授权请求带有 `nonce`，或在 **Integration → OAuth Management** 中为该应用启用了 ID Token 时，才会返回 `id_token`。如果既没有 `nonce` 也没有启用该设置，响应中就没有 `id_token`，因此每次 OIDC 登录都应发送 `nonce`。对已启用 ID Token 的应用，用 Refresh Token 换取新 Token 时也会再次返回 ID Token。
+获准的 scope 包含 `openid`，并且授权请求带有 `nonce`，或在 **应用接入（OAuth）** 中为该应用启用了 ID Token 时，才会返回 `id_token`。如果既没有 `nonce` 也没有启用该设置，响应中就没有 `id_token`，因此每次 OIDC 登录都应发送 `nonce`。对已启用 ID Token 的应用，用 Refresh Token 换取新 Token 时也会再次返回 ID Token。
 
 ### ID Token
 
@@ -252,7 +261,7 @@ Content-Type: application/json
 
 ## 推送授权请求（PAR）{#par}
 
-机密客户端可以由可信后端提交授权请求，只把一个短时引用交给浏览器。适用于在 **Integration → OAuth Management** 中启用了 **Pushed Authorization Requests (PAR)** 开关的机密授权码客户端。
+机密客户端可以由可信后端提交授权请求，只把一个短时引用交给浏览器。适用于在 **应用接入（OAuth）** 中启用了 **Pushed Authorization Requests (PAR)** 开关的机密授权码客户端。
 
 ```http
 POST /oauth/par
@@ -364,6 +373,88 @@ GET /logout?continue=<return-url>
 | `client_id`、`request_uri` | 用于通过 [`/oauth/context`](#context) 创建的带品牌信息的退出流程。 |
 
 `continue` 不符合要求或未提供时，Users.au 跳转到项目的退出登录后返回地址；没有设置时显示登录页。Discovery 文档中不列出此端点。
+
+## 用户管理 {#user-management}
+
+通过服务端调用用户管理 API，维护同一个 Users.au 项目下的终端用户。项目所有者（Project Owner）可以打开 **应用接入（OAuth）**，创建 **服务端应用**，并在配置时复制客户端 ID 和密钥。然后打开该应用，在 **用户管理权限** 中逐项开启需要的权限。新建应用默认没有任何用户管理权限。请将密钥和访问令牌保存在服务器上。
+
+向项目的 `/oauth/token` 发送表单编码的请求，在 `scope` 中用空格分隔所需权限。
+
+```sh
+curl --fail-with-body "$USERSAU_ORIGIN/oauth/token" \
+  --user "$USERSAU_CLIENT_ID:$USERSAU_CLIENT_SECRET" \
+  --data 'grant_type=client_credentials' \
+  --data-urlencode 'scope=users:read users:invite'
+```
+
+响应包含 `access_token`、`token_type`（`Bearer`）和 `expires_in`（秒）。令牌过期后用同一授权方式申请新令牌。申请未获授权的权限会返回 `400 invalid_scope`。更改应用权限或重置密钥会撤销该应用已有的访问令牌。申请令牌和调用 API 时都使用同一个项目地址。
+
+| 方法与路径 | 所需权限 | 成功响应 |
+| --- | --- | --- |
+| `GET /api/management/v1/users` | `users:read` | `200`，返回一页用户 |
+| `GET /api/management/v1/users/{id}` | `users:read` | `200`，在 `data` 中返回单个用户 |
+| `PATCH /api/management/v1/users/{id}` | `users:write` | `204` |
+| `POST /api/management/v1/users/{id}/block` | `users:block` | `204` |
+| `POST /api/management/v1/users/{id}/unblock` | `users:block` | `204` |
+| `POST /api/management/v1/users` | `users:invite` | `201`，返回用户 ID 和邀请状态 |
+| `POST /api/management/v1/users/{id}/invitations` | `users:invite` | `200`，返回邀请状态 |
+
+### 列出和编辑用户
+
+```sh
+curl --fail-with-body "$USERSAU_ORIGIN/api/management/v1/users?limit=50&status=active" \
+  --header "Authorization: Bearer $USERSAU_ACCESS_TOKEN" \
+  --header 'Accept: application/json'
+```
+
+列表响应包含 `data` 和 `next_cursor`。要取下一页，请在保持筛选条件一致的情况下，将返回的游标作为 `cursor` 参数发送。最后一页的 `next_cursor` 为 `null`。列表按用户 ID 升序排列。
+
+| 查询参数 | 用法 |
+| --- | --- |
+| `limit` | 每页 1 到 100 条，默认为 50。 |
+| `search` | 按姓名或邮箱搜索，或传入完整的用户 ID。 |
+| `status` | `active`（未封禁）、`blocked`（已封禁）、`verified`（邮箱已验证）或 `unverified`（邮箱未验证）。省略时包含所有状态。 |
+| `cursor` | 原样传入上一页响应中的 `next_cursor`。 |
+
+例如，`GET /api/management/v1/users/42` 返回：
+
+```json
+{
+  "data": {
+    "id": "42",
+    "name": "Sam Lee",
+    "email": "sam@example.com",
+    "email_verified": true,
+    "blocked_at": null,
+    "created_at": "2026-12-18T00:00:00+00:00"
+  }
+}
+```
+
+字符串 `id` 与该用户在同一项目中的 OIDC `sub` 一致。编辑时提交 JSON，只传需要更改的字段。可以修改 `name` 和 `email`，更改邮箱会清除邮箱验证状态。要编辑可选资料，请将[资料与界面偏好](profiles-preferences.md)中的字段名放入 `profile` 对象。每个提交的字段都需要在项目设置里允许管理员编辑。
+
+封禁会阻止该用户登录整个项目，并撤销其 Users.au 会话和令牌。客户应用自己保存的会话需要由该应用处理。解封后，用户可以重新登录。
+
+### 创建并邀请用户
+
+向 `POST /api/management/v1/users` 提交包含 `name` 和 `email` 的 JSON。Users.au 会创建邮箱未验证的账号，并按项目登录设置发送首次登录邀请。如果项目要求密码，且邀请流程无法让用户自己设置密码，请提交 `password` 和 `password_confirmation`，或在邀请前调整项目登录设置。
+
+```json
+{"id":"42","invitation_status":"invitation_sent"}
+```
+
+`201` 表示账号已创建。请查看 `invitation_status` 确认发送结果。发送失败时，保留返回的 ID，通过 `POST /api/management/v1/users/{id}/invitations` 重发。用同一邮箱再次创建账号会返回 `422`。邀请发送有频率限制。
+
+| 状态 | 含义 |
+| --- | --- |
+| `invitation_sent` | 邮件服务已接收邀请。 |
+| `invitation_blocked` | 账号已封禁。重发返回 `409`。 |
+| `invitation_throttled` | 近期已尝试发送邀请。重发返回 `429`。 |
+| `invitation_failed` | Users.au 未能发送邀请。重发返回 `502`。 |
+
+### 管理 API 错误
+
+缺少令牌、令牌过期或被撤销、令牌属于其他应用类型时返回 `401`。令牌缺少该端点所需权限时返回 `403 insufficient_scope`。用户 ID 在当前项目中不存在时返回 `404`。字段验证失败时返回 `422`，`errors` 包含字段错误。超出接口频率限制时返回 `429`。管理 API 的响应带有 `Cache-Control: no-store`。
 
 ## 常见错误
 

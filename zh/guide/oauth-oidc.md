@@ -1,3 +1,7 @@
+---
+description: "通过 OAuth 2.0 和 OpenID Connect 接入 Users.au 登录：Discovery、带 PKCE 的授权码、ID Token、UserInfo、PAR 和退出登录。"
+---
+
 # OAuth 2.0 与 OpenID Connect
 
 从项目登录源地址读取 Discovery 文档，例如 `https://identity.example.com/.well-known/openid-configuration`。在整个流程中使用同一项目的签发方和端点。
@@ -7,7 +11,7 @@
 | Discovery | `GET /.well-known/openid-configuration` |
 | 签名公钥（JWKS） | `GET /.well-known/jwks.json` |
 | 用户授权 | `GET /oauth/authorize` |
-| 交换授权码或刷新 Token | `POST /oauth/token` |
+| 交换授权码、刷新 Token 或签发[服务端应用](server-user-management.md) Token | `POST /oauth/token` |
 | UserInfo | `GET /api/user` |
 | 推送授权请求（PAR） | `POST /oauth/par` |
 | 发起带品牌信息的账户管理或退出流程 | `POST /oauth/context` |
@@ -59,6 +63,11 @@ Users.au 在浏览器里为项目保留自己的登录会话，与应用的会�
 Laravel Client、Laravel Starter Kit、Frontend Client 和 Next.js Starter Kit 已经会退出 Users.au。使用 [Laravel Socialite](../integrations/socialite-provider.md) 或其他 OIDC 客户端时，需要自己加上这些步骤。
 
 验证方法：登录、退出，再点 **登录**。Users.au 应显示登录页，而不是直接带着上一个账户返回。再用另一个账户登录，确认应用显示的是新账户。
+
+
+## 服务端应用 {#server-applications}
+
+管理用户而不是让用户登录的后端，使用 **服务端应用** 和 client credentials 授权。它的 Token 代表应用本身而不是某个人，用于 User Management API。详见[从服务器管理用户](server-user-management.md)。
 
 ## 排查流程
 
