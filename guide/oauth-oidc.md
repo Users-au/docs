@@ -1,3 +1,7 @@
+---
+description: "Sign people in with Users.au using OAuth 2.0 and OpenID Connect: discovery, authorization code with PKCE, ID tokens, UserInfo, PAR and sign-out."
+---
+
 # OAuth 2.0 and OpenID Connect
 
 Read the discovery document at your project's sign-in origin, for example `https://identity.example.com/.well-known/openid-configuration`. Use its issuer and endpoint URLs for the same project.
@@ -7,7 +11,7 @@ Read the discovery document at your project's sign-in origin, for example `https
 | Discovery | `GET /.well-known/openid-configuration` |
 | Signing keys (JWKS) | `GET /.well-known/jwks.json` |
 | Authorize | `GET /oauth/authorize` |
-| Exchange code, refresh tokens, or issue a server application token | `POST /oauth/token` |
+| Exchange code, refresh tokens, or issue a [server application](server-user-management.md) token | `POST /oauth/token` |
 | UserInfo | `GET /api/user` |
 | Pushed Authorization Request (PAR) | `POST /oauth/par` |
 | Start branded account or logout navigation | `POST /oauth/context` |
@@ -62,7 +66,7 @@ To check it, sign in, sign out, then select **Sign in** again. Users.au must sho
 
 ## Server applications {#server-applications}
 
-A backend that manages users instead of signing them in uses a **Server application** with the client credentials grant. It sends its Client ID and secret to `/oauth/token` with `grant_type=client_credentials` and the permissions it needs, such as `users:read users:invite`. The token represents the application, not a person: there is no refresh token or ID token, and it is meant for the [User Management API](api-reference.md#user-management). A new server application has no permissions until the project owner enables them. Keep its secret and tokens on the server.
+A backend that manages users instead of signing them in uses a **Server application** and the client credentials grant. Its token represents the application, not a person, and is used with the User Management API. See [Manage users from your server](server-user-management.md).
 
 ## Troubleshoot the flow
 

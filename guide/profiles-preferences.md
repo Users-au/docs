@@ -1,3 +1,7 @@
+---
+description: "Request Users.au profile claims and scopes, lock fields to administrators, and sync language, time zone and theme between apps."
+---
+
 # Profiles and interface preferences
 
 The UserInfo endpoint returns identity fields according to the access token's scopes and the project's collected profile fields. Use the issuer and `sub` for your local identity key. An email address, nickname or preferred username can change.

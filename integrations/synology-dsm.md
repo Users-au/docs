@@ -1,3 +1,7 @@
+---
+description: "Set up OpenID Connect single sign-on from Users.au to Synology DSM and map it to existing DSM accounts."
+---
+
 # Sign in to Synology DSM with Users.au (OpenID Connect)
 
 [中文](../zh/integrations/synology-dsm.md)

@@ -1,3 +1,7 @@
+---
+description: "Create a Users.au project, register your application, set callback URLs and check sign-in before launch."
+---
+
 # Get started
 
 Users.au hosts sign-in and account management for your project. Your application redirects people to that project, then opens its own session and applies its own access rules.
@@ -16,4 +20,4 @@ Users.au hosts sign-in and account management for your project. Your application
 - Test membership and role checks in your application after sign-in. Use the provider issuer and subject together to identify the account.
 - Check [sign-out](oauth-oidc.md#sign-out) in both directions. After signing out of the application, **Sign in** must show the Users.au sign-in page, so the person can switch accounts. Signing out from the hosted account page must end the application session too. Test the return address separately from the OAuth callback.
 - For browser clients, configure the application origin for cross-origin token and UserInfo calls. Compare the scheme, hostname and port when diagnosing a failure.
-- Test the [project sign-in and recovery settings](project-admin.md) with a separate browser session.
+- Test the [project sign-in and recovery settings](sign-in-settings.md) with a separate browser session.

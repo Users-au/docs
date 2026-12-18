@@ -1,3 +1,7 @@
+---
+description: "从带 Users.au 登录、Blade 页面和登录后控制台的模板创建 Laravel 应用。"
+---
+
 # Laravel Starter Kit
 
 从带有 Users.au 托管登录、Blade 页面和登录后控制台的模板创建 Laravel 应用。按仓库说明安装对应版本的 PHP、Composer 和 Node.js。

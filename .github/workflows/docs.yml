@@ -33,6 +33,8 @@ jobs:
           test -s .vitepress/dist/integrations/synology-dsm.html
           test -s .vitepress/dist/zh/integrations/synology-dsm.html
           test -s .vitepress/dist/sitemap.xml
+          test -s .vitepress/dist/llms.txt
+          grep -q 'rel="canonical"' .vitepress/dist/guide/oauth-oidc.html
       - name: Include Vercel routing configuration
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |

@@ -1,3 +1,7 @@
+---
+description: "Add Users.au hosted sign-in to an existing Laravel application with users-au/laravel-client."
+---
+
 # Laravel Client
 
 Add hosted sign-in to an existing Laravel application with `users-au/laravel-client`. Check the repository for the supported PHP and Laravel versions of the release you install.

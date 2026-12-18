@@ -1,3 +1,7 @@
+---
+description: "Start a Next.js application with server-side Users.au sign-in through NextAuth, access checks and a Vercel deployment."
+---
+
 # Next.js Starter Kit
 
 Use the Next.js Starter Kit for server-side sign-in with NextAuth v4. It includes a dashboard, an option to restrict access to selected Users.au accounts, and an example Vercel deployment.

@@ -1,0 +1,48 @@
+---
+description: "通过服务端应用和 client credentials 授权，从自己的后端创建、查找、更新、封禁和邀请 Users.au 用户。"
+---
+
+# 从服务器管理用户
+
+后端可以在没有人登录的情况下管理 Users.au 项目里的用户，例如员工入职时发送邀请、让姓名和邮箱与自己的系统保持一致、员工离职时封禁账户。这需要一个 **服务端应用** 和 [User Management API](api-reference.md#user-management)。
+
+## 创建服务端应用 {#server-applications}
+
+1. 以项目所有者身份打开 **应用接入（OAuth）**，新建一个类型为 **服务端应用** 的应用。
+2. 在页面显示时复制 Client ID 和密钥，把密钥存到后端的密钥存储中。
+3. 打开这个应用，在 **用户管理权限** 中只开启它需要的权限。新建的服务端应用没有任何权限。
+
+| 权限 | 允许的操作 |
+| --- | --- |
+| `users:read` | 列出、搜索和查看用户。 |
+| `users:write` | 修改用户的姓名、邮箱以及管理员可编辑的资料字段。 |
+| `users:block` | 封禁和恢复用户。 |
+| `users:invite` | 创建用户并发送首次登录邀请。 |
+
+## 获取 Access Token
+
+用 client credentials 授权向项目的 `/oauth/token` 请求 Token，带上需要的权限：
+
+```sh
+curl --fail-with-body "$USERSAU_ORIGIN/oauth/token" \
+  --user "$USERSAU_CLIENT_ID:$USERSAU_CLIENT_SECRET" \
+  --data 'grant_type=client_credentials' \
+  --data-urlencode 'scope=users:read users:invite'
+```
+
+这个 Token 代表应用本身而不是某个人，没有 Refresh Token 和 ID Token：`expires_in` 到期后用同样的方式重新请求。修改应用权限或重置密钥会撤销它已签发的 Token。密钥和 Token 只保存在服务器上，Token 请求和 API 调用使用同一个项目源地址。
+
+## 常见操作
+
+| 操作 | 请求 |
+| --- | --- |
+| 按邮箱查找用户 | `GET /api/management/v1/users?search=sam@example.com` |
+| 遍历所有用户 | `GET /api/management/v1/users`，再按 `next_cursor` 翻页 |
+| 邀请新用户 | `POST /api/management/v1/users`，带上 `name` 和 `email` |
+| 重新发送邀请 | `POST /api/management/v1/users/{id}/invitations` |
+| 修改姓名或邮箱 | `PATCH /api/management/v1/users/{id}` |
+| 收回访问权限 | `POST /api/management/v1/users/{id}/block` |
+
+用户的 `id` 与应用登录时拿到的 OIDC `sub` 相同，可以直接和已存的账户对应。邀请按项目的登录设置发送，见[用户与邀请](users.md#invite-users)。封禁会撤销此人的 Users.au 会话和 Token，但不会结束你自己应用的会话，这一步要由应用自己处理。
+
+请求和响应字段、状态码和错误见 [User Management API 参考](api-reference.md#user-management)。
