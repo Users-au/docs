@@ -7,7 +7,7 @@ Read the discovery document at your project's sign-in origin, for example `https
 | Discovery | `GET /.well-known/openid-configuration` |
 | Signing keys (JWKS) | `GET /.well-known/jwks.json` |
 | Authorize | `GET /oauth/authorize` |
-| Exchange code or refresh tokens | `POST /oauth/token` |
+| Exchange code, refresh tokens, or issue a server application token | `POST /oauth/token` |
 | UserInfo | `GET /api/user` |
 | Pushed Authorization Request (PAR) | `POST /oauth/par` |
 | Start branded account or logout navigation | `POST /oauth/context` |
@@ -59,6 +59,10 @@ Sign-out can also start at Users.au. When a person signs out from the hosted acc
 The Laravel Client, Laravel Starter Kit, Frontend Client and Next.js Starter Kit already sign out of Users.au. With [Laravel Socialite](../integrations/socialite-provider.md) or another OIDC client, add these steps yourself.
 
 To check it, sign in, sign out, then select **Sign in** again. Users.au must show its sign-in page instead of returning with the previous account. Sign in with a second account and confirm the application shows that account.
+
+## Server applications {#server-applications}
+
+A backend that manages users instead of signing them in uses a **Server application** with the client credentials grant. It sends its Client ID and secret to `/oauth/token` with `grant_type=client_credentials` and the permissions it needs, such as `users:read users:invite`. The token represents the application, not a person: there is no refresh token or ID token, and it is meant for the [User Management API](api-reference.md#user-management). A new server application has no permissions until the project owner enables them. Keep its secret and tokens on the server.
 
 ## Troubleshoot the flow
 
