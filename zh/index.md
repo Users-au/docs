@@ -13,12 +13,12 @@ hero:
       link: /zh/integrations/
 features:
   - title: 配置项目
-    details: 设置登录方式、账户访问、会话超时和品牌外观。
+    details: 设置登录方式、用户与邀请、自定义域名和品牌外观。
     link: /zh/guide/project-admin
   - title: 接入应用
     details: 登记回调地址、验证 ID Token，并调用 UserInfo。
     link: /zh/guide/oauth-oidc
-  - title: 使用账户资料
-    details: 请求资料声明，并同步语言、时区和主题。
-    link: /zh/guide/profiles-preferences
+  - title: 从服务器管理用户
+    details: 用服务端应用创建、邀请、更新和封禁用户。
+    link: /zh/guide/server-user-management
 ---

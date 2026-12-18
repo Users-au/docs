@@ -1,3 +1,7 @@
+---
+description: "为 JavaScript、Vue、React、Next.js、iOS、Android、Laravel、Socialite 或 Synology DSM 选择 Users.au 的 SDK、模板或接入指南。"
+---
+
 # 选择接入方式
 
 | 应用 | 指南 | 提供的功能 |

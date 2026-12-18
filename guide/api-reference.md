@@ -1,3 +1,7 @@
+---
+description: "Reference for the Users.au HTTP endpoints: discovery, JWKS, authorize, token, UserInfo, preferences, PAR, context, logout and the User Management API."
+---
+
 # API reference
 
 Reference for the public HTTP endpoints of a Users.au project. For the sign-in flow in narrative form, read [OAuth 2.0 and OpenID Connect](oauth-oidc.md). For claims and scopes, read [Profiles and interface preferences](profiles-preferences.md).
@@ -138,7 +142,7 @@ Failed requests return an OAuth 2.0 error object with `error` and `error_descrip
 
 ### Token lifetimes {#token-lifetimes}
 
-`expires_in` is in seconds. Lifetimes depend on the application's **Token security** setting in **Integration → OAuth Management**:
+`expires_in` is in seconds. Lifetimes depend on the application's **Token security** setting in **Connected applications (OAuth)**:
 
 | Setting | Access token | Refresh token | PKCE |
 | --- | --- | --- | --- |
@@ -147,7 +151,7 @@ Failed requests return an OAuth 2.0 error object with `error` and `error_descrip
 
 Legacy applications keep their lifetimes until an administrator turns on current token security; the change applies to tokens issued after that, including the next refresh. Read `expires_in` from the response instead of hard-coding the lifetime, and treat any `401` from a resource endpoint as the cue to refresh or sign in again. Before switching an application, check that it refreshes the access token when a request returns `401`.
 
-`id_token` is present when the granted scopes include `openid` and either the authorization request carried a `nonce`, or ID tokens are enabled for the application in **Integration → OAuth Management**. Without both a `nonce` and that setting, the response has no `id_token`; send a `nonce` with every OIDC sign-in. The ID token is returned again when a refresh token is exchanged for an application that has ID tokens enabled.
+`id_token` is present when the granted scopes include `openid` and either the authorization request carried a `nonce`, or ID tokens are enabled for the application in **Connected applications (OAuth)**. Without both a `nonce` and that setting, the response has no `id_token`; send a `nonce` with every OIDC sign-in. The ID token is returned again when a refresh token is exchanged for an application that has ID tokens enabled.
 
 ### ID token
 
@@ -257,7 +261,7 @@ Send only the fields you want to change. Returns the new snapshot. The request n
 
 ## Pushed authorization request (PAR) {#par}
 
-A confidential client can send its authorization request from a trusted backend and give the browser only a short-lived reference. It is available to confidential authorization-code clients whose **Pushed Authorization Requests (PAR)** switch is enabled in **Integration → OAuth Management**.
+A confidential client can send its authorization request from a trusted backend and give the browser only a short-lived reference. It is available to confidential authorization-code clients whose **Pushed Authorization Requests (PAR)** switch is enabled in **Connected applications (OAuth)**.
 
 ```http
 POST /oauth/par

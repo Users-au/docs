@@ -1,3 +1,7 @@
+---
+description: "在 Kotlin Android 应用中通过 Custom Tab、S256 PKCE 和令牌刷新接入 Users.au 托管登录。"
+---
+
 # Android SDK
 
 在 Android 6.0（API 23）或更高版本的 Kotlin 应用中接入 Users.au 托管登录。SDK 优先打开浏览器 Custom Tab，登录完成后回到应用。SDK 使用 S256 PKCE 交换授权码，并支持刷新令牌和读取类型化的用户资料。登录方式和验证步骤由 Users.au 项目设置决定。

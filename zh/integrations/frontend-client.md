@@ -1,3 +1,7 @@
+---
+description: "用 @users-au/client 为 JavaScript、TypeScript、Vue 3、React 或 Next.js 浏览器应用接入 Users.au 登录。"
+---
+
 # Frontend Client
 
 在原生 JavaScript 或 TypeScript、Vue 3、React 或 Next.js 浏览器端应用中使用 `@users-au/client`。登记公开 OAuth 客户端，在项目中允许应用来源，并登记完整回调地址，例如 `https://app.example.com/auth/callback`。

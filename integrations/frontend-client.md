@@ -1,3 +1,7 @@
+---
+description: "Add Users.au sign-in to a browser app with @users-au/client for JavaScript, TypeScript, Vue 3, React or Next.js."
+---
+
 # Frontend Client
 
 Use `@users-au/client` in browser applications with vanilla JavaScript or TypeScript, Vue 3, React or the browser-based Next.js adapter. Register a public OAuth client and allow the app's origin in the project. Register the exact callback path, such as `https://app.example.com/auth/callback`.

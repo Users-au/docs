@@ -13,12 +13,12 @@ hero:
       link: /integrations/
 features:
   - title: Configure your project
-    details: Set sign-in methods, account access, session timeout and branding.
+    details: Set sign-in methods, users and invitations, custom domains and branding.
     link: /guide/project-admin
   - title: Connect an application
     details: Register a callback, validate identity tokens, and call UserInfo.
     link: /guide/oauth-oidc
-  - title: Work with account data
-    details: Request profile claims and synchronize language, time zone and theme.
-    link: /guide/profiles-preferences
+  - title: Manage users from your server
+    details: Create, invite, update and block users with a server application.
+    link: /guide/server-user-management
 ---

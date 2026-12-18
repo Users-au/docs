@@ -1,3 +1,7 @@
+---
+description: "Users.au HTTP 端点参考：Discovery、JWKS、授权、Token、UserInfo、偏好、PAR、上下文、退出登录和 User Management API。"
+---
+
 # API 参考
 
 Users.au 项目公开 HTTP 端点的参考。登录流程的叙述说明见 [OAuth 2.0 与 OpenID Connect](oauth-oidc.md)，声明和 scope 见[资料与界面偏好](profiles-preferences.md)。
@@ -138,7 +142,7 @@ Content-Type: application/x-www-form-urlencoded
 
 ### Token 有效期 {#token-lifetimes}
 
-`expires_in` 的单位是秒。有效期取决于应用在 **Integration → OAuth Management** 中的 **Token security（令牌安全）** 设置：
+`expires_in` 的单位是秒。有效期取决于应用在 **应用接入（OAuth）** 中的 **Token security（令牌安全）** 设置：
 
 | 设置 | Access Token | Refresh Token | PKCE |
 | --- | --- | --- | --- |
@@ -147,7 +151,7 @@ Content-Type: application/x-www-form-urlencoded
 
 旧版应用会保持原有效期，直到管理员开启当前令牌安全设置；切换后签发的 Token（包括下一次刷新）使用新有效期。请从响应中读取 `expires_in`，不要硬编码有效期；资源端点返回 `401` 时，刷新 Token 或重新登录。切换应用前，请确认它在请求返回 `401` 时会刷新 Access Token。
 
-获准的 scope 包含 `openid`，并且授权请求带有 `nonce`，或在 **Integration → OAuth Management** 中为该应用启用了 ID Token 时，才会返回 `id_token`。如果既没有 `nonce` 也没有启用该设置，响应中就没有 `id_token`，因此每次 OIDC 登录都应发送 `nonce`。对已启用 ID Token 的应用，用 Refresh Token 换取新 Token 时也会再次返回 ID Token。
+获准的 scope 包含 `openid`，并且授权请求带有 `nonce`，或在 **应用接入（OAuth）** 中为该应用启用了 ID Token 时，才会返回 `id_token`。如果既没有 `nonce` 也没有启用该设置，响应中就没有 `id_token`，因此每次 OIDC 登录都应发送 `nonce`。对已启用 ID Token 的应用，用 Refresh Token 换取新 Token 时也会再次返回 ID Token。
 
 ### ID Token
 
@@ -257,7 +261,7 @@ Content-Type: application/json
 
 ## 推送授权请求（PAR）{#par}
 
-机密客户端可以由可信后端提交授权请求，只把一个短时引用交给浏览器。适用于在 **Integration → OAuth Management** 中启用了 **Pushed Authorization Requests (PAR)** 开关的机密授权码客户端。
+机密客户端可以由可信后端提交授权请求，只把一个短时引用交给浏览器。适用于在 **应用接入（OAuth）** 中启用了 **Pushed Authorization Requests (PAR)** 开关的机密授权码客户端。
 
 ```http
 POST /oauth/par

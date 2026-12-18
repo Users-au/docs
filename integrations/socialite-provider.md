@@ -1,3 +1,7 @@
+---
+description: "Use Users.au as an OAuth provider in Laravel Socialite when your app owns its sign-in controllers and user model."
+---
+
 # Laravel Socialite
 
 Use `users-au/socialite-provider` when your Laravel app already owns its sign-in controllers and user model.

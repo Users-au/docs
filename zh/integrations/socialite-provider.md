@@ -1,3 +1,7 @@
+---
+description: "已有登录控制器和用户模型的 Laravel 应用，可在 Socialite 中把 Users.au 作为 OAuth 提供方。"
+---
+
 # Laravel Socialite
 
 已有 Laravel 登录控制器和用户模型的应用，可以使用 `users-au/socialite-provider`。

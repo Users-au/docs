@@ -1,3 +1,7 @@
+---
+description: "为 Synology DSM 配置 Users.au 的 OpenID Connect 单点登录，并对应到现有 DSM 账户。"
+---
+
 # 用 Users.au 登录 Synology DSM（OpenID Connect）
 
 [English](../../integrations/synology-dsm.md)

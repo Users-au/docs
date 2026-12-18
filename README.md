@@ -7,6 +7,7 @@ English and Simplified Chinese documentation for the Users.au identity platform.
 - iOS SDK — [English](integrations/ios-client.md) · [简体中文](zh/integrations/ios-client.md) · [Source](https://github.com/Users-au/ios-client)
 - Android SDK — [English](integrations/android-client.md) · [简体中文](zh/integrations/android-client.md) · [Source](https://github.com/Users-au/android-client)
 - Synology DSM with OpenID Connect — [English](integrations/synology-dsm.md) · [简体中文](zh/integrations/synology-dsm.md)
+- Manage users from your server — [English](guide/server-user-management.md) · [简体中文](zh/guide/server-user-management.md)
 
 ## Development
 
@@ -20,6 +21,8 @@ npm run preview
 ```
 
 English pages live in the repository root, `guide/` and `integrations/`. Add Chinese counterparts at the same path under `zh/`. Use example domains and placeholder credentials.
+
+Start every page with a `description` in its front matter. The build uses it for the page's meta description, Open Graph tags and the generated `llms.txt`, and adds canonical and `hreflang` links between the English and Chinese pages. Add new pages to the sidebar in `.vitepress/config.mjs`.
 
 ## Deployment
 

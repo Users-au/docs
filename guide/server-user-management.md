@@ -1,0 +1,48 @@
+---
+description: "Create, find, update, block and invite Users.au users from your own backend with a server application and the client credentials grant."
+---
+
+# Manage users from your server
+
+A backend can manage the people in a Users.au project without anyone signing in: for example, inviting staff when they join, keeping names and emails in step with your own records, or blocking an account when someone leaves. It uses a **server application** and the [User Management API](api-reference.md#user-management).
+
+## Create a server application {#server-applications}
+
+1. As the project owner, open **Connected applications (OAuth)** and create an application of type **Server application**.
+2. Copy the Client ID and secret while they are shown. Store the secret in your backend's secret store.
+3. Open the application and enable only the permissions it needs under **User management permissions**. A new server application has none.
+
+| Permission | Allows |
+| --- | --- |
+| `users:read` | List, search and read users. |
+| `users:write` | Change a user's name, email and profile fields that administrators can edit. |
+| `users:block` | Block and unblock users. |
+| `users:invite` | Create users and send first sign-in invitations. |
+
+## Get an access token
+
+Request a token from the project's `/oauth/token` with the client credentials grant and the permissions you need:
+
+```sh
+curl --fail-with-body "$USERSAU_ORIGIN/oauth/token" \
+  --user "$USERSAU_CLIENT_ID:$USERSAU_CLIENT_SECRET" \
+  --data 'grant_type=client_credentials' \
+  --data-urlencode 'scope=users:read users:invite'
+```
+
+The token represents the application, not a person. There is no refresh token or ID token: request a new token with the same grant when `expires_in` runs out. Changing the application's permissions or resetting its secret revokes its tokens. Keep the secret and tokens on the server, and use the same project origin for the token and the API calls.
+
+## Common tasks
+
+| Task | Request |
+| --- | --- |
+| Find a person by email | `GET /api/management/v1/users?search=sam@example.com` |
+| Go through every user | `GET /api/management/v1/users`, then follow `next_cursor` |
+| Invite a new person | `POST /api/management/v1/users` with `name` and `email` |
+| Send the invitation again | `POST /api/management/v1/users/{id}/invitations` |
+| Update a name or email | `PATCH /api/management/v1/users/{id}` |
+| Remove someone's access | `POST /api/management/v1/users/{id}/block` |
+
+A user's `id` is the same value as the OIDC `sub` your application receives at sign-in, so you can match API results to the accounts you already store. Invitations follow the project's sign-in settings, as described in [Users and invitations](users.md#invite-users). Blocking revokes the person's Users.au sessions and tokens, but not the session your own application keeps; end that yourself.
+
+For request and response fields, status codes and errors, see the [User Management API reference](api-reference.md#user-management).
