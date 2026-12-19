@@ -16,13 +16,11 @@ description: "用 @users-au/client 为 JavaScript、TypeScript、Vue 3、React �
 
 ## 安装
 
-从 GitHub 标签安装当前版本（2.3）：
-
 ```sh
-npm install https://codeload.github.com/Users-au/frontend-client/tar.gz/refs/tags/v2.3.0
+npm install @users-au/client
 ```
 
-`npm install @users-au/client` 会从 npm 安装 1.0.0，这个版本没有资料声明、偏好设置、服务端路由和服务端入口。Vue 和 React 是 peer 依赖：如果项目里还没有，请安装 `vue`，或 `react` 和 `react-dom`。
+Vue 和 React 是 peer 依赖：如果项目里还没有，请安装 `vue`，或 `react` 和 `react-dom`。
 
 ## 配置
 

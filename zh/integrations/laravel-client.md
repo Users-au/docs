@@ -18,13 +18,12 @@ description: "用 users-au/laravel-client 为已有 Laravel 应用接入 Users.a
 ## 安装
 
 ```sh
-composer config repositories.usersau-laravel vcs https://github.com/Users-au/laravel-client
-composer require users-au/laravel-client:^3.3
+composer require users-au/laravel-client
 php artisan vendor:publish --provider="Usersau\UsersauLaravelClient\UsersauLaravelClientServiceProvider"
 php artisan migrate
 ```
 
-Packagist 可能落后于 GitHub 上的版本，所以要像上面这样添加仓库。迁移会在 `users` 表中加入 `usersau_id`、`usersau_access_token` 和 `usersau_refresh_token`。
+迁移会在 `users` 表中加入 `usersau_id`、`usersau_access_token` 和 `usersau_refresh_token`。
 
 ## 配置
 
