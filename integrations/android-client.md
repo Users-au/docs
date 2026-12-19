@@ -8,11 +8,13 @@ Add Users.au hosted sign-in to a Kotlin app on Android 6.0 (API 23) or later. Th
 
 ## Register the app
 
-Use your project's primary HTTPS URL as the issuer. Ask your Users.au administrator to provision a public OAuth authorisation-code client for the Android app and register its exact redirect URL. Use a separate client ID for each app platform.
+In your Users.au project, open **Connected applications (OAuth)** and create an **Android** application. Enter the `applicationId` from your app module's Gradle file and your exact callback URL. After saving, use the Issuer URL and Client ID displayed in the application settings. Users.au creates a public authorisation-code client for this platform.
 
 For a custom scheme, set the `appAuthRedirectScheme` manifest placeholder to a reverse-domain scheme such as `com.example.android` and register `com.example.android:/oauth/callback` with Users.au. You can also use a verified Android App Link with an HTTPS callback. [Callback setup](https://github.com/Users-au/android-client#register-the-app)
 
 ## Install and sign in
+
+The [Jetpack Compose starter](https://github.com/Users-au/android-starter-kit) includes a runnable example of sign-in, profile loading, refresh and logout.
 
 For a tagged release, use the Maven ZIP from [GitHub Releases](https://github.com/Users-au/android-client/releases). To try the current SDK from [source](https://github.com/Users-au/android-client), use JDK 17 and Android SDK Platform 35, then publish the library to your local Maven cache with `./gradlew :sdk:publishReleasePublicationToMavenLocal`. Follow the [Gradle setup](https://github.com/Users-au/android-client#install) for the installation option you choose.
 

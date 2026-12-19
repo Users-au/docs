@@ -8,11 +8,13 @@ Add Users.au hosted sign-in to a Swift app on iOS 15 or later. The SDK presents 
 
 ## Register the app
 
-Use your project's primary HTTPS URL as the issuer. Ask your Users.au administrator to provision a public OAuth authorisation-code client for the iOS app and register its exact redirect URL. Use a separate client ID for each app platform.
+In your Users.au project, open **Connected applications (OAuth)** and create an **iOS** application. Enter the Bundle ID from your Xcode target and your exact callback URL. After saving, use the Issuer URL and Client ID displayed in the application settings. Users.au creates a public authorisation-code client for this platform.
 
-For a custom scheme, add a reverse-domain URL scheme such as `com.example.ios` under **Target → Info → URL Types** in Xcode and register `com.example.ios:/oauth/callback` with Users.au. On iOS 17.4 and later you can use an HTTPS callback with the `webcredentials` Associated Domains entitlement and an `apple-app-site-association` file. [Callback setup](https://github.com/Users-au/ios-client#register-the-app)
+For a custom scheme, add a reverse-domain URL scheme such as `com.example.ios` under **Target → Info → URL Types** in Xcode and register `com.example.ios:/oauth/callback` with Users.au. For HTTPS callbacks, build with Xcode 15.3 or later and use iOS 17.4 or later. Configure the `webcredentials` Associated Domains entitlement and an `apple-app-site-association` file. [Callback setup](https://github.com/Users-au/ios-client#register-the-app)
 
 ## Install and sign in
+
+The [SwiftUI starter](https://github.com/Users-au/ios-starter-kit) includes a runnable example of sign-in, profile loading, refresh and logout.
 
 In Xcode, choose **File → Add Package Dependencies**, enter the [iOS SDK repository URL](https://github.com/Users-au/ios-client), and add the **UsersAu** product. Select a tagged version when available, or use the `main` branch to try the current SDK.
 

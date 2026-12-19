@@ -8,11 +8,13 @@ description: "在 Kotlin Android 应用中通过 Custom Tab、S256 PKCE 和令�
 
 ## 登记应用
 
-将项目的主 HTTPS 地址用作签发者地址（Issuer）。请 Users.au 管理员为 Android 应用创建公开的 OAuth 授权码客户端，并登记完整的回调地址。每个平台使用各自的客户端 ID。
+打开 Users.au 项目的**应用接入（OAuth）**，新建 **Android** 应用。填写 App 模块 Gradle 文件中的 `applicationId` 和完整回调地址。保存后，在应用详情复制发行方网址（Issuer URL）和客户端 ID。Users.au 会为该平台创建公开的授权码客户端。
 
 如使用自定义 scheme，将 `appAuthRedirectScheme` 清单占位值设为反向域名 scheme，例如 `com.example.android`，然后在 Users.au 登记 `com.example.android:/oauth/callback`。也可以用经过验证的 Android App Link 接收 HTTPS 回调。[回调配置说明](https://github.com/Users-au/android-client#register-the-app)
 
 ## 安装并登录
+
+[Jetpack Compose starter](https://github.com/Users-au/android-starter-kit) 提供可运行的登录、读取用户资料、刷新和退出示例。
 
 有版本标签时，可从 [GitHub Releases](https://github.com/Users-au/android-client/releases) 下载 Maven ZIP。要从[源码](https://github.com/Users-au/android-client)试用当前版本，请使用 JDK 17 和 Android SDK Platform 35，并用 `./gradlew :sdk:publishReleasePublicationToMavenLocal` 将 SDK 安装到本地 Maven 缓存。按所选安装方式完成 [Gradle 配置](https://github.com/Users-au/android-client#install)。
 

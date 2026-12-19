@@ -8,11 +8,13 @@ description: "在 Swift iOS 应用中通过系统登录弹窗、S256 PKCE 和令
 
 ## 登记应用
 
-将项目的主 HTTPS 地址用作签发者地址（Issuer）。请 Users.au 管理员为 iOS 应用创建公开的 OAuth 授权码客户端，并登记完整的回调地址。每个平台使用各自的客户端 ID。
+打开 Users.au 项目的**应用接入（OAuth）**，新建 **iOS** 应用。填写 Xcode target 的 Bundle ID 和完整回调地址。保存后，在应用详情复制发行方网址（Issuer URL）和客户端 ID。Users.au 会为该平台创建公开的授权码客户端。
 
-如使用自定义 scheme，在 Xcode 的 **Target → Info → URL Types** 中添加反向域名 scheme，例如 `com.example.ios`，然后在 Users.au 登记 `com.example.ios:/oauth/callback`。iOS 17.4 和以上版本也可使用 HTTPS 回调，需要 `webcredentials` Associated Domains 权限和 `apple-app-site-association` 文件。[回调配置说明](https://github.com/Users-au/ios-client#register-the-app)
+如使用自定义 scheme，在 Xcode 的 **Target → Info → URL Types** 中添加反向域名 scheme，例如 `com.example.ios`，然后在 Users.au 登记 `com.example.ios:/oauth/callback`。使用 HTTPS 回调时，用 Xcode 15.3 或更高版本构建，在 iOS 17.4 或更高版本运行，并配置 `webcredentials` Associated Domains 权限和 `apple-app-site-association` 文件。[回调配置说明](https://github.com/Users-au/ios-client#register-the-app)
 
 ## 安装并登录
+
+[SwiftUI starter](https://github.com/Users-au/ios-starter-kit) 提供可运行的登录、读取用户资料、刷新和退出示例。
 
 在 Xcode 中选择 **File → Add Package Dependencies**，输入 [iOS SDK 仓库地址](https://github.com/Users-au/ios-client)，然后添加 **UsersAu** 产品。有版本标签时可按版本安装，也可以选择 `main` 分支试用当前代码。
 
