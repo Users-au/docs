@@ -18,13 +18,12 @@ Version 3.3 needs PHP 8.5 and Laravel 12.
 ## Install
 
 ```sh
-composer config repositories.usersau-laravel vcs https://github.com/Users-au/laravel-client
-composer require users-au/laravel-client:^3.3
+composer require users-au/laravel-client
 php artisan vendor:publish --provider="Usersau\UsersauLaravelClient\UsersauLaravelClientServiceProvider"
 php artisan migrate
 ```
 
-Packagist can lag behind the GitHub releases, so add the repository as shown. The migration adds `usersau_id`, `usersau_access_token` and `usersau_refresh_token` to the `users` table.
+The migration adds `usersau_id`, `usersau_access_token` and `usersau_refresh_token` to the `users` table.
 
 ## Configure
 

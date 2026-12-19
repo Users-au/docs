@@ -16,13 +16,11 @@ For server-owned sessions, a client secret or [pushed authorization](../guide/oa
 
 ## Install
 
-Install the current release (2.3) from its GitHub tag:
-
 ```sh
-npm install https://codeload.github.com/Users-au/frontend-client/tar.gz/refs/tags/v2.3.0
+npm install @users-au/client
 ```
 
-`npm install @users-au/client` installs 1.0.0 from the npm registry. That version has no profile claims, preferences, server routes or server entry point. Vue and React are peer dependencies: install `vue`, or `react` and `react-dom`, if your app does not have them yet.
+Vue and React are peer dependencies: install `vue`, or `react` and `react-dom`, if your app does not have them yet.
 
 ## Configure
 
