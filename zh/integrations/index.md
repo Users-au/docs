@@ -1,5 +1,5 @@
 ---
-description: "为 JavaScript、Vue、React、Next.js、iOS、Android、Laravel、Socialite 或 Synology DSM 选择 Users.au 的 SDK、模板或接入指南。"
+description: "为 JavaScript、Vue、React、Next.js、iOS、Android、桌面与 CLI、Laravel、Socialite 或 Synology DSM 选择 Users.au 的 SDK、模板或接入指南。"
 ---
 
 # 选择接入方式
@@ -9,6 +9,7 @@ description: "为 JavaScript、Vue、React、Next.js、iOS、Android、Laravel�
 | 原生 JavaScript 或 TypeScript、Vue 3、React、浏览器端 Next.js | [Frontend Client](frontend-client.md) | 浏览器端授权码登录和 PKCE。 |
 | 原生 iOS 应用 | [iOS SDK](ios-client.md) | 在 Swift 应用中通过系统弹窗完成托管登录。 |
 | 原生 Android 应用 | [Android SDK](android-client.md) | 在 Kotlin 应用中通过浏览器 Custom Tab 完成托管登录。 |
+| 桌面应用或命令行工具 | [桌面与 CLI 登录](desktop-client.md) | 通过系统浏览器登录，利用本机回环地址或自定义 URL 接收回调。 |
 | 试用 iOS 示例 | [iOS Starter Kit](ios-client.md#run-the-starter-kit) | SwiftUI 示例，包含项目配置、登录和会话管理。 |
 | 试用 Android 示例 | [Android Starter Kit](android-client.md#run-the-starter-kit) | Jetpack Compose 示例，包含项目配置、登录和会话管理。 |
 | 已有 Laravel 应用 | [Laravel Client](laravel-client.md) | 路由、配置、数据库迁移与本地账户接入。 |

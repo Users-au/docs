@@ -7,6 +7,7 @@ const english = {
   build: 'Build',
   integrate: 'Integrations',
   integrationsOverview: 'Choose an integration',
+  desktopClient: 'Desktop and CLI',
   protocol: 'OAuth & OpenID Connect',
   identity: 'Profiles & preferences',
   serverUsers: 'Manage users from your server',
@@ -26,6 +27,7 @@ const chinese = {
   build: '开发接入',
   integrate: '应用接入',
   integrationsOverview: '选择接入方式',
+  desktopClient: '桌面与 CLI',
   protocol: 'OAuth 与 OpenID Connect',
   identity: '资料与界面偏好',
   serverUsers: '从服务器管理用户',
@@ -40,18 +42,19 @@ const chinese = {
   api: 'API 参考',
 }
 
-const integrations = [
-  ['Frontend Client', 'frontend-client'],
-  ['iOS SDK', 'ios-client'],
-  ['Android SDK', 'android-client'],
-  ['Laravel Client', 'laravel-client'],
-  ['Laravel Socialite', 'socialite-provider'],
-  ['Laravel Starter Kit', 'laravel-starter-kit'],
-  ['Next.js Starter Kit', 'nextjs-starter-kit'],
-  ['Synology DSM', 'synology-dsm'],
-]
-
 function sidebar(prefix, labels) {
+  const integrations = [
+    ['Frontend Client', 'frontend-client'],
+    ['iOS SDK', 'ios-client'],
+    ['Android SDK', 'android-client'],
+    [labels.desktopClient, 'desktop-client'],
+    ['Laravel Client', 'laravel-client'],
+    ['Laravel Socialite', 'socialite-provider'],
+    ['Laravel Starter Kit', 'laravel-starter-kit'],
+    ['Next.js Starter Kit', 'nextjs-starter-kit'],
+    ['Synology DSM', 'synology-dsm'],
+  ]
+
   return [
     { text: labels.guide, link: `${prefix}/guide/getting-started` },
     {
