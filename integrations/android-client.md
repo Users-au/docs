@@ -23,7 +23,3 @@ Create a `UsersAuClient` with a `UsersAuConfiguration` containing your issuer, c
 Keep persistent tokens in app-private storage encrypted with a key from the Android Keystore. Call `refresh()` before expiry and replace the stored tokens with the returned values. Use the issuer and the user's `sub` together as the account identifier.
 
 To sign out, clear the app session and stored tokens, then open the SDK's browser logout URL in the browser used for sign-in to end the hosted Users.au session. [SDK source and API examples](https://github.com/Users-au/android-client) · [OAuth and OpenID Connect](../guide/oauth-oidc.md)
-
-## Manage users from your backend
-
-The User Management API needs a server application's secret. Never put that secret in an app: anyone can extract it from the app package and use it on every user in the project. To let staff block, sign out or delete users from the app, send the request to your own backend. Check that the signed-in person is allowed to do it, then call Users.au with the [Node.js or Laravel SDK](../guide/api-reference.md#management-sdks). [Manage users from your server](../guide/server-user-management.md)
