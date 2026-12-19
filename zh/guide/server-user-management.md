@@ -33,6 +33,23 @@ curl --fail-with-body "$USERSAU_ORIGIN/oauth/token" \
 
 这个 Token 代表应用本身而不是某个人，没有 Refresh Token 和 ID Token：`expires_in` 到期后用同样的方式重新请求。修改应用权限或重置密钥会撤销它已签发的 Token。密钥和 Token 只保存在服务器上，Token 请求和 API 调用使用同一个项目源地址。
 
+## 使用 SDK
+
+Node.js SDK（从 `@users-au/client/server` 导入 `UserManagementClient`）和 Laravel SDK（从服务容器解析 `UserManagementClient`）会按权限逐个申请并缓存 Token。下面每个 API 调用都有对应的方法，例如 `deleteUser(id)` 或 `listSignIns(id)`。安装方法和完整的方法列表见 [SDK 和 Starter Kit](api-reference.md#management-sdks)。
+
+```ts
+import { UserManagementClient } from '@users-au/client/server'
+
+const users = new UserManagementClient({
+  host: process.env.USERSAU_HOST!,
+  clientId: process.env.USERSAU_MANAGEMENT_CLIENT_ID!,
+  clientSecret: process.env.USERSAU_MANAGEMENT_CLIENT_SECRET!,
+})
+
+const { data } = await users.listUsers({ search: 'sam@example.com' })
+await users.signOutUser(data[0].id)
+```
+
 ## 常见操作
 
 | 操作 | 请求 |

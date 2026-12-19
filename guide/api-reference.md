@@ -402,11 +402,25 @@ The response contains `access_token`, `token_type` (`Bearer`) and `expires_in` (
 | `DELETE /api/management/v1/users/{id}/sessions` | `users:block` | `204` |
 | `DELETE /api/management/v1/users/{id}` | `users:delete` | `204` |
 
-### SDKs and starter kits
+### SDKs and starter kits {#management-sdks}
 
 Install the [Node.js SDK 2.3 release](https://github.com/Users-au/frontend-client/releases/tag/v2.3.0) or the [Laravel SDK 3.3 release](https://github.com/Users-au/laravel-client/releases/tag/v3.3.0) using the commands in the release notes.
 
 Use `UserManagementClient` from the Node.js SDK's `@users-au/client/server` entry point or resolve it from the Laravel service container. Both clients obtain and reuse tokens for the scope each method needs. Use the starter instructions for the private management credentials and check your application's staff permissions before calling the API.
+
+| Node.js | Laravel | API call |
+| --- | --- | --- |
+| `listUsers(options)` | `listUsers($options)` | `GET /api/management/v1/users` |
+| `getUser(id)` | `getUser($id)` | `GET /api/management/v1/users/{id}` |
+| `listSignIns(id, options)` | `listSignIns($id, $options)` | `GET /api/management/v1/users/{id}/sign-ins` |
+| `updateUser(id, changes)` | `updateUser($id, $changes)` | `PATCH /api/management/v1/users/{id}` |
+| `blockUser(id)`, `unblockUser(id)` | `blockUser($id)`, `unblockUser($id)` | `POST /api/management/v1/users/{id}/block`, `/unblock` |
+| `signOutUser(id)` | `signOutUser($id)` | `DELETE /api/management/v1/users/{id}/sessions` |
+| `inviteUser(input)` | `inviteUser($input)` | `POST /api/management/v1/users` |
+| `resendInvitation(id)` | `resendInvitation($id)` | `POST /api/management/v1/users/{id}/invitations` |
+| `deleteUser(id)` | `deleteUser($id)` | `DELETE /api/management/v1/users/{id}` |
+
+Each method needs the permission listed for its API call in the table above. Failed calls throw `UserManagementError` (Node.js) or `UserManagementException` (Laravel) with the HTTP status and, when available, the error code, `Retry-After` value and invitation status.
 
 - [Node.js SDK](https://github.com/Users-au/frontend-client#user-management-api-on-nodejs) and [Next.js starter](https://github.com/Users-au/nextjs-starter-kit#manage-usersau-users-from-your-server).
 - [Laravel SDK](https://github.com/Users-au/laravel-client#user-management-api) and [Laravel starter](https://github.com/Users-au/laravel-starter-kit#manage-usersau-users-from-laravel).

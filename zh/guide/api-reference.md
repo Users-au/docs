@@ -402,11 +402,25 @@ curl --fail-with-body "$USERSAU_ORIGIN/oauth/token" \
 | `DELETE /api/management/v1/users/{id}/sessions` | `users:block` | `204` |
 | `DELETE /api/management/v1/users/{id}` | `users:delete` | `204` |
 
-### SDK 和 Starter Kit
+### SDK 和 Starter Kit {#management-sdks}
 
 请按发布说明中的命令安装 [Node.js SDK 2.3](https://github.com/Users-au/frontend-client/releases/tag/v2.3.0) 或 [Laravel SDK 3.3](https://github.com/Users-au/laravel-client/releases/tag/v3.3.0)。
 
 Node.js 可以从 `@users-au/client/server` 导入 `UserManagementClient`，Laravel 可以从服务容器解析同名客户端。两种客户端都按操作申请并复用所需权限的令牌。按 starter 指南设置私有的管理应用凭据，并在调用 API 前检查操作人员在你的应用中的权限。
+
+| Node.js | Laravel | API 调用 |
+| --- | --- | --- |
+| `listUsers(options)` | `listUsers($options)` | `GET /api/management/v1/users` |
+| `getUser(id)` | `getUser($id)` | `GET /api/management/v1/users/{id}` |
+| `listSignIns(id, options)` | `listSignIns($id, $options)` | `GET /api/management/v1/users/{id}/sign-ins` |
+| `updateUser(id, changes)` | `updateUser($id, $changes)` | `PATCH /api/management/v1/users/{id}` |
+| `blockUser(id)`、`unblockUser(id)` | `blockUser($id)`、`unblockUser($id)` | `POST /api/management/v1/users/{id}/block`、`/unblock` |
+| `signOutUser(id)` | `signOutUser($id)` | `DELETE /api/management/v1/users/{id}/sessions` |
+| `inviteUser(input)` | `inviteUser($input)` | `POST /api/management/v1/users` |
+| `resendInvitation(id)` | `resendInvitation($id)` | `POST /api/management/v1/users/{id}/invitations` |
+| `deleteUser(id)` | `deleteUser($id)` | `DELETE /api/management/v1/users/{id}` |
+
+每个方法所需的权限与上表中对应 API 调用的权限相同。调用失败时抛出 `UserManagementError`（Node.js）或 `UserManagementException`（Laravel），包含 HTTP 状态码，以及可用时的错误码、`Retry-After` 和邀请状态。
 
 - [Node.js SDK](https://github.com/Users-au/frontend-client#user-management-api-on-nodejs)和 [Next.js starter](https://github.com/Users-au/nextjs-starter-kit#manage-usersau-users-from-your-server)。
 - [Laravel SDK](https://github.com/Users-au/laravel-client#user-management-api)和 [Laravel starter](https://github.com/Users-au/laravel-starter-kit#manage-usersau-users-from-laravel)。

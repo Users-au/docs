@@ -33,6 +33,23 @@ curl --fail-with-body "$USERSAU_ORIGIN/oauth/token" \
 
 The token represents the application, not a person. There is no refresh token or ID token: request a new token with the same grant when `expires_in` runs out. Changing the application's permissions or resetting its secret revokes its tokens. Keep the secret and tokens on the server, and use the same project origin for the token and the API calls.
 
+## Use an SDK
+
+The Node.js SDK (`UserManagementClient` from `@users-au/client/server`) and the Laravel SDK (`UserManagementClient` from the service container) request tokens for you, one permission at a time, and cache them. Each API call below has a matching method, for example `deleteUser(id)` or `listSignIns(id)`. See [SDKs and starter kits](api-reference.md#management-sdks) for installation and the full list of methods.
+
+```ts
+import { UserManagementClient } from '@users-au/client/server'
+
+const users = new UserManagementClient({
+  host: process.env.USERSAU_HOST!,
+  clientId: process.env.USERSAU_MANAGEMENT_CLIENT_ID!,
+  clientSecret: process.env.USERSAU_MANAGEMENT_CLIENT_SECRET!,
+})
+
+const { data } = await users.listUsers({ search: 'sam@example.com' })
+await users.signOutUser(data[0].id)
+```
+
 ## Common tasks
 
 | Task | Request |
