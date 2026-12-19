@@ -23,3 +23,7 @@ description: "在 Swift iOS 应用中通过系统登录弹窗、S256 PKCE 和令
 需要在应用重启后保留登录时，将令牌存入 Keychain。令牌到期前调用 `refresh(_:)`，用返回的新令牌替换原值。用 Issuer 和用户的 `sub` 共同标识账户。
 
 退出时清除应用会话和本地令牌，再打开 SDK 提供的浏览器退出地址，结束 Users.au 托管会话。[SDK 源码和 API 示例](https://github.com/Users-au/ios-client) · [OAuth 与 OpenID Connect](../guide/oauth-oidc.md)
+
+## 从后端管理用户
+
+用户管理 API 需要服务端应用的密钥。不要把这个密钥放进 App：任何人都能从安装包里提取出来，并用它操作项目里的所有用户。如果要让员工在 App 里封禁、强制下线或删除用户，把请求发到你自己的后端，先检查当前登录的人有没有这个权限，再由后端用 [Node.js 或 Laravel SDK](../guide/api-reference.md#management-sdks) 调用 Users.au。参见[从服务器管理用户](../guide/server-user-management.md)。
