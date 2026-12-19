@@ -404,7 +404,7 @@ The response contains `access_token`, `token_type` (`Bearer`) and `expires_in` (
 
 ### SDKs and starter kits
 
-Install the [Node.js SDK 2.2 release](https://github.com/Users-au/frontend-client/releases/tag/v2.2.0) or the [Laravel SDK 3.2 release](https://github.com/Users-au/laravel-client/releases/tag/v3.2.0) using the commands in the release notes.
+Install the [Node.js SDK 2.3 release](https://github.com/Users-au/frontend-client/releases/tag/v2.3.0) or the [Laravel SDK 3.3 release](https://github.com/Users-au/laravel-client/releases/tag/v3.3.0) using the commands in the release notes.
 
 Use `UserManagementClient` from the Node.js SDK's `@users-au/client/server` entry point or resolve it from the Laravel service container. Both clients obtain and reuse tokens for the scope each method needs. Use the starter instructions for the private management credentials and check your application's staff permissions before calling the API.
 
