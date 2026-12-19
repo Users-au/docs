@@ -28,6 +28,8 @@ description: "通过 OAuth 2.0 和 OpenID Connect 接入 Users.au 登录：Disco
 
 只请求应用使用的[声明和 scope](profiles-preferences.md)。日志中避免记录 Token、回调授权码和密钥。纯浏览器应用使用公开客户端、S256 PKCE 和获准的应用来源。由服务端接入时，可将 OAuth 凭据保存在后端，并单独为浏览器建立应用会话。
 
+如果应用通过系统浏览器登录并接收本机回调，请参阅[桌面与 CLI 登录](../integrations/desktop-client.md)。
+
 ## 推送授权与应用上下文 {#pushed-authorization-and-application-context}
 
 启用 PAR 的机密授权码客户端可以由可信后端向 `/oauth/par` 提交请求，再使用返回的短时 `request_uri` 和 Client ID 将浏览器跳转到授权端点。继续检查一次性 state、使用 S256，并通过原回调地址交换授权码。使用 PAR 前，检查已有 OAuth 客户端的 PAR 开关。

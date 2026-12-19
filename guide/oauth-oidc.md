@@ -28,6 +28,8 @@ For request and response details of every endpoint, see the [API reference](api-
 
 Request the [claims and scopes](profiles-preferences.md) your application uses. Keep tokens, callback codes and secrets out of logs. In a browser app use a public client, S256 PKCE and a permitted application origin. A server-based integration can hold OAuth credentials on the server and expose a separate application session to the browser.
 
+For system browser sign-in with a local callback, see [Desktop and CLI sign-in](../integrations/desktop-client.md).
+
 ## Pushed authorization and application context {#pushed-authorization-and-application-context}
 
 A confidential authorization-code client with PAR enabled can post its request from a trusted backend to `/oauth/par` and send the browser to the authorization endpoint using the returned short-lived `request_uri` and Client ID. Continue checking one-time state, using S256 and exchanging the code with the original callback. Check the PAR setting for existing OAuth clients before enabling it in an integration.
