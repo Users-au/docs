@@ -1,10 +1,10 @@
 ---
-description: "Create, find, update, block and invite Users.au users from your own backend with a server application and the client credentials grant."
+description: "Create, find, update, block, sign out and delete Users.au users from your own backend with a server application and the client credentials grant."
 ---
 
 # Manage users from your server
 
-A backend can manage the people in a Users.au project without anyone signing in: for example, inviting staff when they join, keeping names and emails in step with your own records, or blocking an account when someone leaves. It uses a **server application** and the [User Management API](api-reference.md#user-management).
+A backend can manage the people in a Users.au project without anyone signing in: for example, inviting staff when they join, keeping names and emails in step with your own records, or blocking or deleting an account when someone leaves. It uses a **server application** and the [User Management API](api-reference.md#user-management).
 
 ## Create a server application {#server-applications}
 
@@ -16,8 +16,9 @@ A backend can manage the people in a Users.au project without anyone signing in:
 | --- | --- |
 | `users:read` | List, search and read users. |
 | `users:write` | Change a user's name, email and profile fields that administrators can edit. |
-| `users:block` | Block and unblock users. |
+| `users:block` | Block and unblock users, and sign them out everywhere. |
 | `users:invite` | Create users and send first sign-in invitations. |
+| `users:delete` | Delete users permanently. |
 
 ## Get an access token
 
@@ -32,6 +33,23 @@ curl --fail-with-body "$USERSAU_ORIGIN/oauth/token" \
 
 The token represents the application, not a person. There is no refresh token or ID token: request a new token with the same grant when `expires_in` runs out. Changing the application's permissions or resetting its secret revokes its tokens. Keep the secret and tokens on the server, and use the same project origin for the token and the API calls.
 
+## Use an SDK
+
+The Node.js SDK (`UserManagementClient` from `@users-au/client/server`) and the Laravel SDK (`UserManagementClient` from the service container) request tokens for you, one permission at a time, and cache them. Each API call below has a matching method, for example `deleteUser(id)` or `listSignIns(id)`. See [SDKs and starter kits](api-reference.md#management-sdks) for installation and the full list of methods.
+
+```ts
+import { UserManagementClient } from '@users-au/client/server'
+
+const users = new UserManagementClient({
+  host: process.env.USERSAU_HOST!,
+  clientId: process.env.USERSAU_MANAGEMENT_CLIENT_ID!,
+  clientSecret: process.env.USERSAU_MANAGEMENT_CLIENT_SECRET!,
+})
+
+const { data } = await users.listUsers({ search: 'sam@example.com' })
+await users.signOutUser(data[0].id)
+```
+
 ## Common tasks
 
 | Task | Request |
@@ -42,7 +60,12 @@ The token represents the application, not a person. There is no refresh token or
 | Send the invitation again | `POST /api/management/v1/users/{id}/invitations` |
 | Update a name or email | `PATCH /api/management/v1/users/{id}` |
 | Remove someone's access | `POST /api/management/v1/users/{id}/block` |
+| Sign someone out on every device | `DELETE /api/management/v1/users/{id}/sessions` |
+| Check recent sign-ins | `GET /api/management/v1/users/{id}/sign-ins` |
+| Delete an account | `DELETE /api/management/v1/users/{id}` |
 
-A user's `id` is the same value as the OIDC `sub` your application receives at sign-in, so you can match API results to the accounts you already store. Invitations follow the project's sign-in settings, as described in [Users and invitations](users.md#invite-users). Blocking revokes the person's Users.au sessions and tokens, but not the session your own application keeps; end that yourself.
+A user's `id` is the same value as the OIDC `sub` your application receives at sign-in, so you can match API results to the accounts you already store. Invitations follow the project's sign-in settings, as described in [Users and invitations](users.md#invite-users). Blocking, signing out and deleting all revoke the person's Users.au sessions and tokens, but not the session your own application keeps; end that yourself. Deleting cannot be undone.
+
+Every call is listed for administrators on the project's **Sign-in activity** page, under **User Management API**. See [Activity log](api-reference.md#management-activity).
 
 For request and response fields, status codes and errors, see the [User Management API reference](api-reference.md#user-management).
