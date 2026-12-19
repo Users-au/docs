@@ -1,10 +1,10 @@
 ---
-description: "通过服务端应用和 client credentials 授权，从自己的后端创建、查找、更新、封禁和邀请 Users.au 用户。"
+description: "通过服务端应用和 client credentials 授权，从自己的后端创建、查找、更新、封禁、强制下线和删除 Users.au 用户。"
 ---
 
 # 从服务器管理用户
 
-后端可以在没有人登录的情况下管理 Users.au 项目里的用户，例如员工入职时发送邀请、让姓名和邮箱与自己的系统保持一致、员工离职时封禁账户。这需要一个 **服务端应用** 和 [User Management API](api-reference.md#user-management)。
+后端可以在没有人登录的情况下管理 Users.au 项目里的用户，例如员工入职时发送邀请、让姓名和邮箱与自己的系统保持一致、员工离职时封禁或删除账户。这需要一个 **服务端应用** 和 [User Management API](api-reference.md#user-management)。
 
 ## 创建服务端应用 {#server-applications}
 
@@ -16,8 +16,9 @@ description: "通过服务端应用和 client credentials 授权，从自己的�
 | --- | --- |
 | `users:read` | 列出、搜索和查看用户。 |
 | `users:write` | 修改用户的姓名、邮箱以及管理员可编辑的资料字段。 |
-| `users:block` | 封禁和恢复用户。 |
+| `users:block` | 封禁和恢复用户，让用户在所有设备下线。 |
 | `users:invite` | 创建用户并发送首次登录邀请。 |
+| `users:delete` | 永久删除用户。 |
 
 ## 获取 Access Token
 
@@ -42,7 +43,12 @@ curl --fail-with-body "$USERSAU_ORIGIN/oauth/token" \
 | 重新发送邀请 | `POST /api/management/v1/users/{id}/invitations` |
 | 修改姓名或邮箱 | `PATCH /api/management/v1/users/{id}` |
 | 收回访问权限 | `POST /api/management/v1/users/{id}/block` |
+| 让用户在所有设备下线 | `DELETE /api/management/v1/users/{id}/sessions` |
+| 查看最近的登录 | `GET /api/management/v1/users/{id}/sign-ins` |
+| 删除账户 | `DELETE /api/management/v1/users/{id}` |
 
-用户的 `id` 与应用登录时拿到的 OIDC `sub` 相同，可以直接和已存的账户对应。邀请按项目的登录设置发送，见[用户与邀请](users.md#invite-users)。封禁会撤销此人的 Users.au 会话和 Token，但不会结束你自己应用的会话，这一步要由应用自己处理。
+用户的 `id` 与应用登录时拿到的 OIDC `sub` 相同，可以直接和已存的账户对应。邀请按项目的登录设置发送，见[用户与邀请](users.md#invite-users)。封禁、强制下线和删除都会撤销此人的 Users.au 会话和 Token，但不会结束你自己应用的会话，这一步要由应用自己处理。删除无法撤销。
+
+每次调用都会显示在项目 **登录记录** 页面的 **用户管理 API** 部分，供管理员查看，见[操作日志](api-reference.md#management-activity)。
 
 请求和响应字段、状态码和错误见 [User Management API 参考](api-reference.md#user-management)。
