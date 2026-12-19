@@ -399,6 +399,15 @@ The response contains `access_token`, `token_type` (`Bearer`) and `expires_in` (
 | `POST /api/management/v1/users` | `users:invite` | `201` with User ID and invitation status |
 | `POST /api/management/v1/users/{id}/invitations` | `users:invite` | `200` with invitation status |
 
+### SDKs and starter kits
+
+Install the [Node.js SDK 2.2 release](https://github.com/Users-au/frontend-client/releases/tag/v2.2.0) or the [Laravel SDK 3.2 release](https://github.com/Users-au/laravel-client/releases/tag/v3.2.0) using the commands in the release notes.
+
+Use `UserManagementClient` from the Node.js SDK's `@users-au/client/server` entry point or resolve it from the Laravel service container. Both clients obtain and reuse tokens for the scope each method needs. Use the starter instructions for the private management credentials and check your application's staff permissions before calling the API.
+
+- [Node.js SDK](https://github.com/Users-au/frontend-client#user-management-api-on-nodejs) and [Next.js starter](https://github.com/Users-au/nextjs-starter-kit#manage-usersau-users-from-your-server).
+- [Laravel SDK](https://github.com/Users-au/laravel-client#user-management-api) and [Laravel starter](https://github.com/Users-au/laravel-starter-kit#manage-usersau-users-from-laravel).
+
 ### List and edit users
 
 ```sh
