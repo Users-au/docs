@@ -401,6 +401,8 @@ curl --fail-with-body "$USERSAU_ORIGIN/oauth/token" \
 
 ### SDK 和 Starter Kit
 
+请按发布说明中的命令安装 [Node.js SDK 2.2](https://github.com/Users-au/frontend-client/releases/tag/v2.2.0) 或 [Laravel SDK 3.2](https://github.com/Users-au/laravel-client/releases/tag/v3.2.0)。
+
 Node.js 可以从 `@users-au/client/server` 导入 `UserManagementClient`，Laravel 可以从服务容器解析同名客户端。两种客户端都按操作申请并复用所需权限的令牌。按 starter 指南设置私有的管理应用凭据，并在调用 API 前检查操作人员在你的应用中的权限。
 
 - [Node.js SDK](https://github.com/Users-au/frontend-client#user-management-api-on-nodejs)和 [Next.js starter](https://github.com/Users-au/nextjs-starter-kit#manage-usersau-users-from-your-server)。
