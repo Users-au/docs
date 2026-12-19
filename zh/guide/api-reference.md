@@ -14,7 +14,7 @@ Users.au 项目公开 HTTP 端点的参考。登录流程的叙述说明见 [OAu
 | [`/.well-known/jwks.json`](#jwks) | GET | 无 | ID Token 签名公钥 |
 | [`/oauth/authorize`](#authorize) | GET | 用户会话（浏览器） | 发起授权 |
 | [`/oauth/token`](#token) | POST | 客户端凭据 | 交换授权码、刷新令牌或签发服务端应用令牌 |
-| [`/api/management/v1/users`](#user-management) 及其子路径 | GET、PATCH、POST | 服务端应用的 Bearer 令牌 | 列出、编辑、封禁和邀请用户 |
+| [`/api/management/v1/users`](#user-management) 及其子路径 | GET、PATCH、POST、DELETE | 服务端应用的 Bearer 令牌 | 列出、编辑、封禁、邀请和删除用户，让用户下线，查看登录记录 |
 | [`/api/user`](#userinfo) | GET | Bearer Access Token | UserInfo |
 | [`/api/interface-preferences`](#preferences) | GET、PATCH | Bearer Access Token | 语言、时区和主题 |
 | [`/oauth/par`](#par) | POST | 客户端凭据（Basic） | 推送授权请求 |
@@ -398,12 +398,29 @@ curl --fail-with-body "$USERSAU_ORIGIN/oauth/token" \
 | `POST /api/management/v1/users/{id}/unblock` | `users:block` | `204` |
 | `POST /api/management/v1/users` | `users:invite` | `201`，返回用户 ID 和邀请状态 |
 | `POST /api/management/v1/users/{id}/invitations` | `users:invite` | `200`，返回邀请状态 |
+| `GET /api/management/v1/users/{id}/sign-ins` | `users:read` | `200`，返回一页登录记录 |
+| `DELETE /api/management/v1/users/{id}/sessions` | `users:block` | `204` |
+| `DELETE /api/management/v1/users/{id}` | `users:delete` | `204` |
 
-### SDK 和 Starter Kit
+### SDK 和 Starter Kit {#management-sdks}
 
-请按发布说明中的命令安装 [Node.js SDK 2.2](https://github.com/Users-au/frontend-client/releases/tag/v2.2.0) 或 [Laravel SDK 3.2](https://github.com/Users-au/laravel-client/releases/tag/v3.2.0)。
+请按发布说明中的命令安装 [Node.js SDK 2.3](https://github.com/Users-au/frontend-client/releases/tag/v2.3.0) 或 [Laravel SDK 3.3](https://github.com/Users-au/laravel-client/releases/tag/v3.3.0)。
 
 Node.js 可以从 `@users-au/client/server` 导入 `UserManagementClient`，Laravel 可以从服务容器解析同名客户端。两种客户端都按操作申请并复用所需权限的令牌。按 starter 指南设置私有的管理应用凭据，并在调用 API 前检查操作人员在你的应用中的权限。
+
+| Node.js | Laravel | API 调用 |
+| --- | --- | --- |
+| `listUsers(options)` | `listUsers($options)` | `GET /api/management/v1/users` |
+| `getUser(id)` | `getUser($id)` | `GET /api/management/v1/users/{id}` |
+| `listSignIns(id, options)` | `listSignIns($id, $options)` | `GET /api/management/v1/users/{id}/sign-ins` |
+| `updateUser(id, changes)` | `updateUser($id, $changes)` | `PATCH /api/management/v1/users/{id}` |
+| `blockUser(id)`、`unblockUser(id)` | `blockUser($id)`、`unblockUser($id)` | `POST /api/management/v1/users/{id}/block`、`/unblock` |
+| `signOutUser(id)` | `signOutUser($id)` | `DELETE /api/management/v1/users/{id}/sessions` |
+| `inviteUser(input)` | `inviteUser($input)` | `POST /api/management/v1/users` |
+| `resendInvitation(id)` | `resendInvitation($id)` | `POST /api/management/v1/users/{id}/invitations` |
+| `deleteUser(id)` | `deleteUser($id)` | `DELETE /api/management/v1/users/{id}` |
+
+每个方法所需的权限与上表中对应 API 调用的权限相同。调用失败时抛出 `UserManagementError`（Node.js）或 `UserManagementException`（Laravel），包含 HTTP 状态码，以及可用时的错误码、`Retry-After` 和邀请状态。
 
 - [Node.js SDK](https://github.com/Users-au/frontend-client#user-management-api-on-nodejs)和 [Next.js starter](https://github.com/Users-au/nextjs-starter-kit#manage-usersau-users-from-your-server)。
 - [Laravel SDK](https://github.com/Users-au/laravel-client#user-management-api)和 [Laravel starter](https://github.com/Users-au/laravel-starter-kit#manage-usersau-users-from-laravel)。
@@ -460,6 +477,55 @@ curl --fail-with-body "$USERSAU_ORIGIN/api/management/v1/users?limit=50&status=a
 | `invitation_blocked` | 账号已封禁。重发返回 `409`。 |
 | `invitation_throttled` | 近期已尝试发送邀请。重发返回 `429`。 |
 | `invitation_failed` | Users.au 未能发送邀请。重发返回 `502`。 |
+
+### 让用户下线或删除用户
+
+`DELETE /api/management/v1/users/{id}/sessions` 让用户在所有浏览器和应用中下线：结束其 Users.au 会话，并撤销其访问令牌、刷新令牌和授权码。账户保持可用，用户可以马上重新登录。适合在 Users.au 之外改了密码或邮箱、或设备丢失后使用。如果要阻止用户再次登录，请改用封禁。
+
+`DELETE /api/management/v1/users/{id}` 永久删除账户。Users.au 会先让用户在所有地方下线，再删除账户及其通行密钥、关联的社交账户和记住的设备。此操作无法撤销。删除用户不会减少当月活跃用户数，其登录记录会保留到一年后自动删除。之后同一邮箱可以用来创建新账户。两个接口成功时返回 `204`，用户不存在时返回 `404`。你自己应用保存的会话不受影响。
+
+### 登录记录
+
+```sh
+curl --fail-with-body "$USERSAU_ORIGIN/api/management/v1/users/42/sign-ins?limit=20" \
+  --header "Authorization: Bearer $USERSAU_ACCESS_TOKEN" \
+  --header 'Accept: application/json'
+```
+
+返回该用户成功的登录和失败的登录尝试，最新的在前，与管理员在 **登录记录** 中看到的事件相同。分页方式与用户列表一致：`limit` 为 1 到 100（默认 50），`cursor` 填上一页返回的 `next_cursor`。记录保留一年。
+
+```json
+{
+  "data": [
+    {
+      "id": "1840",
+      "occurred_at": "2026-12-19T01:12:09+00:00",
+      "status": "success",
+      "method": "passkey",
+      "oauth_provider": null,
+      "event": "passkey_login_success",
+      "ip_address": "203.0.113.9",
+      "user_agent": "Mozilla/5.0 ...",
+      "city": "Sydney",
+      "country": "Australia",
+      "suspicious": false
+    }
+  ],
+  "next_cursor": null
+}
+```
+
+| 字段 | 含义 |
+| --- | --- |
+| `status` | `success`、`failed` 或 `blocked`。 |
+| `method` | `password`、`passwordless`（邮件验证码）、`oauth`（社交登录，见 `oauth_provider`）、`passkey`、`2fa` 或 `impersonation`（管理员以该用户身份登录）。 |
+| `event` | 记录的步骤，例如 `login_success`、`login_failed`、`code_failed`、`2fa_failed` 或 `rate_limited`。 |
+| `city`、`country` | 根据 IP 地址估算的位置，未知时为 `null`。 |
+| `suspicious` | Users.au 标记为可疑时为 `true`。 |
+
+### 操作日志 {#management-activity}
+
+Users.au 会记录每一次用户管理 API 调用：调用的应用、操作、涉及的用户和调用方 IP。管理员可以在 **登录记录** 页面的 **用户管理 API** 部分看到这些调用。记录中保留用户的邮箱，删除用户后仍能辨认。记录保留一年后删除。
 
 ### 管理 API 错误
 

@@ -14,7 +14,7 @@ Every project has its own origin, for example `https://identity.example.com`. Al
 | [`/.well-known/jwks.json`](#jwks) | GET | None | ID token signing key |
 | [`/oauth/authorize`](#authorize) | GET | User session (browser) | Start authorization |
 | [`/oauth/token`](#token) | POST | Client credentials | Exchange a code, refresh a token, or issue a server application token |
-| [`/api/management/v1/users`](#user-management) and subpaths | GET, PATCH, POST | Server application Bearer token | List, edit, block and invite users |
+| [`/api/management/v1/users`](#user-management) and subpaths | GET, PATCH, POST, DELETE | Server application Bearer token | List, edit, block, invite and delete users, sign them out and read their sign-ins |
 | [`/api/user`](#userinfo) | GET | Bearer access token | UserInfo |
 | [`/api/interface-preferences`](#preferences) | GET, PATCH | Bearer access token | Language, time zone and theme |
 | [`/oauth/par`](#par) | POST | Client credentials (Basic) | Pushed authorization request |
@@ -398,12 +398,29 @@ The response contains `access_token`, `token_type` (`Bearer`) and `expires_in` (
 | `POST /api/management/v1/users/{id}/unblock` | `users:block` | `204` |
 | `POST /api/management/v1/users` | `users:invite` | `201` with User ID and invitation status |
 | `POST /api/management/v1/users/{id}/invitations` | `users:invite` | `200` with invitation status |
+| `GET /api/management/v1/users/{id}/sign-ins` | `users:read` | `200` with the first or next page of sign-ins |
+| `DELETE /api/management/v1/users/{id}/sessions` | `users:block` | `204` |
+| `DELETE /api/management/v1/users/{id}` | `users:delete` | `204` |
 
-### SDKs and starter kits
+### SDKs and starter kits {#management-sdks}
 
-Install the [Node.js SDK 2.2 release](https://github.com/Users-au/frontend-client/releases/tag/v2.2.0) or the [Laravel SDK 3.2 release](https://github.com/Users-au/laravel-client/releases/tag/v3.2.0) using the commands in the release notes.
+Install the [Node.js SDK 2.3 release](https://github.com/Users-au/frontend-client/releases/tag/v2.3.0) or the [Laravel SDK 3.3 release](https://github.com/Users-au/laravel-client/releases/tag/v3.3.0) using the commands in the release notes.
 
 Use `UserManagementClient` from the Node.js SDK's `@users-au/client/server` entry point or resolve it from the Laravel service container. Both clients obtain and reuse tokens for the scope each method needs. Use the starter instructions for the private management credentials and check your application's staff permissions before calling the API.
+
+| Node.js | Laravel | API call |
+| --- | --- | --- |
+| `listUsers(options)` | `listUsers($options)` | `GET /api/management/v1/users` |
+| `getUser(id)` | `getUser($id)` | `GET /api/management/v1/users/{id}` |
+| `listSignIns(id, options)` | `listSignIns($id, $options)` | `GET /api/management/v1/users/{id}/sign-ins` |
+| `updateUser(id, changes)` | `updateUser($id, $changes)` | `PATCH /api/management/v1/users/{id}` |
+| `blockUser(id)`, `unblockUser(id)` | `blockUser($id)`, `unblockUser($id)` | `POST /api/management/v1/users/{id}/block`, `/unblock` |
+| `signOutUser(id)` | `signOutUser($id)` | `DELETE /api/management/v1/users/{id}/sessions` |
+| `inviteUser(input)` | `inviteUser($input)` | `POST /api/management/v1/users` |
+| `resendInvitation(id)` | `resendInvitation($id)` | `POST /api/management/v1/users/{id}/invitations` |
+| `deleteUser(id)` | `deleteUser($id)` | `DELETE /api/management/v1/users/{id}` |
+
+Each method needs the permission listed for its API call in the table above. Failed calls throw `UserManagementError` (Node.js) or `UserManagementException` (Laravel) with the HTTP status and, when available, the error code, `Retry-After` value and invitation status.
 
 - [Node.js SDK](https://github.com/Users-au/frontend-client#user-management-api-on-nodejs) and [Next.js starter](https://github.com/Users-au/nextjs-starter-kit#manage-usersau-users-from-your-server).
 - [Laravel SDK](https://github.com/Users-au/laravel-client#user-management-api) and [Laravel starter](https://github.com/Users-au/laravel-starter-kit#manage-usersau-users-from-laravel).
@@ -460,6 +477,55 @@ A `201` means the account was created. Check `invitation_status` for the deliver
 | `invitation_blocked` | The account is blocked. Resend returns `409`. |
 | `invitation_throttled` | An invitation was sent or attempted recently. Resend returns `429`. |
 | `invitation_failed` | Users.au could not send the invitation. Resend returns `502`. |
+
+### Sign a user out or delete them
+
+`DELETE /api/management/v1/users/{id}/sessions` signs the user out of every browser and application: it ends their Users.au sessions and revokes their access tokens, refresh tokens and authorization codes. The account stays active, so the user can sign in again straight away. Use it after a password or email change made outside Users.au, or when a device is lost. To stop the user from signing in again, [block](#list-and-edit-users) them instead.
+
+`DELETE /api/management/v1/users/{id}` deletes the account permanently. Users.au first signs the user out everywhere, then removes the account with its passkeys, linked social accounts and remembered devices. It cannot be undone. Deleting a user does not lower the current month's active user count, and their sign-in activity stays until it is deleted after one year. The same email address can be used for a new account afterwards. Both endpoints return `204`, or `404` if the user does not exist. Sessions kept by your own application are not affected.
+
+### Sign-in activity
+
+```sh
+curl --fail-with-body "$USERSAU_ORIGIN/api/management/v1/users/42/sign-ins?limit=20" \
+  --header "Authorization: Bearer $USERSAU_ACCESS_TOKEN" \
+  --header 'Accept: application/json'
+```
+
+Returns the user's completed sign-ins and failed sign-in attempts, newest first: the same events administrators see in **Sign-in activity**. Pages work like the user list: `limit` from 1 to 100 (default 50), and `cursor` set to the previous page's `next_cursor`. Activity is kept for one year.
+
+```json
+{
+  "data": [
+    {
+      "id": "1840",
+      "occurred_at": "2026-12-19T01:12:09+00:00",
+      "status": "success",
+      "method": "passkey",
+      "oauth_provider": null,
+      "event": "passkey_login_success",
+      "ip_address": "203.0.113.9",
+      "user_agent": "Mozilla/5.0 ...",
+      "city": "Sydney",
+      "country": "Australia",
+      "suspicious": false
+    }
+  ],
+  "next_cursor": null
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `status` | `success`, `failed` or `blocked`. |
+| `method` | `password`, `passwordless` (emailed code), `oauth` (social sign-in, see `oauth_provider`), `passkey`, `2fa` or `impersonation` (an administrator signed in as the user). |
+| `event` | The step that was recorded, for example `login_success`, `login_failed`, `code_failed`, `2fa_failed` or `rate_limited`. |
+| `city`, `country` | Approximate location from the IP address, or `null` when unknown. |
+| `suspicious` | `true` when Users.au flagged the attempt. |
+
+### Activity log {#management-activity}
+
+Users.au records every User Management API call: the application, the operation, the user it applied to and the caller's IP address. Administrators see these calls under **User Management API** on the **Sign-in activity** page. The entry keeps the user's email address, so a deleted user can still be identified. Entries are deleted after one year.
 
 ### Management API errors
 
