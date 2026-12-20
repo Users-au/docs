@@ -4,6 +4,8 @@ description: "Add Users.au sign-in to a desktop or CLI app using the system brow
 
 # Desktop and CLI sign-in
 
+![System browser sign-in opened from a terminal](/images/integrations/desktop-cli.svg)
+
 A desktop or CLI application opens the user's default browser to sign in with Users.au. The app receives the authorization code through a local callback and exchanges it for tokens using S256 PKCE.
 
 ## Register your application
@@ -12,7 +14,7 @@ A desktop or CLI application opens the user's default browser to sign in with Us
 2. Enter the **Internal name**, the **Name shown to users** during sign-in or consent, and a **Callback address**.
 3. Select **Create**. Copy the **Issuer URL** and **Application ID (Client ID)** from the details page. Configure your OAuth or OIDC library for a public client with token endpoint authentication set to **none**. Users.au issues no client secret for this type.
 
-## Choose one callback address
+## Register callback URLs
 
 | Callback | Example | How to receive the response |
 | --- | --- | --- |
@@ -20,7 +22,7 @@ A desktop or CLI application opens the user's default browser to sign in with Us
 | IPv6 loopback | `http://[::1]/oauth/callback` | Bind a temporary listener to `::1`. |
 | Custom URL scheme | `com.example.myapp:/oauth/callback` | Register the reverse-domain scheme with the operating system and handle the URL in your app. |
 
-Each application has one registered callback. With loopback HTTP, use the registered IP address and path exactly. Set the port in the authorization request to the port your listener actually uses. For example, `http://127.0.0.1/oauth/callback` can be registered and `http://127.0.0.1:49152/oauth/callback` sent at runtime. Use the IP literal in the URL and leave out credentials, query parameters and fragments. A custom URL must match the registered address exactly.
+Register the callback URLs this application uses. You can add up to 10 distinct addresses. With loopback HTTP, use the registered IP address and path exactly. Set the port in the authorization request to the port your listener actually uses. For example, `http://127.0.0.1/oauth/callback` can be registered and `http://127.0.0.1:49152/oauth/callback` sent at runtime. Use the IP literal in the URL and leave out credentials, query parameters and fragments. A custom URL must match the registered address exactly.
 
 ## Open the browser and exchange the code
 

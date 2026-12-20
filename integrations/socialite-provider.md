@@ -4,6 +4,8 @@ description: "Use Users.au as an OAuth provider in Laravel Socialite when your a
 
 # Laravel Socialite
 
+![A Users.au account connected through Socialite](/images/integrations/socialite.svg)
+
 Use `users-au/socialite-provider` when your Laravel app already owns its sign-in controllers and user model. The provider handles the OAuth redirect, the code exchange and the user's profile. Your app decides how to find or create the local account and what the person may do. If you would rather have ready-made routes and account syncing, use the [Laravel Client](laravel-client.md).
 
 Version 2 needs PHP 8.5 and Laravel 12.

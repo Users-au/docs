@@ -4,6 +4,8 @@ description: "通过 NextAuth 在服务端接入 Users.au 登录的 Next.js 模�
 
 # Next.js Starter Kit
 
+![受登录保护的 Next.js 账户页面](/images/integrations/nextjs.svg)
+
 使用 Next.js Starter Kit 与 NextAuth v4 在服务端完成登录。模板包含登录后控制台、仅允许选定 Users.au 账户访问的选项，以及 Vercel 部署示例。
 
 ## 试用在线演示

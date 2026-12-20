@@ -4,6 +4,8 @@ description: "Add Users.au sign-in to a browser app with @users-au/client for Ja
 
 # Frontend Client
 
+![Browser sign-in and user profile](/images/integrations/web.svg)
+
 `@users-au/client` adds Users.au sign-in to browser applications written in plain JavaScript or TypeScript, Vue 3, React or Next.js (client components). It uses the authorization code flow with PKCE, so the browser never holds a client secret.
 
 For server-owned sessions, a client secret or [pushed authorization](../guide/oauth-oidc.md#pushed-authorization-and-application-context), use a backend or the [Next.js Starter Kit](nextjs-starter-kit.md). To manage users from Node.js, see [Manage users from your server](../guide/server-user-management.md).

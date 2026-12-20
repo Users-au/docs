@@ -4,6 +4,8 @@ description: "用 @users-au/client 为 JavaScript、TypeScript、Vue 3、React �
 
 # Frontend Client
 
+![网页登录与用户资料](/images/integrations/web.svg)
+
 `@users-au/client` 为原生 JavaScript 或 TypeScript、Vue 3、React 和 Next.js（客户端组件）的浏览器应用接入 Users.au 登录。它使用带 PKCE 的授权码流程，浏览器里不需要 Client Secret。
 
 如果需要服务端会话、Client Secret 或[推送授权](../guide/oauth-oidc.md#pushed-authorization-and-application-context)，请使用后端或 [Next.js Starter Kit](nextjs-starter-kit.md)。如果要在 Node.js 中管理用户，见[从服务器管理用户](../guide/server-user-management.md)。

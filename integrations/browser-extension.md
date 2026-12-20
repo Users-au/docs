@@ -4,6 +4,8 @@ description: "Connect a Chrome, Edge or Firefox browser extension to Users.au wi
 
 # Sign in from a browser extension
 
+![Browser extension opening Users.au sign-in](/images/integrations/browser-extension.svg)
+
 A Chrome, Edge or Firefox extension can open your Users.au sign-in page through the browser's identity API. The browser returns the authorization code to the extension. The extension exchanges it using S256 PKCE.
 
 ## Register the extension

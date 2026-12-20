@@ -4,6 +4,8 @@ description: "用 users-au/laravel-client 为已有 Laravel 应用接入 Users.a
 
 # Laravel Client
 
+![登录后的 Laravel 账户页面](/images/integrations/laravel.svg)
+
 `users-au/laravel-client` 为已有 Laravel 应用接入 Users.au 托管登录。它注册登录、回调、注册、账户和退出路由，每次登录时创建或更新本地用户，并用 Laravel 的会话守卫让用户登录。新应用建议从 [Laravel Starter Kit](laravel-starter-kit.md) 开始；如果应用已经有自己的登录控制器，请改用 [Laravel Socialite](socialite-provider.md)。
 
 3.3 版需要 PHP 8.5 和 Laravel 12。

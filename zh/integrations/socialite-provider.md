@@ -4,6 +4,8 @@ description: "已有登录控制器和用户模型的 Laravel 应用，可在 So
 
 # Laravel Socialite
 
+![通过 Socialite 关联 Users.au 账户](/images/integrations/socialite.svg)
+
 如果 Laravel 应用已经有自己的登录控制器和用户模型，请使用 `users-au/socialite-provider`。它负责 OAuth 跳转、授权码交换和读取用户资料；如何查找或创建本地账户、用户能做什么，由你的应用决定。如果更想要现成的路由和账户同步，请使用 [Laravel Client](laravel-client.md)。
 
 第 2 版需要 PHP 8.5 和 Laravel 12。

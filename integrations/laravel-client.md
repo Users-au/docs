@@ -4,6 +4,8 @@ description: "Add Users.au hosted sign-in to an existing Laravel application wit
 
 # Laravel Client
 
+![Laravel account dashboard after sign-in](/images/integrations/laravel.svg)
+
 `users-au/laravel-client` adds hosted Users.au sign-in to an existing Laravel application. It registers the sign-in, callback, registration, account and sign-out routes, creates or updates the local user on each sign-in, and signs the user in with Laravel's session guard. For a new application, start from the [Laravel Starter Kit](laravel-starter-kit.md). If your app already has its own sign-in controllers, use [Laravel Socialite](socialite-provider.md) instead.
 
 Version 3.3 needs PHP 8.5 and Laravel 12.
