@@ -7,6 +7,7 @@ description: "Choose a Users.au SDK, starter kit or guide for JavaScript, Vue, R
 | Application | Guide | What it provides |
 | --- | --- | --- |
 | Vanilla JavaScript or TypeScript, Vue 3, React, browser-based Next.js | [Frontend Client](frontend-client.md) | Browser sign-in with authorization code and PKCE. |
+| Chrome, Edge or Firefox extension | [Browser extension sign-in](browser-extension.md) | Use the browser identity API with S256 PKCE. |
 | Native iOS app | [iOS SDK](ios-client.md) | Hosted sign-in with Swift and the system authentication sheet. |
 | Native Android app | [Android SDK](android-client.md) | Hosted sign-in with Kotlin and browser Custom Tabs. |
 | Desktop or CLI app | [Desktop and CLI sign-in](desktop-client.md) | Hosted sign-in in the system browser with a loopback or custom callback. |
