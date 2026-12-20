@@ -7,6 +7,7 @@ const english = {
   build: 'Build',
   integrate: 'Integrations',
   integrationsOverview: 'Choose an integration',
+  browserExtension: 'Browser extension',
   desktopClient: 'Desktop and CLI',
   protocol: 'OAuth & OpenID Connect',
   identity: 'Profiles & preferences',
@@ -27,6 +28,7 @@ const chinese = {
   build: '开发接入',
   integrate: '应用接入',
   integrationsOverview: '选择接入方式',
+  browserExtension: '浏览器扩展',
   desktopClient: '桌面与 CLI',
   protocol: 'OAuth 与 OpenID Connect',
   identity: '资料与界面偏好',
@@ -45,6 +47,7 @@ const chinese = {
 function sidebar(prefix, labels) {
   const integrations = [
     ['Frontend Client', 'frontend-client'],
+    [labels.browserExtension, 'browser-extension'],
     ['iOS SDK', 'ios-client'],
     ['Android SDK', 'android-client'],
     [labels.desktopClient, 'desktop-client'],
