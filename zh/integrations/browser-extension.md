@@ -4,6 +4,8 @@ description: "使用授权码和 S256 PKCE，让 Chrome、Edge 或 Firefox 浏�
 
 # 从浏览器扩展登录
 
+![浏览器扩展打开 Users.au 登录窗口](/images/integrations/browser-extension.svg)
+
 Chrome、Edge 或 Firefox 扩展可以通过浏览器的 identity API 打开 Users.au 登录页面。浏览器将授权码交还给扩展，扩展再用 S256 PKCE 交换令牌。
 
 ## 登记扩展

@@ -14,7 +14,7 @@ A desktop or CLI application opens the user's default browser to sign in with Us
 2. Enter the **Internal name**, the **Name shown to users** during sign-in or consent, and a **Callback address**.
 3. Select **Create**. Copy the **Issuer URL** and **Application ID (Client ID)** from the details page. Configure your OAuth or OIDC library for a public client with token endpoint authentication set to **none**. Users.au issues no client secret for this type.
 
-## Choose one callback address
+## Register callback URLs
 
 | Callback | Example | How to receive the response |
 | --- | --- | --- |

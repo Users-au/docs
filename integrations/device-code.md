@@ -4,6 +4,8 @@ description: "Use the OAuth 2.0 device authorization grant to sign users in to a
 
 # Sign in with a device code
 
+![A TV displays a device code and a phone shows where to enter it](/images/integrations/tv-device-code.svg)
+
 Use device codes when the application cannot conveniently open a browser. The device displays a code. The user opens your Users.au project on a phone or computer, signs in and confirms the request. The device then exchanges its device code for tokens.
 
 ## Register the application
