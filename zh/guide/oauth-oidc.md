@@ -30,6 +30,12 @@ description: "通过 OAuth 2.0 和 OpenID Connect 接入 Users.au 登录：Disco
 
 如果应用通过系统浏览器登录并接收本机回调，请参阅[桌面与 CLI 登录](../integrations/desktop-client.md)。
 
+## 登记回调地址
+
+在 **应用** 中打开 OAuth 应用，添加应用会用到的每个回调地址。网页、移动和桌面应用最多可登记 10 个不同的回调地址，例如分别为生产环境和预览环境登记一个。发起授权时将当前环境的回调地址作为 `redirect_uri`，交换授权码时继续使用同一个值。
+
+授权时，回调地址须与某个已登记的地址完全一致。使用 `127.0.0.1` 或 `[::1]` 的 HTTP 回环地址时，端口可以变化。逐一登记所需路径，并保留应用实际发送的末尾斜杠。
+
 ## 推送授权与应用上下文 {#pushed-authorization-and-application-context}
 
 启用 PAR 的机密授权码客户端可以由可信后端向 `/oauth/par` 提交请求，再使用返回的短时 `request_uri` 和 Client ID 将浏览器跳转到授权端点。继续检查一次性 state、使用 S256，并通过原回调地址交换授权码。使用 PAR 前，检查已有 OAuth 客户端的 PAR 开关。
