@@ -17,6 +17,8 @@ description: "通过 OAuth 2.0 和 OpenID Connect 接入 Users.au 登录：Disco
 | 发起带品牌信息的账户管理或退出流程 | `POST /oauth/context` |
 | [退出](#sign-out) Users.au 登录 | `GET /logout` |
 
+CLI、电视或其他不便打开浏览器的设备可使用[设备码登录](../integrations/device-code.md)。
+
 各端点的请求和响应详情见 [API 参考](api-reference.md)。
 
 ## 授权码登录

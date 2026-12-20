@@ -17,6 +17,8 @@ Read the discovery document at your project's sign-in origin, for example `https
 | Start branded account or logout navigation | `POST /oauth/context` |
 | [Sign out](#sign-out) of Users.au | `GET /logout` |
 
+For a CLI, TV or other device where a browser is impractical, use [device code sign-in](../integrations/device-code.md).
+
 For request and response details of every endpoint, see the [API reference](api-reference.md).
 
 ## Authorization-code sign-in
