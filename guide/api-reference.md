@@ -13,6 +13,7 @@ Every project has its own origin, for example `https://identity.example.com`. Al
 | [`/.well-known/openid-configuration`](#discovery) | GET | None | OIDC discovery document |
 | [`/.well-known/jwks.json`](#jwks) | GET | None | ID token signing key |
 | [`/oauth/authorize`](#authorize) | GET | User session (browser) | Start authorization |
+| [`/oauth/device/code`](../integrations/device-code.md) | POST | Device application Client ID | Request a device code and verification URL |
 | [`/oauth/token`](#token) | POST | Client credentials | Exchange a code, refresh a token, or issue a server application token |
 | [`/api/management/v1/users`](#user-management) and subpaths | GET, PATCH, POST, DELETE | Server application Bearer token | List, edit, block, invite and delete users, sign them out and read their sign-ins |
 | [`/api/user`](#userinfo) | GET | Bearer access token | UserInfo |
@@ -42,6 +43,7 @@ No authentication. Returns the issuer and endpoint URLs for the project that ser
   "issuer": "https://identity.example.com",
   "authorization_endpoint": "https://identity.example.com/oauth/authorize",
   "pushed_authorization_request_endpoint": "https://identity.example.com/oauth/par",
+  "device_authorization_endpoint": "https://identity.example.com/oauth/device/code",
   "token_endpoint": "https://identity.example.com/oauth/token",
   "userinfo_endpoint": "https://identity.example.com/api/user",
   "jwks_uri": "https://identity.example.com/.well-known/jwks.json",

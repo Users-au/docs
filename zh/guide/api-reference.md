@@ -13,6 +13,7 @@ Users.au 项目公开 HTTP 端点的参考。登录流程的叙述说明见 [OAu
 | [`/.well-known/openid-configuration`](#discovery) | GET | 无 | OIDC Discovery 文档 |
 | [`/.well-known/jwks.json`](#jwks) | GET | 无 | ID Token 签名公钥 |
 | [`/oauth/authorize`](#authorize) | GET | 用户会话（浏览器） | 发起授权 |
+| [`/oauth/device/code`](../integrations/device-code.md) | POST | 设备码应用的 Client ID | 请求设备码和验证地址 |
 | [`/oauth/token`](#token) | POST | 客户端凭据 | 交换授权码、刷新令牌或签发服务端应用令牌 |
 | [`/api/management/v1/users`](#user-management) 及其子路径 | GET、PATCH、POST、DELETE | 服务端应用的 Bearer 令牌 | 列出、编辑、封禁、邀请和删除用户，让用户下线，查看登录记录 |
 | [`/api/user`](#userinfo) | GET | Bearer Access Token | UserInfo |
@@ -42,6 +43,7 @@ GET /.well-known/openid-configuration
   "issuer": "https://identity.example.com",
   "authorization_endpoint": "https://identity.example.com/oauth/authorize",
   "pushed_authorization_request_endpoint": "https://identity.example.com/oauth/par",
+  "device_authorization_endpoint": "https://identity.example.com/oauth/device/code",
   "token_endpoint": "https://identity.example.com/oauth/token",
   "userinfo_endpoint": "https://identity.example.com/api/user",
   "jwks_uri": "https://identity.example.com/.well-known/jwks.json",

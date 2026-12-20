@@ -30,6 +30,8 @@ Request the [claims and scopes](profiles-preferences.md) your application uses. 
 
 For system browser sign-in with a local callback, see [Desktop and CLI sign-in](../integrations/desktop-client.md).
 
+For a CLI, TV or other device where a browser is impractical, use [device code sign-in](../integrations/device-code.md).
+
 ## Pushed authorization and application context {#pushed-authorization-and-application-context}
 
 A confidential authorization-code client with PAR enabled can post its request from a trusted backend to `/oauth/par` and send the browser to the authorization endpoint using the returned short-lived `request_uri` and Client ID. Continue checking one-time state, using S256 and exchanging the code with the original callback. Check the PAR setting for existing OAuth clients before enabling it in an integration.
