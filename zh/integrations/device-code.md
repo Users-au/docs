@@ -8,6 +8,8 @@ description: "用 OAuth 2.0 设备授权让用户在 CLI、电视及其他不便
 
 应用不方便打开浏览器时，可以使用设备码。设备显示短码，用户用手机或电脑打开你的 Users.au 项目，登录并确认请求。随后设备使用设备码交换令牌。
 
+[Android TV 示例](https://github.com/Users-au/tv-starter-kit/blob/main/README.zh-CN.md) 会在电视上显示短码和二维码。[CLI 示例](https://github.com/Users-au/cli-starter-kit/blob/main/README.zh-CN.md) 也支持设备码登录。
+
 ## 登记应用
 
 在项目的 **应用** 设置中创建 **设备码** 应用。填写内部名称和授权页显示名称。可以填写应用网站，让用户在确认页上核对域名。从应用详情复制签发方（Issuer）和 Client ID。设备使用公开的 Client ID。

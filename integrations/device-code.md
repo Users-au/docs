@@ -8,6 +8,8 @@ description: "Use the OAuth 2.0 device authorization grant to sign users in to a
 
 Use device codes when the application cannot conveniently open a browser. The device displays a code. The user opens your Users.au project on a phone or computer, signs in and confirms the request. The device then exchanges its device code for tokens.
 
+The [Android TV Starter Kit](https://github.com/Users-au/tv-starter-kit) displays the code and a QR code. The [CLI Starter Kit](https://github.com/Users-au/cli-starter-kit) also supports device-code sign-in.
+
 ## Register the application
 
 In your project's **Applications** settings, create a **Device code** application. Enter an internal name and the name users will see. Add your website if you have one so users can recognize its domain on the confirmation page. Copy the issuer and Client ID from the application details. The device uses a public Client ID.

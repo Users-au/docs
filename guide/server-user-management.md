@@ -8,6 +8,8 @@ description: "Create, find, update, block, sign out and delete Users.au users fr
 
 A backend can manage the people in a Users.au project without anyone signing in: for example, inviting staff when they join, keeping names and emails in step with your own records, or blocking or deleting an account when someone leaves. It uses a **server application** and the [User Management API](api-reference.md#user-management).
 
+The [Server Starter Kit](https://github.com/Users-au/server-starter-kit) reads the user directory from Node.js using only the `users:read` permission.
+
 ## Create a server application {#server-applications}
 
 1. As the project owner, open **Connected applications (OAuth)** and create an application of type **Server application**.
