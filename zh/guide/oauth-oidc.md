@@ -17,6 +17,8 @@ description: "通过 OAuth 2.0 和 OpenID Connect 接入 Users.au 登录：Disco
 | 发起带品牌信息的账户管理或退出流程 | `POST /oauth/context` |
 | [退出](#sign-out) Users.au 登录 | `GET /logout` |
 
+CLI、电视或其他不便打开浏览器的设备可使用[设备码登录](../integrations/device-code.md)。
+
 各端点的请求和响应详情见 [API 参考](api-reference.md)。
 
 ## 授权码登录
@@ -29,6 +31,12 @@ description: "通过 OAuth 2.0 和 OpenID Connect 接入 Users.au 登录：Disco
 只请求应用使用的[声明和 scope](profiles-preferences.md)。日志中避免记录 Token、回调授权码和密钥。纯浏览器应用使用公开客户端、S256 PKCE 和获准的应用来源。由服务端接入时，可将 OAuth 凭据保存在后端，并单独为浏览器建立应用会话。
 
 如果应用通过系统浏览器登录并接收本机回调，请参阅[桌面与 CLI 登录](../integrations/desktop-client.md)。
+
+## 登记回调地址
+
+在 **应用** 中打开 OAuth 应用，添加应用会用到的每个回调地址。网页、移动和桌面应用最多可登记 10 个不同的回调地址，例如分别为生产环境和预览环境登记一个。发起授权时将当前环境的回调地址作为 `redirect_uri`，交换授权码时继续使用同一个值。
+
+授权时，回调地址须与某个已登记的地址完全一致。使用 `127.0.0.1` 或 `[::1]` 的 HTTP 回环地址时，端口可以变化。逐一登记所需路径，并保留应用实际发送的末尾斜杠。
 
 ## 推送授权与应用上下文 {#pushed-authorization-and-application-context}
 

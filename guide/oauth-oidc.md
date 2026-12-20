@@ -17,6 +17,8 @@ Read the discovery document at your project's sign-in origin, for example `https
 | Start branded account or logout navigation | `POST /oauth/context` |
 | [Sign out](#sign-out) of Users.au | `GET /logout` |
 
+For a CLI, TV or other device where a browser is impractical, use [device code sign-in](../integrations/device-code.md).
+
 For request and response details of every endpoint, see the [API reference](api-reference.md).
 
 ## Authorization-code sign-in
@@ -29,6 +31,12 @@ For request and response details of every endpoint, see the [API reference](api-
 Request the [claims and scopes](profiles-preferences.md) your application uses. Keep tokens, callback codes and secrets out of logs. In a browser app use a public client, S256 PKCE and a permitted application origin. A server-based integration can hold OAuth credentials on the server and expose a separate application session to the browser.
 
 For system browser sign-in with a local callback, see [Desktop and CLI sign-in](../integrations/desktop-client.md).
+
+## Register callback URLs
+
+In **Applications**, open your OAuth application and add each callback URL that the application uses. Web, mobile, and desktop applications can register up to 10 distinct callback URLs, such as one each for production and staging. Send the callback for the current environment as `redirect_uri` and use the same value to exchange the authorization code.
+
+For authorization, the address must match a registered URL exactly. With HTTP loopback callbacks on `127.0.0.1` or `[::1]`, the port may vary. Register each path explicitly and include any trailing slash your application sends.
 
 ## Pushed authorization and application context {#pushed-authorization-and-application-context}
 
