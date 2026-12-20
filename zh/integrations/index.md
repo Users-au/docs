@@ -1,8 +1,10 @@
 ---
-description: "为 JavaScript、Vue、React、Next.js、iOS、Android、桌面与 CLI、Laravel、Socialite 或 Synology DSM 选择 Users.au 的 SDK、模板或接入指南。"
+description: "为网页、iOS、Android、桌面、CLI、浏览器扩展、Android TV 或服务端应用选择 Users.au OAuth 接入方式，查看 SDK、接入指南与示例项目。"
 ---
 
-# 选择接入方式
+# 选择 Users.au 接入方式
+
+应用可以打开浏览器时，使用带 PKCE 的授权码流程。电视或无法打开浏览器的 CLI 可以显示设备码，由用户在另一台设备上登录确认。后端可以用客户端凭据管理 Users.au 项目中的用户。
 
 | 应用 | 指南 | 提供的功能 |
 | --- | --- | --- |

@@ -27,6 +27,8 @@ English pages live in the repository root, `guide/` and `integrations/`. Add Chi
 
 Start every page with a `description` in its front matter. The build uses it for the page's meta description, Open Graph tags and the generated `llms.txt`, and adds canonical and `hreflang` links between the English and Chinese pages. Add new pages to the sidebar in `.vitepress/config.mjs`.
 
+The build publishes Markdown alongside the canonical HTML pages and generates English and Chinese catalogs at `/llms.txt` and `/zh/llms.txt`. The catalogs link to the Markdown files for tools that read plain text.
+
 ## Deployment
 
 The GitHub Actions workflow builds on every pull request. A push to `main` publishes the checked revision to Vercel after the build and dependency audit pass. The workflow can also be run manually from `main`.

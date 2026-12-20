@@ -1,5 +1,5 @@
-import { writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { dirname, join } from 'node:path'
 import { defineConfig } from 'vitepress'
 
 const english = {
@@ -111,8 +111,20 @@ function navigation(prefix, labels, website) {
 
 const hostname = 'https://docs.users.au'
 const locales = {
-  root: { title: 'Users.au Docs', lang: 'en-AU', og: 'en_AU' },
-  zh: { title: 'Users.au 文档', lang: 'zh-CN', og: 'zh_CN' },
+  root: {
+    title: 'Users.au Docs',
+    lang: 'en-AU',
+    og: 'en_AU',
+    description: 'Set up hosted authentication for apps and devices with Users.au. Learn about OAuth 2.0, OpenID Connect, SDKs, starter kits and the User Management API.',
+    sourceLabel: 'Read the HTML guide',
+  },
+  zh: {
+    title: 'Users.au 文档',
+    lang: 'zh-CN',
+    og: 'zh_CN',
+    description: '为应用和设备配置 Users.au 托管登录。查看 OAuth 2.0、OpenID Connect、SDK、示例项目和用户管理 API 的接入指南。',
+    sourceLabel: '阅读网页指南',
+  },
 }
 
 // Page path without extension, as served with clean URLs: '' for the home page.
@@ -125,9 +137,25 @@ function pageUrl(relativePath) {
 }
 
 const pageSummaries = new Map()
+const publisher = {
+  '@type': 'Organization',
+  '@id': 'https://www.users.au/#organization',
+  name: 'Users.au',
+  url: 'https://www.users.au/',
+}
+const website = {
+  '@type': 'WebSite',
+  '@id': `${hostname}/#website`,
+  name: locales.root.title,
+  url: `${hostname}/`,
+  inLanguage: [locales.root.lang, locales.zh.lang],
+  publisher: { '@id': publisher['@id'] },
+}
 
 function head({ pageData, siteConfig }) {
-  if (pageData.isNotFound || pageData.relativePath === '404.md') return []
+  if (pageData.isNotFound || pageData.relativePath === '404.md') {
+    return [['meta', { name: 'robots', content: 'noindex, follow' }]]
+  }
   const isChinese = pageData.relativePath.startsWith('zh/')
   const locale = isChinese ? locales.zh : locales.root
   const english = isChinese ? pageData.relativePath.slice(3) : pageData.relativePath
@@ -135,12 +163,16 @@ function head({ pageData, siteConfig }) {
   const hasChinese = siteConfig.pages.includes(chinese)
   const url = pageUrl(pageData.relativePath)
   const isHome = pageData.frontmatter.layout === 'home'
-  const title = isHome ? locale.title : `${pageData.title} | ${locale.title}`
-  const description = pageData.description || siteConfig.site.locales[isChinese ? 'zh' : 'root']?.description || siteConfig.site.description
+  const isOverview = english === 'integrations/index.md'
+  const isArticle = !isHome && !isOverview
+  const name = isHome ? locale.title : pageData.title
+  const title = isHome ? name : `${name} | ${locale.title}`
+  const description = pageData.description || locale.description
 
   const tags = [
     ['link', { rel: 'canonical', href: url }],
-    ['meta', { property: 'og:type', content: isHome ? 'website' : 'article' }],
+    ['link', { rel: 'alternate', type: 'text/markdown', href: `${hostname}/${pageData.relativePath}` }],
+    ['meta', { property: 'og:type', content: isArticle ? 'article' : 'website' }],
     ['meta', { property: 'og:site_name', content: locale.title }],
     ['meta', { property: 'og:locale', content: locale.og }],
     ['meta', { property: 'og:url', content: url }],
@@ -155,65 +187,105 @@ function head({ pageData, siteConfig }) {
       ['link', { rel: 'alternate', hreflang: 'en-AU', href: pageUrl(english) }],
       ['link', { rel: 'alternate', hreflang: 'zh-CN', href: pageUrl(chinese) }],
       ['link', { rel: 'alternate', hreflang: 'x-default', href: pageUrl(english) }],
+      ['meta', { property: 'og:locale:alternate', content: isChinese ? locales.root.og : locales.zh.og }],
     )
   }
-  const publisher = { '@type': 'Organization', name: 'Users.au', url: 'https://www.users.au/' }
-  const data = isHome
-    ? { '@context': 'https://schema.org', '@type': 'WebSite', name: locale.title, url, description, inLanguage: locale.lang, publisher }
-    : {
-        '@context': 'https://schema.org',
-        '@type': 'TechArticle',
-        headline: pageData.title,
-        description,
-        url,
-        inLanguage: locale.lang,
-        ...(pageData.lastUpdated ? { dateModified: new Date(pageData.lastUpdated).toISOString() } : {}),
-        isPartOf: { '@type': 'WebSite', name: locale.title, url: `${hostname}/${isChinese ? 'zh/' : ''}` },
-        publisher,
-      }
+  const page = {
+    '@type': isArticle ? 'TechArticle' : isOverview ? 'CollectionPage' : 'WebPage',
+    '@id': `${url}#${isArticle ? 'article' : 'webpage'}`,
+    name,
+    description,
+    url,
+    inLanguage: locale.lang,
+    isPartOf: { '@id': website['@id'] },
+    publisher: { '@id': publisher['@id'] },
+    ...(isArticle ? { headline: name, mainEntityOfPage: url } : {}),
+    ...(pageData.lastUpdated ? { dateModified: new Date(pageData.lastUpdated).toISOString() } : {}),
+  }
+  const data = { '@context': 'https://schema.org', '@graph': [publisher, website, page] }
   tags.push(['script', { type: 'application/ld+json' }, JSON.stringify(data).replace(/</g, '\\u003c')])
   return tags
 }
 
-// llms.txt lists the English pages in sidebar order, with their descriptions.
-function llmsText() {
+function llmsText(isChinese) {
+  const locale = isChinese ? locales.zh : locales.root
+  const labels = isChinese ? chinese : english
+  const prefix = isChinese ? '/zh' : ''
+  const summary = isChinese
+    ? 'Users.au 为网页、移动设备、桌面应用、浏览器扩展、CLI 和电视提供托管登录。以下指南含有可直接读取的 Markdown 版本。'
+    : 'Users.au provides hosted sign-in for web, mobile and desktop apps, browser extensions, CLIs and TVs. The guides below link to readable Markdown versions.'
   const lines = [
-    '# Users.au Docs',
+    `# ${locale.title}`,
     '',
-    '> Users.au hosts sign-in and account management for web and mobile applications. Connect an app with OAuth 2.0 and OpenID Connect, or use an official SDK or starter kit. Chinese pages are under /zh/.',
+    `> ${summary}`,
     '',
   ]
-  for (const group of sidebar('', english)) {
+  for (const group of sidebar(prefix, labels)) {
     lines.push(`## ${group.text}`, '')
     for (const item of group.items || [group]) {
-      const path = item.link.replace(/^\//, '')
-      const summary = pageSummaries.get(path)
-      lines.push(`- [${summary?.title || item.text}](${hostname}/${path})${summary?.description ? `: ${summary.description}` : ''}`)
+      const path = item.link.slice(1)
+      const { title, description } = pageSummaries.get(path)
+      const source = `${path}${path.endsWith('/') ? 'index' : ''}.md`
+      lines.push(`- [${title || item.text}](${hostname}/${source})${description ? `: ${description}` : ''}`)
     }
     lines.push('')
   }
-  lines.push('## Optional', '', '- [Users.au website](https://www.users.au/): Product overview and pricing.', '- [Users.au on GitHub](https://github.com/Users-au): SDKs, starter kits and these docs.', '')
+  lines.push(
+    isChinese ? '## 其他资源' : '## Optional',
+    '',
+    `- [${locale.title}](${hostname}${prefix}/)`,
+    isChinese ? `- [English index](${hostname}/llms.txt)` : `- [简体中文索引](${hostname}/zh/llms.txt)`,
+    '- [Users.au](https://www.users.au/)',
+    '- [GitHub](https://github.com/Users-au)',
+    '',
+  )
   return lines.join('\n')
+}
+
+async function writeMarkdown(siteConfig, path) {
+  const sourcePath = join(siteConfig.srcDir, path)
+  const outputPath = join(siteConfig.outDir, path)
+  const { frontmatter } = pageSummaries.get(pagePath(path))
+  const locale = path.startsWith('zh/') ? locales.zh : locales.root
+  let body = (await readFile(sourcePath, 'utf8')).replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim()
+  if (frontmatter.layout === 'home') {
+    const { hero = {}, features = [] } = frontmatter
+    body = [
+      `# ${[hero.name, hero.text].filter(Boolean).join(' ') || locale.title}`, '', hero.tagline, '',
+      ...(hero.actions || []).map(({ text, link }) => `- [${text}](${link})`), '',
+      ...features.map(({ title, link, details }) => `- [${title}](${link}): ${details}`),
+    ].join('\n')
+  }
+  for (const [directive, file] of body.matchAll(/^<<< (?:\.\.\/)+examples\/([a-z0-9-]+\.js)[ \t]*\r?$/gm)) {
+    const code = (await readFile(join(siteConfig.srcDir, 'examples', file), 'utf8')).trimEnd()
+    body = body.replace(directive, () => ['```js', code, '```'].join('\n'))
+  }
+  await mkdir(dirname(outputPath), { recursive: true })
+  await writeFile(outputPath, `> [${locale.sourceLabel}](${pageUrl(path)})\n\n${body}\n`)
 }
 
 export default defineConfig({
   title: locales.root.title,
-  description: 'Set up Users.au, manage sign-in, and connect applications with OAuth 2.0 and OpenID Connect.',
+  description: locales.root.description,
   cleanUrls: true,
   lastUpdated: true,
   srcExclude: ['README.md'],
   sitemap: { hostname },
   transformPageData(pageData) {
-    if (!pageData.relativePath.startsWith('zh/')) {
-      pageData.relativePath && pageSummaries.set(pagePath(pageData.relativePath), {
-        title: pageData.title,
-        description: pageData.frontmatter.description,
-      })
-    }
+    pageSummaries.set(pagePath(pageData.relativePath), {
+      title: pageData.title,
+      description: pageData.frontmatter.description,
+      frontmatter: pageData.frontmatter,
+    })
   },
   transformHead: head,
   async buildEnd(siteConfig) {
-    await writeFile(join(siteConfig.outDir, 'llms.txt'), llmsText())
+    const paths = siteConfig.pages.filter(path => path !== '404.md')
+    await Promise.all(paths.map(path => writeMarkdown(siteConfig, path)))
+    await Promise.all([
+      writeFile(join(siteConfig.outDir, 'llms.txt'), llmsText(false)),
+      writeFile(join(siteConfig.outDir, 'zh', 'llms.txt'), llmsText(true)),
+    ])
   },
   head: [['meta', { name: 'theme-color', content: '#264ed8' }]],
   themeConfig: {
@@ -252,7 +324,7 @@ export default defineConfig({
       label: '简体中文',
       lang: 'zh-CN',
       title: locales.zh.title,
-      description: '配置 Users.au 登录，通过 OAuth 2.0 和 OpenID Connect 接入应用。',
+      description: locales.zh.description,
       themeConfig: {
         ...navigation('/zh', chinese, 'Users.au 官网'),
         editLink: {

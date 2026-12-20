@@ -1,8 +1,10 @@
 ---
-description: "Choose a Users.au SDK, starter kit or guide for JavaScript, Vue, React, Next.js, iOS, Android, desktop and CLI, Laravel, Socialite or Synology DSM."
+description: "Choose a Users.au OAuth integration for web, iOS, Android, desktop, CLI, browser extensions, Android TV or server applications. Find SDKs, guides and starter kits."
 ---
 
-# Choose an integration
+# Choose a Users.au integration
+
+Use authorization code with PKCE when the app can open a browser for sign-in. A TV or headless CLI can display a device code so the user signs in on another device. A backend can use client credentials to manage users in its Users.au project.
 
 | Application | Guide | What it provides |
 | --- | --- | --- |

@@ -3,7 +3,7 @@ layout: home
 hero:
   name: Users.au
   text: 身份验证文档
-  tagline: 配置托管登录，并通过 OAuth 2.0 和 OpenID Connect 接入应用。
+  tagline: 通过 OAuth 2.0 和 OpenID Connect 为应用和设备配置托管登录。
   actions:
     - theme: brand
       text: 快速开始
@@ -16,7 +16,7 @@ features:
     details: 设置登录方式、用户与邀请、自定义域名和品牌外观。
     link: /zh/guide/project-admin
   - title: 接入应用
-    details: 登记回调地址、验证 ID Token，并调用 UserInfo。
+    details: 登记 OAuth 客户端、发现端点，并验证身份令牌。
     link: /zh/guide/oauth-oidc
   - title: 从服务器管理用户
     details: 用服务端应用创建、邀请、更新和封禁用户。
