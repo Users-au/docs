@@ -4,6 +4,8 @@ description: "Set up OpenID Connect single sign-on from Users.au to Synology DSM
 
 # Sign in to Synology DSM with Users.au (OpenID Connect)
 
+![A Synology NAS using OpenID Connect](/images/integrations/synology.svg)
+
 [中文](../zh/integrations/synology-dsm.md)
 
 This guide connects Synology DSM's **SSO Client** to your Users.au project so people sign in to the NAS with their Users.au account. It also lists the errors you are likely to see and what each one means.

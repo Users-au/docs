@@ -4,6 +4,8 @@ description: "为 Synology DSM 配置 Users.au 的 OpenID Connect 单点登录�
 
 # 用 Users.au 登录 Synology DSM（OpenID Connect）
 
+![使用 OpenID Connect 的 Synology NAS](/images/integrations/synology.svg)
+
 [English](../../integrations/synology-dsm.md)
 
 本指南把 Synology DSM 的 **SSO 客户端**接入你的 Users.au 项目，让用户用 Users.au 账号登录 NAS，并列出常见报错及其含义。

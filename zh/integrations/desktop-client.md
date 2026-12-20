@@ -4,6 +4,8 @@ description: "为桌面应用或命令行工具接入 Users.au 登录，使用�
 
 # 桌面与 CLI 登录
 
+![从终端打开系统浏览器登录](/images/integrations/desktop-cli.svg)
+
 桌面应用或命令行工具通过用户的默认浏览器打开 Users.au 登录页。登录后，应用通过本机回调接收授权码，再使用 S256 PKCE 换取令牌。
 
 ## 注册应用

@@ -4,6 +4,8 @@ description: "Add Users.au hosted sign-in to a Kotlin Android app with Custom Ta
 
 # Android SDK
 
+![Hosted sign-in on an Android phone](/images/integrations/android.svg)
+
 Add Users.au hosted sign-in to a Kotlin app on Android 6.0 (API 23) or later. The SDK opens a browser Custom Tab when available and returns control to your app. It exchanges the authorisation code using S256 PKCE and provides token refresh and a typed user profile. Your Users.au project determines which sign-in methods and verification steps users see.
 
 ## Run the starter kit

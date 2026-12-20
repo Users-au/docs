@@ -4,6 +4,8 @@ description: "Create, find, update, block, sign out and delete Users.au users fr
 
 # Manage users from your server
 
+![Server application reading the user directory](/images/integrations/server.svg)
+
 A backend can manage the people in a Users.au project without anyone signing in: for example, inviting staff when they join, keeping names and emails in step with your own records, or blocking or deleting an account when someone leaves. It uses a **server application** and the [User Management API](api-reference.md#user-management).
 
 ## Create a server application {#server-applications}

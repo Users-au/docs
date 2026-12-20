@@ -4,6 +4,8 @@ description: "Add Users.au hosted sign-in to a Swift iOS app with the system aut
 
 # iOS SDK
 
+![Hosted sign-in on an iPhone](/images/integrations/ios.svg)
+
 Add Users.au hosted sign-in to a Swift app on iOS 15 or later. The SDK presents the system authentication sheet, exchanges the authorisation code using S256 PKCE, and returns control to your app. It also provides token refresh and a typed user profile. Your Users.au project determines which sign-in methods and verification steps users see.
 
 ## Run the starter kit

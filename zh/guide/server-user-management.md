@@ -4,6 +4,8 @@ description: "通过服务端应用和 client credentials 授权，从自己的�
 
 # 从服务器管理用户
 
+![服务端应用读取用户目录](/images/integrations/server.svg)
+
 后端可以在没有人登录的情况下管理 Users.au 项目里的用户，例如员工入职时发送邀请、让姓名和邮箱与自己的系统保持一致、员工离职时封禁或删除账户。这需要一个 **服务端应用** 和 [User Management API](api-reference.md#user-management)。
 
 ## 创建服务端应用 {#server-applications}
