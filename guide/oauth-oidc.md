@@ -17,6 +17,8 @@ Read the discovery document at your project's sign-in origin, for example `https
 | Start branded account or logout navigation | `POST /oauth/context` |
 | [Sign out](#sign-out) of Users.au | `GET /logout` |
 
+For a CLI, TV or other device where a browser is impractical, use [device code sign-in](../integrations/device-code.md).
+
 For request and response details of every endpoint, see the [API reference](api-reference.md).
 
 ## Authorization-code sign-in
@@ -29,8 +31,6 @@ For request and response details of every endpoint, see the [API reference](api-
 Request the [claims and scopes](profiles-preferences.md) your application uses. Keep tokens, callback codes and secrets out of logs. In a browser app use a public client, S256 PKCE and a permitted application origin. A server-based integration can hold OAuth credentials on the server and expose a separate application session to the browser.
 
 For system browser sign-in with a local callback, see [Desktop and CLI sign-in](../integrations/desktop-client.md).
-
-For a CLI, TV or other device where a browser is impractical, use [device code sign-in](../integrations/device-code.md).
 
 ## Pushed authorization and application context {#pushed-authorization-and-application-context}
 

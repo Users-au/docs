@@ -17,6 +17,8 @@ description: "通过 OAuth 2.0 和 OpenID Connect 接入 Users.au 登录：Disco
 | 发起带品牌信息的账户管理或退出流程 | `POST /oauth/context` |
 | [退出](#sign-out) Users.au 登录 | `GET /logout` |
 
+CLI、电视或其他不便打开浏览器的设备可使用[设备码登录](../integrations/device-code.md)。
+
 各端点的请求和响应详情见 [API 参考](api-reference.md)。
 
 ## 授权码登录
@@ -29,8 +31,6 @@ description: "通过 OAuth 2.0 和 OpenID Connect 接入 Users.au 登录：Disco
 只请求应用使用的[声明和 scope](profiles-preferences.md)。日志中避免记录 Token、回调授权码和密钥。纯浏览器应用使用公开客户端、S256 PKCE 和获准的应用来源。由服务端接入时，可将 OAuth 凭据保存在后端，并单独为浏览器建立应用会话。
 
 如果应用通过系统浏览器登录并接收本机回调，请参阅[桌面与 CLI 登录](../integrations/desktop-client.md)。
-
-CLI、电视或其他不便打开浏览器的设备可使用[设备码登录](../integrations/device-code.md)。
 
 ## 推送授权与应用上下文 {#pushed-authorization-and-application-context}
 
