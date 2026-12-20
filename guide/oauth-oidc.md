@@ -30,6 +30,12 @@ Request the [claims and scopes](profiles-preferences.md) your application uses. 
 
 For system browser sign-in with a local callback, see [Desktop and CLI sign-in](../integrations/desktop-client.md).
 
+## Register callback URLs
+
+In **Applications**, open your OAuth application and add each callback URL that the application uses. Web, mobile, and desktop applications can register up to 10 distinct callback URLs, such as one each for production and staging. Send the callback for the current environment as `redirect_uri` and use the same value to exchange the authorization code.
+
+For authorization, the address must match a registered URL exactly. With HTTP loopback callbacks on `127.0.0.1` or `[::1]`, the port may vary. Register each path explicitly and include any trailing slash your application sends.
+
 ## Pushed authorization and application context {#pushed-authorization-and-application-context}
 
 A confidential authorization-code client with PAR enabled can post its request from a trusted backend to `/oauth/par` and send the browser to the authorization endpoint using the returned short-lived `request_uri` and Client ID. Continue checking one-time state, using S256 and exchanging the code with the original callback. Check the PAR setting for existing OAuth clients before enabling it in an integration.
