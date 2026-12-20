@@ -8,6 +8,8 @@ description: "通过服务端应用和 client credentials 授权，从自己的�
 
 后端可以在没有人登录的情况下管理 Users.au 项目里的用户，例如员工入职时发送邀请、让姓名和邮箱与自己的系统保持一致、员工离职时封禁或删除账户。这需要一个 **服务端应用** 和 [User Management API](api-reference.md#user-management)。
 
+[服务端示例](https://github.com/Users-au/server-starter-kit/blob/main/README.zh-CN.md) 演示如何在 Node.js 中仅用 `users:read` 权限读取用户目录。
+
 ## 创建服务端应用 {#server-applications}
 
 1. 以项目所有者身份打开 **应用接入（OAuth）**，新建一个类型为 **服务端应用** 的应用。

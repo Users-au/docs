@@ -8,6 +8,8 @@ description: "Add Users.au sign-in to a desktop or CLI app using the system brow
 
 A desktop or CLI application opens the user's default browser to sign in with Users.au. The app receives the authorization code through a local callback and exchanges it for tokens using S256 PKCE.
 
+The [CLI Starter Kit](https://github.com/Users-au/cli-starter-kit) opens your system browser and receives the callback on a local port.
+
 ## Register your application
 
 1. In **Connected applications (OAuth)**, select **Create** and choose **Desktop / CLI** under **User sign-in**.

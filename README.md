@@ -4,13 +4,13 @@ English and Simplified Chinese documentation for the Users.au identity platform.
 
 - [English documentation](https://docs.users.au/)
 - [简体中文文档](https://docs.users.au/zh/)
-- Browser extension sign-in — [English](integrations/browser-extension.md) · [简体中文](zh/integrations/browser-extension.md)
+- Browser extension sign-in — [English](integrations/browser-extension.md) · [简体中文](zh/integrations/browser-extension.md) · [Starter](https://github.com/Users-au/browser-extension-starter-kit)
 - iOS SDK — [English](integrations/ios-client.md) · [简体中文](zh/integrations/ios-client.md) · [Source](https://github.com/Users-au/ios-client)
 - Android SDK — [English](integrations/android-client.md) · [简体中文](zh/integrations/android-client.md) · [Source](https://github.com/Users-au/android-client)
-- Desktop and CLI sign-in — [English](integrations/desktop-client.md) · [简体中文](zh/integrations/desktop-client.md)
-- Device code sign-in — [English](integrations/device-code.md) · [简体中文](zh/integrations/device-code.md)
+- Desktop and CLI sign-in — [English](integrations/desktop-client.md) · [简体中文](zh/integrations/desktop-client.md) · [CLI Starter](https://github.com/Users-au/cli-starter-kit)
+- Device code sign-in — [English](integrations/device-code.md) · [简体中文](zh/integrations/device-code.md) · [Android TV Starter](https://github.com/Users-au/tv-starter-kit) · [CLI Starter](https://github.com/Users-au/cli-starter-kit)
 - Synology DSM with OpenID Connect — [English](integrations/synology-dsm.md) · [简体中文](zh/integrations/synology-dsm.md)
-- Manage users from your server — [English](guide/server-user-management.md) · [简体中文](zh/guide/server-user-management.md)
+- Manage users from your server — [English](guide/server-user-management.md) · [简体中文](zh/guide/server-user-management.md) · [Server Starter](https://github.com/Users-au/server-starter-kit)
 
 ## Development
 

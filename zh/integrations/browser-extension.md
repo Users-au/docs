@@ -8,6 +8,8 @@ description: "使用授权码和 S256 PKCE，让 Chrome、Edge 或 Firefox 浏�
 
 Chrome、Edge 或 Firefox 扩展可以通过浏览器的 identity API 打开 Users.au 登录页面。浏览器将授权码交还给扩展，扩展再用 S256 PKCE 交换令牌。
 
+[浏览器扩展示例](https://github.com/Users-au/browser-extension-starter-kit/blob/main/README.zh-CN.md) 可构建 Chrome、Edge 和 Firefox 版本。
+
 ## 登记扩展
 
 1. 在项目的 **应用** 设置中，在 **用户登录** 组选择 **浏览器扩展**。

@@ -18,6 +18,7 @@ description: "Choose a Users.au SDK, starter kit or guide for JavaScript, Vue, R
 | An existing Laravel app with custom authentication controllers | [Laravel Socialite](socialite-provider.md) | A Users.au OAuth provider for Socialite. |
 | A new Laravel application | [Laravel Starter Kit](laravel-starter-kit.md) | An example app with a login page and an authenticated dashboard. |
 | A new Next.js application with server-side sign-in | [Next.js Starter Kit](nextjs-starter-kit.md) | NextAuth, server-side credentials and application access checks. |
+| A backend reading or managing users | [Server application](../guide/server-user-management.md) | Use client credentials with the user-management permissions granted by the project. |
 | Synology DSM | [Synology DSM](synology-dsm.md) | OpenID Connect SSO mapped to existing DSM accounts. |
 | Another framework or OIDC client | [OAuth & OpenID Connect](../guide/oauth-oidc.md) | Discovery and the authorization-code flow. |
 

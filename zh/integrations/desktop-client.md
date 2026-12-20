@@ -8,6 +8,8 @@ description: "为桌面应用或命令行工具接入 Users.au 登录，使用�
 
 桌面应用或命令行工具通过用户的默认浏览器打开 Users.au 登录页。登录后，应用通过本机回调接收授权码，再使用 S256 PKCE 换取令牌。
 
+[CLI 示例](https://github.com/Users-au/cli-starter-kit/blob/main/README.zh-CN.md) 会打开系统浏览器，并在本机端口接收回调。
+
 ## 注册应用
 
 1. 在**应用接入（OAuth）**中选择**创建**，然后在**用户登录**下选择**桌面 / CLI**。
