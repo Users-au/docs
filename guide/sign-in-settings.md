@@ -8,7 +8,7 @@ Sign-in settings apply to the whole Users.au project. Test each enabled path wit
 
 ## Sign-in and access {#sign-in-and-access}
 
-Open **Sign-in and access** in the project admin. The page is arranged by the pages people see when they sign in. **What people will see** beside it draws those pages one by one and updates as you change settings; switch between a new browser, a usual browser and a new person. Nothing changes for users until you save; the save step tells you whether any active account would be locked out or must set something up first.
+Open **Sign-in and access** in the project admin. The page is arranged by the pages people see when they sign in. **Sign-in steps** at the top stays in view and updates as you change settings. Select a step, or **See the pages**, to open a drawing of each page, for a new browser, a usual browser or a new person. Nothing changes for users until you save; the save step tells you whether any active account would be locked out or must set something up first.
 
 | Section | What to configure |
 | --- | --- |
