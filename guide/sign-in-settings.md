@@ -14,12 +14,14 @@ Open **Sign-in and access** in the project admin. The page is arranged by the pa
 | --- | --- |
 | Sign-in page | How people mainly sign in: **Email, then password** (recommended), **Email and password together**, or **Email, then an email code**. |
 | Other ways people can use | Turn the email code or password, passkeys and each third-party provider on or off. Every row says where people find it. Turning a provider off keeps its app details, so you can turn it back on later. Before you offer a provider, register its callback on your Users.au project domain. A switch that can't change under the current settings says why. For passkeys, also choose whether to suggest adding one after sign-in. |
-| After the password, is another check needed? | **No**: the password is enough. **New browsers need an email code** (recommended, the default): the browser is then remembered for 30 days and asked again after a password change. **An email code every time**. **An authenticator app or passkey every time**, or passkey only: email-code sign-in is turned off, and you can save this only once every active account has one set up. The page shows how many accounts are not ready. |
+| After the password, is another check needed? | **No**: the password is enough. **New browsers need an email code** (recommended, the default): the browser is then remembered for 30 days and asked again after a password change. **An email code every time**. **An authenticator app or passkey every time**, or passkey only: email-code sign-in is turned off, and people who have neither set one up at their next sign-in. The page shows how many active accounts still have to. |
 | New people | Whether new people can create an account. A new account is created only after the code sent to its email address is entered. |
 
 When several ways are on, everyone starts with the main one you chose. The password page has a **Use an email code instead** button, and the email code page has **Use a password instead**. Passkey and third-party buttons are on the sign-in page. The sign-in page doesn't switch by account, because that would reveal who has an account and how they sign in.
 
 The email code also follows Facebook and Microsoft sign-in, because they don't confirm email addresses. Accounts with an authenticator app use it instead of the email code. An email code is not a second factor: two codes to the same mailbox still depend on that mailbox. Only an authenticator app or passkey every time counts as multi-factor authentication.
+
+When you turn on **An authenticator app or passkey every time**, everyone who is signed in has to sign in again. Someone who has neither enters their password and a code sent to their email, then sets one up before they get in. With **Passkey only**, or after a third-party sign-in, they add a passkey. Someone who can't receive that email can't sign in until you help them, so check that your users' email addresses work first. You can't save a change that would leave an account with no way to sign in.
 
 The password reset page gives the same confirmation whether or not an account exists, so it can't be used to find out who has an account.
 
