@@ -6,7 +6,7 @@ description: "在 Swift iOS 应用中通过系统登录弹窗、S256 PKCE 和令
 
 ![iPhone 上的托管登录](/images/integrations/ios.svg)
 
-在 iOS 15 或更高版本的 Swift 应用中接入 Users.au 托管登录。SDK 打开系统登录弹窗，使用 S256 PKCE 交换授权码，完成后回到应用。SDK 也支持刷新令牌和读取类型化的用户资料。登录方式和验证步骤由 Users.au 项目设置决定。
+在 iOS 15 或更高版本的 Swift 应用中接入 Users.au 托管登录，也可用于通过 Mac Catalyst 构建的 Mac 版。SDK 打开系统登录弹窗，使用 S256 PKCE 交换授权码，完成后回到应用。SDK 也支持刷新令牌和读取类型化的用户资料。登录方式和验证步骤由 Users.au 项目设置决定。
 
 ## 运行 Starter Kit {#run-the-starter-kit}
 
