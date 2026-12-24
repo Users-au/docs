@@ -6,8 +6,6 @@ description: "为 Synology DSM 配置 Users.au 的 OpenID Connect 单点登录�
 
 ![使用 OpenID Connect 的 Synology NAS](/images/integrations/synology.svg)
 
-[English](../../integrations/synology-dsm.md)
-
 本指南把 Synology DSM 的 **SSO 客户端**接入你的 Users.au 项目，让用户用 Users.au 账号登录 NAS，并列出常见报错及其含义。
 
 ## 工作原理
@@ -25,7 +23,7 @@ description: "为 Synology DSM 配置 Users.au 的 OpenID Connect 单点登录�
 
 ## 1. Users.au：创建应用
 
-在项目后台打开 **应用接入（OAuth）**，新建客户端：
+在项目后台打开 **应用**，新建客户端：
 
 - **名称**：例如 `Synology DSM`
 - **回调地址**：DSM 的地址，例如 `https://nas.example.com:5001`。必须与 DSM 里的设置**逐字符一致**（协议、主机、端口、末尾斜杠）。
@@ -36,7 +34,7 @@ description: "为 Synology DSM 配置 Users.au 的 OpenID Connect 单点登录�
 
 DSM 按 `preferred_username` 匹配用户。只有项目开启收集时，Users.au 才会返回它。
 
-1. 打开 **资料收集**，开启 **首选用户名**，并勾选它下方的 **仅管理员可修改**，保存。
+1. 打开 **设置 › 资料收集**，开启 **首选用户名**，并勾选它下方的 **仅管理员可修改**，保存。
 2. 逐个打开用户页面，点 **编辑资料**，在 **管理员管理的资料** 中把 **首选用户名** 设为该用户的 DSM 账户名。
 
 > **安全提示：** 一定要开启“仅管理员可修改”。如果用户能自己修改首选用户名，项目里任何 Users.au 用户都能把它改成别人的 DSM 账户名（包括管理员的），然后以对方身份登录。开启锁定前用户已保存的值会保留，请逐一检查。

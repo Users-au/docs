@@ -12,7 +12,7 @@ Version 3.3 needs PHP 8.5 and Laravel 12.
 
 ## Register the application
 
-1. In **Connected applications (OAuth)**, create an application with a client secret.
+1. In **Applications**, create an application with a client secret.
 2. Add the callback URL `https://app.example.com/auth/usersau/callback`, plus `http://localhost:8000/auth/usersau/callback` for development.
 3. Save the app's home page as a return address, so sign-out can come back to it.
 4. Copy the Client ID and secret.

@@ -19,7 +19,7 @@ UserInfo 根据 Access Token 的 scope 和项目收集的资料字段返回身�
 
 ## 管理员维护的资料字段
 
-在**资料收集**中启用所需字段。如果某个字段用于控制其他系统的访问，勾选**仅管理员可修改**。启用限制时检查已有值。管理员可以打开对应用户记录编辑字段。例如，[Synology DSM](../integrations/synology-dsm.md) 用 `preferred_username` 匹配本地账户，因此该字段应由管理员维护。
+在**设置 › 资料收集**中启用所需字段。如果某个字段用于控制其他系统的访问，勾选**仅管理员可修改**。启用限制时检查已有值。管理员可以打开对应用户记录编辑字段。例如，[Synology DSM](../integrations/synology-dsm.md) 用 `preferred_username` 匹配本地账户，因此该字段应由管理员维护。
 
 ## 同步语言、时区和主题
 

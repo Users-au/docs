@@ -12,7 +12,7 @@ The [CLI Starter Kit](https://github.com/Users-au/cli-starter-kit) opens your sy
 
 ## Register your application
 
-1. In **Connected applications (OAuth)**, select **Create** and choose **Desktop / CLI** under **User sign-in**.
+1. In **Applications**, select **Add application** and choose **Desktop / CLI** under **User sign-in**.
 2. Enter the **Internal name**, the **Name shown to users** during sign-in or consent, and a **Callback address**.
 3. Select **Create**. Copy the **Issuer URL** and **Application ID (Client ID)** from the details page. Configure your OAuth or OIDC library for a public client with token endpoint authentication set to **none**. Users.au issues no client secret for this type.
 

@@ -12,7 +12,7 @@ Version 2 needs PHP 8.5 and Laravel 12.
 
 ## Register the application
 
-In **Connected applications (OAuth)**, create an application with a client secret. Add your callback URL exactly, for example `https://app.example.com/auth/usersau/callback`, and save your home page as a return address for sign-out.
+In **Applications**, create an application with a client secret. Add your callback URL exactly, for example `https://app.example.com/auth/usersau/callback`, and save your home page as a return address for sign-out.
 
 ## Install and configure
 

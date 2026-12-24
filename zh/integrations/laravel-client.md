@@ -12,7 +12,7 @@ description: "用 users-au/laravel-client 为已有 Laravel 应用接入 Users.a
 
 ## 登记应用
 
-1. 在 **应用接入（OAuth）** 中创建一个带 Client Secret 的应用。
+1. 在 **应用** 中创建一个带 Client Secret 的应用。
 2. 填写回调地址 `https://app.example.com/auth/usersau/callback`，开发时再加 `http://localhost:8000/auth/usersau/callback`。
 3. 把应用首页保存为返回地址，退出登录后才能回到这里。
 4. 复制 Client ID 和 Client Secret。

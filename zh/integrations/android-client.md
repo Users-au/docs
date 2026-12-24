@@ -10,13 +10,13 @@ description: "在 Kotlin Android 应用中通过 Custom Tab、S256 PKCE 和令�
 
 ## 运行 Starter Kit {#run-the-starter-kit}
 
-用 `--recurse-submodules` 克隆 [Android Starter Kit](https://github.com/Users-au/android-starter-kit)，使用 JDK 17 和 Android SDK Platform 35 在 Android Studio 中打开项目。在装有浏览器的设备或模拟器上运行 **app** 配置。在 Users.au 的**应用接入（OAuth）**中新建 **Android** 应用，将应用 ID 设为 `au.users.starter.android`，并登记回调地址 `au.users.starter.android:/oauth/callback`。
+用 `--recurse-submodules` 克隆 [Android Starter Kit](https://github.com/Users-au/android-starter-kit)，使用 JDK 17 和 Android SDK Platform 35 在 Android Studio 中打开项目。在装有浏览器的设备或模拟器上运行 **app** 配置。在 Users.au 的 **应用** 中新建 **Android** 应用，将应用 ID 设为 `au.users.starter.android`，并登记回调地址 `au.users.starter.android:/oauth/callback`。
 
 在示例应用中输入应用详情里的发行方网址和客户端 ID，点击 **Sign in** 打开项目的托管登录页。登录后可以查看个人资料，在有刷新令牌时刷新会话，也可以退出登录。
 
 ## 登记应用
 
-打开 Users.au 项目的**应用接入（OAuth）**，新建 **Android** 应用。填写 App 模块 Gradle 文件中的 `applicationId` 和完整回调地址。保存后，在应用详情复制发行方网址（Issuer URL）和客户端 ID。Users.au 会为该平台创建公开的授权码客户端。
+打开 Users.au 项目的**应用**，新建 **Android** 应用。填写 App 模块 Gradle 文件中的 `applicationId` 和完整回调地址。保存后，在应用详情复制发行方网址（Issuer URL）和客户端 ID。Users.au 会为该平台创建公开的授权码客户端。
 
 如使用自定义 scheme，将 `appAuthRedirectScheme` 清单占位值设为反向域名 scheme，例如 `com.example.android`，然后在 Users.au 登记 `com.example.android:/oauth/callback`。也可以用经过验证的 Android App Link 接收 HTTPS 回调。[回调配置说明](https://github.com/Users-au/android-client#register-the-app)
 

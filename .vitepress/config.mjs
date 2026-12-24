@@ -1,111 +1,28 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { defineConfig } from 'vitepress'
+import product from '../product.mjs'
+import { sections } from './pages.mjs'
+import { directions } from './where.mjs'
 
-const english = {
-  guide: 'Get started',
-  build: 'Build',
-  integrate: 'Integrations',
-  integrationsOverview: 'Choose an integration',
-  browserExtension: 'Browser extension',
-  desktopClient: 'Desktop and CLI',
-  deviceCode: 'Device code',
-  protocol: 'OAuth & OpenID Connect',
-  identity: 'Profiles & preferences',
-  serverUsers: 'Manage users from your server',
-  admin: 'Project administration',
-  adminOverview: 'Overview',
-  signIn: 'Sign-in settings',
-  users: 'Users & invitations',
-  domain: 'Custom sign-in domain',
-  appearance: 'Appearance & return addresses',
-  deleteProject: 'Delete or restore a project',
-  reference: 'Reference',
-  api: 'API reference',
+// The menu: the pages of pages.mjs in one language.
+function sidebar(prefix) {
+  const n = prefix ? 1 : 0
+  return sections.map(({ title, pages }) => ({ text: title[n], items: pages.map(([path, ...titles]) => ({ text: titles[n], link: `${prefix}/${path}` })) }))
 }
 
-const chinese = {
-  guide: '快速开始',
-  build: '开发接入',
-  integrate: '应用接入',
-  integrationsOverview: '选择接入方式',
-  browserExtension: '浏览器扩展',
-  desktopClient: '桌面与 CLI',
-  deviceCode: '设备码',
-  protocol: 'OAuth 与 OpenID Connect',
-  identity: '资料与界面偏好',
-  serverUsers: '从服务器管理用户',
-  admin: '项目管理',
-  adminOverview: '概览',
-  signIn: '登录设置',
-  users: '用户与邀请',
-  domain: '自定义登录域名',
-  appearance: '外观与返回地址',
-  deleteProject: '删除或恢复项目',
-  reference: '参考',
-  api: 'API 参考',
-}
-
-function sidebar(prefix, labels) {
-  const integrations = [
-    ['Frontend Client', 'frontend-client'],
-    [labels.browserExtension, 'browser-extension'],
-    ['iOS SDK', 'ios-client'],
-    ['Android SDK', 'android-client'],
-    [labels.desktopClient, 'desktop-client'],
-    [labels.deviceCode, 'device-code'],
-    ['Laravel Client', 'laravel-client'],
-    ['Laravel Socialite', 'socialite-provider'],
-    ['Laravel Starter Kit', 'laravel-starter-kit'],
-    ['Next.js Starter Kit', 'nextjs-starter-kit'],
-    ['Synology DSM', 'synology-dsm'],
-  ]
-
-  return [
-    { text: labels.guide, link: `${prefix}/guide/getting-started` },
-    {
-      text: labels.build,
-      items: [
-        { text: labels.protocol, link: `${prefix}/guide/oauth-oidc` },
-        { text: labels.identity, link: `${prefix}/guide/profiles-preferences` },
-        { text: labels.serverUsers, link: `${prefix}/guide/server-user-management` },
-      ],
-    },
-    {
-      text: labels.integrate,
-      items: [
-        { text: labels.integrationsOverview, link: `${prefix}/integrations/` },
-        ...integrations.map(([text, page]) => ({ text, link: `${prefix}/integrations/${page}` })),
-      ],
-    },
-    {
-      text: labels.admin,
-      items: [
-        { text: labels.adminOverview, link: `${prefix}/guide/project-admin` },
-        { text: labels.signIn, link: `${prefix}/guide/sign-in-settings` },
-        { text: labels.users, link: `${prefix}/guide/users` },
-        { text: labels.domain, link: `${prefix}/guide/custom-domain` },
-        { text: labels.appearance, link: `${prefix}/guide/appearance` },
-        { text: labels.deleteProject, link: `${prefix}/guide/delete-project` },
-      ],
-    },
-    {
-      text: labels.reference,
-      items: [{ text: labels.api, link: `${prefix}/guide/api-reference` }],
-    },
-  ]
-}
-
-function navigation(prefix, labels, website) {
+function navigation(prefix) {
+  const n = prefix ? 1 : 0
   return {
+    siteTitle: ['Docs', '文档'][n],
     nav: [
-      { text: labels.guide, link: `${prefix}/guide/getting-started` },
-      { text: labels.integrate, link: `${prefix}/integrations/`, activeMatch: `^${prefix}/integrations/` },
-      { text: labels.admin, link: `${prefix}/guide/project-admin` },
-      { text: labels.api, link: `${prefix}/guide/api-reference` },
-      { text: website, link: 'https://www.users.au' },
+      { text: ['Quick start', '快速接入'][n], link: `${prefix}/guide/getting-started` },
+      { text: ['Integrations', '接入方式'][n], link: `${prefix}/integrations/`, activeMatch: `^${prefix}/integrations/` },
+      { text: ['Where everything is', '功能都在哪里'][n], link: `${prefix}/guide/project-admin` },
+      { text: ['API reference', 'API 参考'][n], link: `${prefix}/guide/api-reference` },
+      { text: ['Users.au', 'Users.au 官网'][n], link: 'https://www.users.au' },
     ],
-    sidebar: sidebar(prefix, labels),
+    sidebar: sidebar(prefix),
   }
 }
 
@@ -209,7 +126,6 @@ function head({ pageData, siteConfig }) {
 
 function llmsText(isChinese) {
   const locale = isChinese ? locales.zh : locales.root
-  const labels = isChinese ? chinese : english
   const prefix = isChinese ? '/zh' : ''
   const summary = isChinese
     ? 'Users.au 为网页、移动设备、桌面应用、浏览器扩展、CLI 和电视提供托管登录。以下指南含有可直接读取的 Markdown 版本。'
@@ -220,9 +136,9 @@ function llmsText(isChinese) {
     `> ${summary}`,
     '',
   ]
-  for (const group of sidebar(prefix, labels)) {
+  for (const group of sidebar(prefix)) {
     lines.push(`## ${group.text}`, '')
-    for (const item of group.items || [group]) {
+    for (const item of group.items) {
       const path = item.link.slice(1)
       const { title, description } = pageSummaries.get(path)
       const source = `${path}${path.endsWith('/') ? 'index' : ''}.md`
@@ -260,6 +176,16 @@ async function writeMarkdown(siteConfig, path) {
     const code = (await readFile(join(siteConfig.srcDir, 'examples', file), 'utf8')).trimEnd()
     body = body.replace(directive, () => ['```js', code, '```'].join('\n'))
   }
+  // The parts that Vue draws, in words, and pictures with their full address.
+  const chinese = path.startsWith('zh/')
+  body = body
+    .replace(/^<Where to="([\w-]+)"(?: again)? \/>$/gm, (_, name) => {
+      const { chip, title, steps } = directions(name, chinese)
+      return [`${chip}${chinese ? '，' : ': '}${chinese ? title : title.toLowerCase()}`, '', ...steps.map((step, index) => `${index + 1}. ${step}`)].join('\n')
+    })
+    .replace(/^<Places on="([\w -]+)" \/>$/gm, (_, names) => `${chinese ? '可以在哪里操作：' : 'Where you can do this: '}${names.split(' ').map(name => product.places[name].chip[+chinese]).join(chinese ? '、' : ', ')}`)
+    .replace(/^<\/?div[^>]*>\n?/gm, '')
+    .replaceAll('](/images/', `](${hostname}/images/`)
   await mkdir(dirname(outputPath), { recursive: true })
   await writeFile(outputPath, `> [${locale.sourceLabel}](${pageUrl(path)})\n\n${body}\n`)
 }
@@ -289,6 +215,7 @@ export default defineConfig({
   },
   head: [['meta', { name: 'theme-color', content: '#264ed8' }]],
   themeConfig: {
+    logo: { src: '/logo.png', alt: 'Users.au' },
     socialLinks: [{ icon: 'github', link: 'https://github.com/Users-au/docs' }],
     search: {
       provider: 'local',
@@ -319,14 +246,14 @@ export default defineConfig({
     },
   },
   locales: {
-    root: { label: 'English', lang: 'en-AU', themeConfig: navigation('', english, 'Users.au') },
+    root: { label: 'English', lang: 'en-AU', themeConfig: navigation('') },
     zh: {
       label: '简体中文',
       lang: 'zh-CN',
       title: locales.zh.title,
       description: locales.zh.description,
       themeConfig: {
-        ...navigation('/zh', chinese, 'Users.au 官网'),
+        ...navigation('/zh'),
         editLink: {
           pattern: 'https://github.com/Users-au/docs/edit/main/:path',
           text: '在 GitHub 上编辑此页',

@@ -12,7 +12,7 @@ The [Server Starter Kit](https://github.com/Users-au/server-starter-kit) reads t
 
 ## Create a server application {#server-applications}
 
-1. As the project owner, open **Connected applications (OAuth)** and create an application of type **Server application**.
+1. As the project owner, open **Applications** and create an application of type **Server application**.
 2. Copy the Client ID and secret while they are shown. Store the secret in your backend's secret store.
 3. Open the application and enable only the permissions it needs under **User management permissions**. A new server application has none.
 

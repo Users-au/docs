@@ -12,7 +12,7 @@ For server-owned sessions, a client secret or [pushed authorization](../guide/oa
 
 ## Register the application
 
-1. In **Connected applications (OAuth)**, create a public application (no client secret).
+1. In **Applications**, create a public application (no client secret).
 2. Add the exact callback URL, for example `https://app.example.com/auth/callback`, plus a local one such as `http://localhost:5173/auth/callback` for development.
 3. Copy the Client ID. The project origin, for example `https://identity.example.com`, is the `host` below.
 

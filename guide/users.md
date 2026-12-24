@@ -1,16 +1,52 @@
 ---
-description: "Manage the accounts in a Users.au project, review sign-in activity, create users and send them a first sign-in invitation."
+description: "Find, edit and block the people of a Users.au project, create users with a sign-in invitation, and read the overview and sign-in activity."
 ---
 
-# Users and invitations
+# Users and sign-in activity
 
-In **User Management** you can search, edit, block and unblock accounts. A blocked person can't sign in, and their Users.au sessions and tokens are revoked. **Sign-in activity** shows each account's sign-in history, kept for one year, then deleted. Use [Profile collection](profiles-preferences.md) to choose which optional identity fields to collect and which ones administrators control.
+<Places on="admin" />
+
+## Find someone {#find}
+
+<Where to="users" />
+
+![The list of users with search, filter and their status](/images/en/users.webp)
+
+1. **Create user.** Adds a person yourself.
+2. Search by name, email or user ID.
+3. **All users.** Show only people who can sign in, who are blocked, or whose email is or is not verified.
+4. Press a name to open the person.
+5. **⋯** Edit the person or block them.
+
+## Look after one person {#one-person}
+
+<Where to="user" again />
+
+![The page of one user with its menu open, account details and recent sign-ins](/images/en/user.webp)
+
+1. **Sign in as this user.** Opens your project the way they see it, to help with a problem. It is recorded in their sign-in activity with your user ID.
+2. **Edit profile.** Name, email, and the [profile fields](profile-fields.md) only administrators can change. A new email address has to be verified again.
+3. **Send a sign-in invitation.** Emails the person a link to sign in. For this and the next two, press **⋯** first.
+4. **Block access.** They can't sign in, and their Users.au sessions and tokens are revoked. **Restore access** lets them back in.
+5. **Delete user.** Removes the account, its passkeys and connected accounts for good. If you only want to stop someone from signing in, block them instead.
+6. **Account details.** Whether the email is verified, and whether two-step verification is on.
+7. **Recent sign-in activity.** When, how and from where they signed in, and what was refused.
 
 ## Create a user and send a sign-in invitation {#invite-users}
 
-Select **Create user** to add an account yourself, even when self-registration is turned off. Enter the name and email. Select **Mark email as verified** only if you have already confirmed that the email belongs to that person.
+You can add an account yourself, even when self-registration is turned off.
 
-Select **Send a sign-in invitation** to email the person a link to the project's sign-in page. The invitation follows the project's sign-in settings:
+<Where to="new-user" again />
+
+![The Create user form with name, email and two choices](/images/en/new-user.webp)
+
+1. The person's name.
+2. Their email address.
+3. **Send a sign-in invitation.** Emails them a link to the project's sign-in page.
+4. **Mark email as verified.** Only if you have already confirmed that the email belongs to this person.
+5. **Create user.**
+
+The invitation follows the project's sign-in settings:
 
 - If email codes are on, the person opens the sign-in page and requests a code with their email address. You don't need to set a password.
 - If only passwords are allowed, password recovery is on, and neither passkeys nor multi-factor authentication are required for everyone, the email contains a link to set a password. The link expires after 60 minutes, and you don't need to set a password.
@@ -19,3 +55,27 @@ Select **Send a sign-in invitation** to email the person a link to the project's
 Sending an invitation doesn't verify the email address; verification happens as usual when the person signs in. If the invitation can't be sent, the account is still created; send it again from the user's details with **Send a sign-in invitation**. You can send one invitation per user each minute, and a blocked user has to be unblocked first.
 
 To create users and send invitations from your own server, see [Manage users from your server](server-user-management.md).
+
+## See how sign-in is going {#overview}
+
+<Where to="overview" />
+
+![The overview with four numbers, a chart by day, ways to sign in and the latest sign-ins](/images/en/overview.webp)
+
+1. Choose the last 7 or 30 days.
+2. **Rejected attempts.** Failed or blocked sign-ins. A sudden rise can mean someone is guessing passwords.
+3. **Sign-in activity.** Successful and rejected sign-ins for each day.
+4. **How users sign in.** Useful before you turn a way off.
+5. **View Full Activity.** Opens the complete list.
+
+## Sign-in activity {#activity}
+
+Every completed sign-in and rejected attempt. Entries are kept for one year, then deleted.
+
+<Where to="activity" />
+
+![The list of sign-ins with user, method, application, IP address and time](/images/en/activity.webp)
+
+1. **Method.** How the person signed in, and in which application. **Failed** or **Blocked** beside the name marks a refused attempt.
+2. **IP address.** With the approximate place.
+3. **Time.** In the time zone named above the list.
