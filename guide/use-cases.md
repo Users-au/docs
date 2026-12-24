@@ -18,13 +18,13 @@ Five examples. Start with the one closest to yours: it says what to set up and w
 
 A studio takes bookings on its website. Customers sign in a few times a year and forget their password.
 
-1. In [Sign-in and access](sign-in-settings.md#sign-in-and-access), choose **Email, then an email code**, so there is no password to forget. Turn on **Google** for one-press sign-in.
+1. In [Sign-in](sign-in-settings.md#sign-in-and-access), choose **Email, then an email code**, so there is no password to forget. Turn on **Google** for one-press sign-in.
 2. Leave **Let new people create an account** on.
 3. Add the studio's [logo, colours and a photo](appearance.md).
 4. Turn on [bot protection](sign-in-settings.md#bot-protection), since anyone can register.
 5. Use a [domain of the studio](custom-domain.md), so customers recognise the address.
 
-**On a normal day:** a customer who says "I can't get in" is found in [User Management](users.md) by email. Their recent sign-ins show what went wrong.
+**On a normal day:** a customer who says "I can't get in" is found in [Users](users.md) by email. Their recent sign-ins show what went wrong.
 
 ## A tool for staff only {#staff}
 
@@ -51,8 +51,8 @@ People have one account and one password, and see all three under **Apps and Web
 
 An office keeps its files on a Synology NAS and wants the same sign-in as for its other tools.
 
-1. In [Profile collection](profile-fields.md), turn on **Preferred username** and **Only administrators can change**.
-2. Enter the NAS account name of each person on their page in User Management.
+1. In [Profile fields](profile-fields.md), turn on **Preferred username** and **Only administrators can change**.
+2. Enter the NAS account name of each person on their page under **Users**.
 3. Follow [Synology DSM](../integrations/synology-dsm.md).
 
 The lock matters: without it, someone could type a colleague's name and open their files.

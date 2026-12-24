@@ -42,33 +42,32 @@ const wide = { context: { viewport: { width: 1400, height: 900 } } }
 export default {
   ...ways,
   'admin-map': {
-    path: '/admin/dashboard', view: 'way', fixed: true, crop: async () => ({ left: 0, right: 900, top: 0, bottom: 1080, space: 0 }),
+    path: '/admin/dashboard', context: { viewport: { width: 1100, height: 720 } }, fixed: true, crop: async () => ({ left: 0, right: 900, top: 0, bottom: 720, space: 0 }),
     marks: ({ page, t }) => [
       [page.getByText(t('Switch Project', '切换项目')).first(), 'right'],
-      ...[['Users and activity', '用户与记录'], ['Sign-in and security', '登录与安全'], ['Project settings', '项目设置'], ['App connections', '应用连接'], ['Team and billing', '团队与账单'], ['Preview Login Page', '预览登录页面']].map(name => [page.getByText(t(...name), { exact: true }).first(), 'right']),
+      ...[['Users', '用户'], ['Sign-in', '登录方式'], ['Appearance', '外观'], ['Applications', '应用'], ['Settings', '设置'], ['Preview sign-in page', '预览登录页面']].map(name => [page.getByRole('link', { name: t(...name), exact: true }).first(), 'right']),
     ],
   },
   overview: {
-    path: '/admin/dashboard', crop: page(1560),
+    path: '/admin/dashboard', crop: async ({ main }) => ({ left: 257, right: 1180, top: 60, bottom: (await main.locator('tbody tr, li[data-row]').nth(4).boundingBox()).y, space: 0 }),
     marks: ({ main, t }) => [
       [main.getByText(t('7 days', '7 天'), { exact: true }), 'left'],
-      box(main.getByText(t('Rejected attempts', '被拒绝的尝试'), { exact: true })),
+      main.getByText(t('Rejected attempts', '被拒绝的尝试'), { exact: true }).first().locator('xpath=..'),
       main.getByText(t('Sign-in activity', '登录趋势'), { exact: true }),
       main.getByText(t('How users sign in', '登录方式'), { exact: true }),
       [main.getByText(t('View Full Activity', '查看完整活动')), 'left'],
     ],
   },
   'getting-started': {
-    path: '/admin/getting-started', crop: page(980),
+    path: '/admin/getting-started', crop: rest,
     marks: ({ main, t }) => [
-      [main.getByText(t('Continue setup', '继续设置'), { exact: true }), 'left'],
-      main.getByText(t('Completed', '已完成'), { exact: true }).first(),
-      [main.getByText(t('Open project settings', '打开项目设置')), 'left'],
-      [main.getByText(t('Preview login page', '预览登录页'), { exact: true }).first(), 'right'],
+      main.getByText(t('Create an application', '创建应用')).first(),
+      [main.getByText(t('See connection details', '查看接入信息')).first(), 'right'],
+      main.getByText(t('Good to add before you go live', '上线前还可以加'), { exact: true }),
     ],
   },
   flow: {
-    path: '/admin/settings/flow', crop: async () => ({ left: 257, right: 1180, top: 60, bottom: 1700, space: 0 }),
+    path: '/admin/settings/flow', crop: async ({ main, t }) => ({ left: 257, right: 1180, top: 60, bottom: (await main.getByText(t('Let new people create an account', '允许新用户注册')).boundingBox()).y + 90, space: 0 }),
     marks: ({ main, t }) => [
       [main.getByText(t('See the pages', '看页面')), 'left'],
       main.getByText(t('How people mainly sign in', '用户主要怎么登录')),
@@ -89,26 +88,28 @@ export default {
   },
   provider: {
     path: '/admin/settings/flow', act: async ({ page }) => { await page.getByRole('button', { name: /Google/ }).first().click(); await page.waitForTimeout(700) },
-    crop: async ({ page }) => ({ left: 257, right: 1180, around: [page.locator('#google-redirect'), page.locator('#google-client-secret')], top: (await page.locator('#google-redirect').boundingBox()).y - 300, bottom: (await page.locator('#google-client-secret').boundingBox()).y + 170 }),
+    crop: async ({ page }) => ({ left: 257, right: 1180, around: [page.locator('#google-redirect'), page.locator('#google-client-secret')], top: (await page.locator('#google-redirect').boundingBox()).y - 300, bottom: (await page.locator('#google-client-secret').boundingBox()).y + 210 }),
     marks: ({ page }) => [page.locator('#google-redirect'), page.locator('#google-client-id'), page.locator('#google-client-secret'), [page.locator('#google-client-secret').locator('xpath=following::button[@type="submit"][1]'), 'left']],
   },
   captcha: {
     path: '/admin/settings/captcha', act: async ({ page }) => { await page.locator('main').getByRole('switch').first().click(); await page.waitForTimeout(500) }, crop: rest,
     marks: tools => [tools.main.getByRole('switch').first(), tools.main.getByText(tools.t('Verification service', '人机验证服务'), { exact: true }), tools.page.locator('#captcha_site_key'), tools.page.locator('#captcha_secret_key'), [press(tools, 'Save', '保存'), 'left']],
   },
-  session: { path: '/admin/settings/session', crop: page(510), marks: tools => [tools.page.locator('#session_lifetime'), [press(tools, 'Save', '保存'), 'left']] },
+  session: { path: '/admin/settings/session', crop: page(640), marks: tools => [tools.page.locator('#session_lifetime'), [press(tools, 'Save', '保存'), 'left']] },
   users: {
-    path: '/admin/users', ...wide, crop: async () => ({ left: 257, right: 1400, top: 60, bottom: 820, space: 0 }),
+    path: '/admin/users', ...wide, crop: async ({ main }) => ({ left: 257, right: 1400, top: 60, bottom: (await main.getByText('Zoe Patel').first().boundingBox()).y - 14, space: 0 }),
     marks: tools => [
       [press(tools, 'Create user', '创建用户'), 'left'], tools.main.getByPlaceholder(tools.t('Name, email or user ID', '姓名、邮箱或用户 ID')),
-      [tools.main.getByText(tools.t('All users', '全部用户'), { exact: true }).first(), 'left'], [tools.main.getByRole('link', { name: 'Max Fischer' }).first(), 'right'],
+      [tools.main.getByRole('combobox').first(), 'right'], [tools.main.getByText('Max Fischer').filter({ visible: true }).first(), 'left'],
+      [tools.main.getByRole('button', { name: /Max Fischer/ }).filter({ visible: true }).first(), 'left'],
     ],
   },
   user: {
-    path: '/admin/users/2', ...wide, crop: async () => ({ left: 257, right: 1400, top: 60, bottom: 1130, space: 0 }),
+    path: '/admin/users/2', ...wide, crop: async ({ main, t }) => ({ left: 257, right: 1400, top: 60, bottom: (await main.getByText(t('Recent sign-in activity', '最近登录记录')).boundingBox()).y + 230, space: 0 }),
+    act: async ({ page }) => { await page.getByTestId('user-menu').getByRole('button').or(page.locator('button[data-testid=user-menu]')).first().click(); await page.waitForTimeout(400) },
     marks: tools => [
-      press(tools, 'Edit profile', '编辑资料'), press(tools, 'Send a sign-in invitation', '发送首次登录邀请'), press(tools, 'Block access', '封禁登录'),
-      press(tools, 'Sign in as this user', '以该用户身份登录'), tools.main.getByText(tools.t('Account details', '账户详情')), tools.main.getByText(tools.t('Recent sign-in activity', '最近登录记录')),
+      [press(tools, 'Sign in as this user', '以该用户身份登录'), 'left'], [press(tools, 'Edit profile', '编辑资料'), 'top'], ...[['Send a sign-in invitation', '发送首次登录邀请'], ['Block access', '封禁登录'], ['Delete user', '删除用户']].map(name => [tools.page.getByRole('menuitem', { name: tools.t(...name) }), 'left']),
+      tools.main.getByText(tools.t('Account details', '账户详情')), tools.main.getByText(tools.t('Recent sign-in activity', '最近登录记录')),
     ],
   },
   'new-user': {
@@ -116,34 +117,34 @@ export default {
     marks: tools => [tools.page.locator('#new-user-name'), tools.page.locator('#new-user-email'), tools.page.locator('#new-user-invitation'), tools.page.locator('#new-user-verified'), [press(tools, 'Create user', '创建用户'), 'left']],
   },
   activity: {
-    path: '/admin/activity', crop: page(640),
-    marks: ({ main, t }) => [main.getByText(t('Event', '事件'), { exact: true }), main.getByText(t('IP address', 'IP 地址'), { exact: true }), main.getByText(t('Time', '时间'), { exact: true })],
+    path: '/admin/activity', crop: async ({ main }) => ({ left: 257, right: 1180, top: 60, bottom: (await main.locator('tbody tr').nth(9).boundingBox()).y, space: 0 }),
+    marks: ({ main, t }) => [main.getByText(t('Method', '方式'), { exact: true }).first(), main.getByText(t('IP address', 'IP 地址'), { exact: true }).first(), [main.getByText(t('Time', '时间'), { exact: true }).first(), 'left']],
   },
   profile: {
     path: '/admin/settings/profile', act: async ({ page }) => { await page.locator('input[value=preferred_username]').check(); await page.locator('input[value=phone_number]').check(); await page.waitForTimeout(400) }, crop: rest,
     marks: tools => [[tools.main.getByText(tools.t('Preferred username', '首选用户名'), { exact: true }).first(), 'right'], [tools.main.getByText(tools.t('Only administrators can change', '仅管理员可修改'), { exact: true }).first(), 'right'], [press(tools, 'Save', '保存'), 'left']],
   },
   appearance: {
-    path: '/admin/settings/appearance', crop: page(1580),
+    path: '/admin/settings/appearance', ...wide, crop: async ({ main }) => ({ left: 257, right: 1400, top: 60, around: [main], space: 0 }),
     marks: ({ main, t }) => [
       [main.getByText(t('Logo', '徽标'), { exact: true }).first(), 'right'], [main.getByText(t('Theme Colors', '主题颜色'), { exact: true }).first(), 'right'],
       [main.getByText(t('Sign-in form layout', '登录表单布局'), { exact: true }).first(), 'right'], [main.getByText(t('Background Image', '背景图片'), { exact: true }).first(), 'right'],
-      main.getByText(t('Live preview', '即时预览'), { exact: true }).first(), [main.getByText(t('Preview saved pages', '预览已保存的页面')).first(), 'right'],
+      main.getByText(t('Live preview', '即时预览'), { exact: true }).filter({ visible: true }).first(), [main.getByText(t('Preview saved pages', '预览已保存的页面')).filter({ visible: true }).first(), 'right'],
     ],
   },
   addresses: {
     path: '/admin/settings/integration', act: async ({ main }) => { await main.locator('summary').click() }, crop: rest,
-    marks: tools => [tools.main.locator('input[type=text]').nth(0), tools.main.locator('input[type=text]').nth(1), tools.main.locator('input[type=text]').nth(2), [press(tools, 'Save integration settings', '保存集成设置'), 'left']],
+    marks: tools => [tools.main.locator('input[type=text]').nth(0), tools.main.locator('input[type=text]').nth(1), tools.main.locator('input[type=text]').nth(2), [press(tools, 'Save', '保存'), 'left']],
   },
   domains: {
     path: '/admin/settings/custom-domain', crop: page(520),
-    marks: tools => [tools.main.getByText(tools.t('Primary domain', '主域名'), { exact: true }), [tools.main.getByText(tools.t('Not active yet', '尚未生效')), 'left'], [press(tools, 'Finish setup', '完成设置'), 'left'], press(tools, 'Add a custom domain', '添加自定义域名')],
+    marks: tools => [[press(tools, 'Add a custom domain', '添加自定义域名'), 'left'], [tools.main.getByText(tools.t('Primary domain', '主域名'), { exact: true }), 'right'], [tools.main.getByText(/^accounts\./).first(), 'left'], [tools.main.getByText(tools.t('Not active yet', '尚未生效')), 'left']],
   },
   'domain-dns': {
-    path: '/admin/settings/custom-domain', act: async tools => { await press(tools, 'Finish setup', '完成设置').click(); await tools.main.getByText('CNAME').waitFor(); await tools.page.waitForTimeout(500) }, crop: rest,
-    marks: tools => [[tools.main.getByText('CNAME'), 'top'], [press(tools, 'Copy', '复制'), 'right'], [press(tools, 'Refresh DNS', '刷新 DNS'), 'left']],
+    path: '/admin/settings/custom-domain', act: async tools => { await tools.main.getByText(/^accounts\./).first().click(); await tools.main.getByText('CNAME').waitFor(); await tools.page.waitForTimeout(500) }, crop: rest,
+    marks: tools => [[tools.main.getByText('CNAME'), 'left'], [press(tools, 'Copy', '复制'), 'bottom'], [press(tools, 'Refresh DNS', '刷新 DNS'), 'left']],
   },
-  apps: { path: '/admin/settings/oauth', crop: rest, marks: tools => [[press(tools, 'Create', '创建'), 'left'], [press(tools, 'View', '查看'), 'left'], tools.main.getByRole('switch').first()] },
+  apps: { path: '/admin/settings/oauth', crop: rest, marks: tools => [[press(tools, 'Add application', '添加应用'), 'left'], [tools.main.getByText('Harbour Studio', { exact: true }).first(), 'left'], tools.main.getByRole('switch').first()] },
   'new-app': {
     path: '/admin/settings/oauth/create', act: async ({ page }) => { await page.locator('#app-name').fill('Booking app'); await page.locator('#display_name').fill('Harbour Studio'); await page.locator('[id="redirect_uris.0"]').fill('https://book.harbourstudio.example/auth/usersau/callback') }, crop: rest,
     marks: tools => [tools.main.getByText(tools.t('User sign-in', '用户登录'), { exact: true }), tools.page.locator('#app-name'), tools.page.locator('#display_name'), tools.page.locator('[id="redirect_uris.0"]'), [press(tools, 'Create', '创建'), 'left']],
@@ -160,30 +161,34 @@ export default {
     marks: ({ main, t }) => [[main.getByText(t('Copy instructions for AI', '复制 AI 接入提示词')).first(), 'left'], main.getByText(t('Application secret (Client Secret)', '应用密钥（Client Secret）')).first(), main.getByRole('checkbox').first(), [main.locator('button').last(), 'left']],
   },
   app: {
-    path: '/admin/settings/oauth', act: async tools => { await press(tools, 'View', '查看').click(); await tools.page.waitForTimeout(1200) }, crop: page(1365),
+    path: '/admin/settings/oauth', act: async tools => { await tools.main.getByText('Harbour Studio website').first().click(); await tools.page.waitForURL(/oauth\/[^/]+$/); await tools.page.waitForTimeout(800) },
+    crop: async tools => ({ left: 257, right: 1180, top: 60, bottom: (await press(tools, 'Save', '保存').boundingBox()).y + 70, space: 0 }),
     marks: tools => [
       tools.main.locator('input').nth(0), tools.main.locator('input').nth(1), [press(tools, 'Add callback URL', '添加回调地址'), 'right'], [press(tools, 'Reset client secret', '重设客户端密钥'), 'right'],
-      [tools.main.getByText(tools.t('Revoke this OAuth integration', '撤销此 OAuth 集成')).first(), 'right'], [press(tools, 'Update', '更新'), 'left'],
+      [press(tools, 'Save', '保存'), 'left'], [tools.main.getByRole('button', { name: tools.t('Actions', '操作') }).first(), 'left'],
     ],
   },
   team: {
-    path: '/admin/teams', crop: page(1010),
-    marks: tools => [[press(tools, 'Transfer ownership', '转让所有权'), 'left'], [press(tools, 'Add', '添加'), 'left'], [press(tools, 'Project Manager', 'Project Manager'), 'left'], [press(tools, 'Create role', '新建角色'), 'left']],
+    path: '/admin/teams', crop: rest,
+    marks: tools => [[press(tools, 'Add', '添加'), 'left'], [tools.main.getByRole('button', { name: /Noah Park/ }), 'bottom'], [press(tools, 'Create role', '新建角色'), 'left']],
   },
   invite: { path: '/admin/teams', act: async tools => { await press(tools, 'Add', '添加').click(); await tools.page.waitForTimeout(700) }, crop: async ({ page }) => ({ around: [shown(page)], space: 16 }), marks: ({ page, t }) => [shown(page).locator('input').first(), shown(page).getByText(t('Select a role', '选择角色')).first(), [shown(page).getByRole('button', { name: loose(t('Add', '添加')) }).last(), 'left']] },
   role: {
-    path: '/admin/teams', crop: async ({ page }) => ({ around: [shown(page)], space: 16 }),
+    path: '/admin/teams',
     act: async tools => {
+      const { page, t } = tools
+      await page.setViewportSize({ width: 1180, height: 1100 })
       await press(tools, 'Create role', '新建角色').click()
-      await tools.page.locator('#team-role-name').fill(tools.t('Support', '客服'))
-      await tools.page.locator('#team-role-description').fill(tools.t('Looks up users and their sign-ins.', '查看用户和登录记录。'))
-      await tools.page.locator('#role-permission-read').check()
-      await tools.page.waitForTimeout(500)
+      await page.locator('#team-role-name').fill(t('Help desk', '一线客服'))
+      await page.locator('#team-role-start').click()
+      await page.getByRole('option', { name: t('Support', '客服'), exact: true }).click()
+      await page.waitForTimeout(400)
     },
-    marks: ({ page, t }) => [page.locator('#team-role-name'), [page.locator('#role-permission-read'), 'left'], [shown(page).getByRole('button', { name: loose(t('Save', '保存')) }).last(), 'left']],
+    crop: async ({ page }) => { const box = await page.locator('#team-role-form').boundingBox(); return { left: box.x - 40, top: box.y - 70, right: box.x + box.width + 40, bottom: box.y + box.height + 90 } },
+    marks: ({ page }) => [page.locator('#team-role-start'), page.locator('[data-area=users]').getByRole('radio').first().locator('xpath=../..'), page.locator('[data-switch=delete_users]').getByRole('switch')],
   },
   general: { path: '/admin/settings/general', crop: page(925), marks: tools => [tools.main.locator('input').nth(1), tools.main.locator('input').nth(2), tools.main.locator('input[type=email]'), [press(tools, 'Save', '保存'), 'left']] },
-  'delete-project': { path: '/admin/settings/general', crop: async ({ main, t }) => ({ left: 257, right: 1180, top: (await main.getByText(t('Danger zone', '危险操作'), { exact: true }).boundingBox()).y - 40, bottom: (await main.getByRole('button', { name: loose(t('Delete this project', '删除此项目')) }).boundingBox()).y + 80 }), marks: ({ main, t }) => [[main.getByRole('button', { name: loose(t('Delete this project', '删除此项目')) }), 'left']] },
+  'delete-project': { path: '/admin/settings/general', crop: async tools => { const { y } = await press(tools, 'Delete this project', '删除此项目').boundingBox(); return { left: 257, right: 1180, top: y - 48, bottom: y + 90 } }, marks: tools => [[press(tools, 'Delete this project', '删除此项目'), 'left']] },
   'sign-in': {
     customer: true, path: '/login', fixed: true,
     marks: ({ page, t }) => [[page.locator('img[alt*="Harbour"], main img').first(), 'right'], page.locator('#email'), [page.getByText(t('Continue with Passkey', '使用通行密钥继续')).last(), 'left'], [page.getByRole('link', { name: /Google/ }).or(page.getByRole('button', { name: /Google/ })).first(), 'left'], [page.getByText(t('Other sign-in methods', '其他登录方式')), 'left'], [page.getByRole('link', { name: t('Sign up', '注册') }).first(), 'right']],

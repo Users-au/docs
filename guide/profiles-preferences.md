@@ -19,7 +19,7 @@ The UserInfo endpoint returns identity fields according to the access token's sc
 
 ## Administrator-managed fields
 
-In **Profile collection**, enable the required fields and choose **Only administrators can change** for any field that controls access in another system. Review existing values when you turn the lock on. Edit a user's managed fields from their user record. [Synology DSM](../integrations/synology-dsm.md) is an example where `preferred_username` maps to a local account and must be controlled by administrators.
+In **Settings › Profile fields**, enable the required fields and choose **Only administrators can change** for any field that controls access in another system. Review existing values when you turn the lock on. Edit a user's managed fields from their user record. [Synology DSM](../integrations/synology-dsm.md) is an example where `preferred_username` maps to a local account and must be controlled by administrators.
 
 ## Synchronize language, time zone and theme
 

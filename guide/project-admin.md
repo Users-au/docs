@@ -20,31 +20,31 @@ Your own Users.au account and the list of your projects. Open [my.users.au](http
 
 Each project has its own admin, users, sign-in pages and settings. The menu is on the left. On a phone, open it with the menu button at the top.
 
-![The project admin with its menu on the left: project name at the top, six groups, and the login page preview at the bottom](/images/en/admin-map.webp)
+![The project admin with its menu on the left: project name at the top, seven pages below it, then Settings and the sign-in page preview at the bottom](/images/en/admin-map.webp)
 
 1. **Switch Project.** Opens another of your projects.
-2. **Users and activity.** The people who sign in, and when they did.
-3. **Sign-in and security.** How people sign in, bot protection and automatic sign-out.
-4. **Project settings.** Name, profile fields, appearance and your own domain.
-5. **App connections.** Return addresses, and the websites and apps that use this sign-in.
-6. **Team and billing.** Who can open this admin, and your subscription.
-7. **Preview Login Page.** Opens the real sign-in page of the project.
+2. **Users.** The people who sign in. **Sign-in activity** below it shows when they did.
+3. **Sign-in.** How people sign in and who may create an account.
+4. **Appearance.** Your logo, colours and pictures.
+5. **Applications.** The websites and apps that use this sign-in.
+6. **Settings.** What you set once: project details, profile fields, domain, bot protection, team and billing.
+7. **Preview sign-in page.** Opens the real sign-in page of the project.
 
 | I want to… | Menu | Guide |
 | --- | --- | --- |
-| Choose how people sign in | **Sign-in and access** | [Sign-in settings](sign-in-settings.md) |
-| Stop bots | **Bot protection** | [Bot protection](sign-in-settings.md#bot-protection) |
-| Sign people out after a while | **Automatic sign-out** | [Automatic sign-out](sign-in-settings.md#sessions) |
-| Find, add or block a person | **User Management** | [Users and sign-in activity](users.md) |
-| Ask for a phone number or address | **Profile collection** | [Profile fields](profile-fields.md) |
+| Choose how people sign in | **Sign-in** | [Sign-in settings](sign-in-settings.md) |
+| Stop bots | **Settings › Bot protection** | [Bot protection](sign-in-settings.md#bot-protection) |
+| Sign people out after a while | **Settings › Automatic sign-out** | [Automatic sign-out](sign-in-settings.md#sessions) |
+| Find, add or block a person | **Users** | [Users and sign-in activity](users.md) |
+| Ask for a phone number or address | **Settings › Profile fields** | [Profile fields](profile-fields.md) |
 | Add my logo and colours | **Appearance** | [Appearance](appearance.md) |
-| Change where people go after signing in or out | **Website and return addresses** | [Return addresses](appearance.md#return-addresses) |
-| Use my own domain for sign-in | **Custom Domain** | [Custom sign-in domain](custom-domain.md) |
-| Connect a website or app | **Connected applications (OAuth)** | [Connect an application](connect-app.md) |
-| Let a colleague in | **Team Settings** | [Team](team.md) |
-| Delete the project | **Project details** | [Delete or restore a project](delete-project.md) |
+| Change where people go after signing in or out | **Settings › Website and return addresses** | [Return addresses](appearance.md#return-addresses) |
+| Use my own domain for sign-in | **Settings › Custom domain** | [Custom sign-in domain](custom-domain.md) |
+| Connect a website or app | **Applications** | [Connect an application](connect-app.md) |
+| Let a colleague in | **Settings › Team** | [Team](team.md) |
+| Delete the project | **Settings › Project details** | [Delete or restore a project](delete-project.md) |
 
-The project owner alone manages the [team](team.md), the subscription and server applications, and can delete the project.
+What each person sees depends on their [role](team.md#roles). The project owner alone manages the [team](team.md), the subscription and server applications, and can delete the project.
 
 ## Sign-in and account pages {#pages}
 

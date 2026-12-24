@@ -3,8 +3,11 @@
 import product from '../product.mjs'
 
 const menu = (en, zh) => ({ on: 'menu', label: [en, zh] })
+const card = (en, zh) => ({ on: 'card', label: [en, zh] })
 const say = (en, zh) => ({ say: [en, zh] })
 const route = (path, ...steps) => ({ place: 'admin', path, steps })
+// What is set once is on the page Settings.
+const setting = (path, en, zh) => route(path, menu('Settings', '设置'), card(en, zh))
 
 /** The page the steps start from, signed in. */
 export const start = '/admin/dashboard'
@@ -13,18 +16,18 @@ export const start = '/admin/dashboard'
 export const routes = {
   overview: route('/admin/dashboard', menu('Overview', '概览')),
   'getting-started': route('/admin/getting-started', menu('Getting Started', '入门指南')),
-  users: route('/admin/users', menu('User Management', '用户管理')),
+  users: route('/admin/users', menu('Users', '用户')),
   activity: route('/admin/activity', menu('Sign-in activity', '登录记录')),
-  flow: route('/admin/settings/flow', menu('Sign-in and access', '登录与访问')),
-  captcha: route('/admin/settings/captcha', menu('Bot protection', '人机验证')),
-  session: route('/admin/settings/session', menu('Automatic sign-out', '自动退出登录')),
-  general: route('/admin/settings/general', menu('Project details', '项目基本信息')),
-  profile: route('/admin/settings/profile', menu('Profile collection', '资料收集')),
-  appearance: route('/admin/settings/appearance', menu('Appearance', '外观设置')),
-  domain: route('/admin/settings/custom-domain', menu('Custom Domain', '自定义域名')),
-  addresses: route('/admin/settings/integration', menu('Website and return addresses', '网站与返回地址')),
-  apps: route('/admin/settings/oauth', menu('Connected applications (OAuth)', '应用接入（OAuth）')),
-  team: route('/admin/teams', menu('Team Settings', '团队设置')),
+  flow: route('/admin/settings/flow', menu('Sign-in', '登录方式')),
+  appearance: route('/admin/settings/appearance', menu('Appearance', '外观')),
+  apps: route('/admin/settings/oauth', menu('Applications', '应用')),
+  general: setting('/admin/settings/general', 'Project details', '项目基本信息'),
+  profile: setting('/admin/settings/profile', 'Profile fields', '资料收集'),
+  addresses: setting('/admin/settings/integration', 'Website and return addresses', '网站与返回地址'),
+  domain: setting('/admin/settings/custom-domain', 'Custom domain', '自定义域名'),
+  captcha: setting('/admin/settings/captcha', 'Bot protection', '人机验证'),
+  session: setting('/admin/settings/session', 'Automatic sign-out', '自动退出登录'),
+  team: setting('/admin/teams', 'Team', '团队'),
 }
 
 const from = (name, ...more) => ({ ...routes[name], route: name, steps: [...routes[name].steps, ...more] })
@@ -37,14 +40,14 @@ export const where = {
   user: from('users', say('Press the name of the person.', '点这个人的名字。')),
   'new-user': from('users', say('At the top right, press **Create user**.', '点右上角的**创建用户**。')),
   'new-domain': from('domain', say('Press **Add a custom domain**.', '点**添加自定义域名**。')),
-  'finish-domain': from('domain', say('In the row of the domain, press **Finish setup**.', '在该域名那一行点**完成设置**。')),
-  'new-app': from('apps', say('Press **Create**.', '点**创建**。')),
-  app: from('apps', say('In the row of the application, press **View**.', '在该应用那一行点**查看**。')),
+  'finish-domain': from('domain', say('Press the new domain.', '点新添加的域名。')),
+  'new-app': from('apps', say('At the top right, press **Add application**.', '点右上角的**添加应用**。')),
+  app: from('apps', say('Press the application.', '点这个应用。')),
   role: from('team', say('Next to **Roles and permissions**, press **Create role**.', '在**角色与权限**旁边点**新建角色**。')),
   invite: from('team', say('Next to **Team Members**, press **Add**.', '在**团队成员**旁边点**添加**。')),
-  delete: from('general', say('Scroll down to **Danger zone**.', '向下找到**危险操作**。')),
+  delete: from('general', say('Scroll to the bottom of the page.', '滑到页面最下面。')),
   // Parts without a picture of their menus
-  'sign-in': { place: 'pages', steps: [say('Your user presses **Sign in** on your website or in your app.', '用户在你的网站或 App 里点**登录**。'), say('To look at it yourself, press **Preview Login Page** at the bottom of the menu in the project admin.', '你自己想看时，在项目后台菜单最下面点**预览登录页面**。')] },
+  'sign-in': { place: 'pages', steps: [say('Your user presses **Sign in** on your website or in your app.', '用户在你的网站或 App 里点**登录**。'), say('To look at it yourself, press **Preview sign-in page** at the bottom of the menu in the project admin.', '你自己想看时，在项目后台菜单最下面点**预览登录页面**。')] },
   account: { place: 'pages', steps: [say('Your user opens the address of your project while signed in, for example from an **Account** link in your app.', '用户登录后打开你项目的登录地址，例如从你应用里的**账户**链接进入。')] },
   projects: { place: 'console', steps: [say('Open **my.users.au** and sign in.', '打开 **my.users.au** 并登录。'), say('Choose the project from the list.', '在项目列表里选择项目。')] },
 }

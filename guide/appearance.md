@@ -32,7 +32,7 @@ Where people go when they press your logo, after signing in, and after signing o
 1. **Default website address.** Opens when someone presses your logo.
 2. **Return address after direct sign-in.** For people who opened the sign-in page themselves, for example from a bookmark. Open **Default return addresses** to see it.
 3. **Return address after sign-out.** A page of your app that signs them out there too.
-4. **Save integration settings.**
+4. **Save.**
 
 ## For developers {#developers}
 

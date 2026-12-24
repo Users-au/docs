@@ -8,11 +8,11 @@ description: "Choose how people create accounts and sign in to your Users.au pro
 
 Sign-in settings apply to the whole Users.au project. Test each enabled path with a regular account in a separate browser session before requiring it for everyone.
 
-## Sign-in and access {#sign-in-and-access}
+## How people sign in {#sign-in-and-access}
 
 <Where to="flow" />
 
-![Sign-in and account access: sign-in steps, main way to sign in, other ways, the extra check and new people](/images/en/flow.webp)
+![The Sign-in page: sign-in steps, main way to sign in, other ways, the extra check and new people](/images/en/flow.webp)
 
 1. **See the pages.** Shows what people will see, before you save.
 2. **How people mainly sign in.** Everyone starts with this.
@@ -90,4 +90,4 @@ People who do nothing for this long have to sign in again.
 1. **Allowed inactivity (minutes).** The line under it says how long that is, for example 24 hours.
 2. **Save.**
 
-It controls the hosted Users.au session. The connected application's session has its own settings. OAuth token lifetimes are set per application under **Token security** in **Connected applications (OAuth)**; see [token lifetimes](api-reference.md#token-lifetimes). Test what happens when the hosted session expires while an application session is still open.
+It controls the hosted Users.au session. The connected application's session has its own settings. OAuth token lifetimes are set per application under **Token security** in **Applications**; see [token lifetimes](api-reference.md#token-lifetimes). Test what happens when the hosted session expires while an application session is still open.

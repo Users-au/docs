@@ -14,8 +14,8 @@ Each website, app or server that uses your sign-in gets its own entry. You creat
 
 ![The list of connected applications](/images/en/apps.webp)
 
-1. **Create.** Adds an application.
-2. **View.** Shows and changes the settings of one.
+1. **Add application.** Creates a new one.
+2. Press an application to see and change its settings.
 3. **Require users to approve the permissions requested by OAuth applications.** Leave it off for your own apps. Turn it on when apps of other companies use your sign-in.
 
 ## Add one {#create}
@@ -62,8 +62,8 @@ This page appears once, right after you create an application that has a secret.
 2. **Application ID (Client ID).** Not secret.
 3. **Add callback URL.** One for each address your app runs on, such as test and live.
 4. **Reset client secret.** For a lost or leaked secret. The old one stops working at once, so have your developer ready to enter the new one.
-5. **Revoke this OAuth integration.** Nobody can sign in to that app any more.
-6. **Update.** Saves the names and addresses.
+5. **Save.** Saves the names and addresses.
+6. **⋯** has **Revoke this OAuth integration**. Nobody can sign in to that app any more.
 
 Further down are settings for developers: ID tokens, [token lifetimes](api-reference.md#token-lifetimes), and [branding per sign-in](oauth-oidc.md#pushed-authorization-and-application-context).
 

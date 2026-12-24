@@ -14,21 +14,23 @@ description: "Find, edit and block the people of a Users.au project, create user
 
 1. **Create user.** Adds a person yourself.
 2. Search by name, email or user ID.
-3. **Account access.** Show only people who can sign in, or only those you blocked.
-4. Press a name to open the person. The buttons at the end of the row edit or block them; on a small screen, scroll the list sideways.
+3. **All users.** Show only people who can sign in, who are blocked, or whose email is or is not verified.
+4. Press a name to open the person.
+5. **⋯** Edit the person or block them.
 
 ## Look after one person {#one-person}
 
 <Where to="user" again />
 
-![The page of one user with the buttons at the top, account details and recent sign-ins](/images/en/user.webp)
+![The page of one user with its menu open, account details and recent sign-ins](/images/en/user.webp)
 
-1. **Edit profile.** Name, email, and the [profile fields](profile-fields.md) only administrators can change. A new email address has to be verified again.
-2. **Send a sign-in invitation.** Emails the person a link to sign in.
-3. **Block access.** They can't sign in, and their Users.au sessions and tokens are revoked. **Restore access** lets them back in.
-4. **Sign in as this user.** Opens your project the way they see it, to help with a problem. It is recorded in their sign-in activity with your user ID.
-5. **Account details.** Whether the email is verified, and whether two-step verification is on.
-6. **Recent sign-in activity.** When, how and from where they signed in, and what was refused.
+1. **Sign in as this user.** Opens your project the way they see it, to help with a problem. It is recorded in their sign-in activity with your user ID.
+2. **Edit profile.** Name, email, and the [profile fields](profile-fields.md) only administrators can change. A new email address has to be verified again.
+3. **Send a sign-in invitation.** Emails the person a link to sign in. For this and the next two, press **⋯** first.
+4. **Block access.** They can't sign in, and their Users.au sessions and tokens are revoked. **Restore access** lets them back in.
+5. **Delete user.** Removes the account, its passkeys and connected accounts for good. If you only want to stop someone from signing in, block them instead.
+6. **Account details.** Whether the email is verified, and whether two-step verification is on.
+7. **Recent sign-in activity.** When, how and from where they signed in, and what was refused.
 
 ## Create a user and send a sign-in invitation {#invite-users}
 
@@ -72,8 +74,8 @@ Every completed sign-in and rejected attempt. Entries are kept for one year, the
 
 <Where to="activity" />
 
-![The list of sign-ins with user, event, IP address and time](/images/en/activity.webp)
+![The list of sign-ins with user, method, application, IP address and time](/images/en/activity.webp)
 
-1. **Event.** Signed in or failed, how, and in which application.
+1. **Method.** How the person signed in, and in which application. **Failed** or **Blocked** beside the name marks a refused attempt.
 2. **IP address.** With the approximate place.
 3. **Time.** In the time zone named above the list.

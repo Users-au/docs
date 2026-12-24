@@ -10,13 +10,13 @@ Add Users.au hosted sign-in to a Kotlin app on Android 6.0 (API 23) or later. Th
 
 ## Run the starter kit
 
-Clone the [Android Starter Kit](https://github.com/Users-au/android-starter-kit) with `--recurse-submodules` and open it in Android Studio with JDK 17 and Android SDK Platform 35. Run the **app** configuration on a device or emulator with a browser. Create an **Android** application under **Connected applications (OAuth)** in Users.au. Set the application ID to `au.users.starter.android` and register `au.users.starter.android:/oauth/callback`.
+Clone the [Android Starter Kit](https://github.com/Users-au/android-starter-kit) with `--recurse-submodules` and open it in Android Studio with JDK 17 and Android SDK Platform 35. Run the **app** configuration on a device or emulator with a browser. Create an **Android** application under **Applications** in Users.au. Set the application ID to `au.users.starter.android` and register `au.users.starter.android:/oauth/callback`.
 
 Enter the Issuer URL and Client ID shown in the application settings. Tap **Sign in** to open the project's hosted login. After signing in, you can view your profile, refresh the session when a refresh token is available, and sign out.
 
 ## Register the app
 
-In your Users.au project, open **Connected applications (OAuth)** and create an **Android** application. Enter the `applicationId` from your app module's Gradle file and your exact callback URL. After saving, use the Issuer URL and Client ID displayed in the application settings. Users.au creates a public authorisation-code client for this platform.
+In your Users.au project, open **Applications** and create an **Android** application. Enter the `applicationId` from your app module's Gradle file and your exact callback URL. After saving, use the Issuer URL and Client ID displayed in the application settings. Users.au creates a public authorisation-code client for this platform.
 
 For a custom scheme, set the `appAuthRedirectScheme` manifest placeholder to a reverse-domain scheme such as `com.example.android` and register `com.example.android:/oauth/callback` with Users.au. You can also use a verified Android App Link with an HTTPS callback. [Callback setup](https://github.com/Users-au/android-client#register-the-app)
 

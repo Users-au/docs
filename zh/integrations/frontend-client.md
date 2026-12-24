@@ -12,7 +12,7 @@ description: "用 @users-au/client 为 JavaScript、TypeScript、Vue 3、React �
 
 ## 登记应用
 
-1. 在 **应用接入（OAuth）** 中创建一个公开应用（没有 Client Secret）。
+1. 在 **应用** 中创建一个公开应用（没有 Client Secret）。
 2. 填写完整的回调地址，例如 `https://app.example.com/auth/callback`；开发时再加一个本地地址，例如 `http://localhost:5173/auth/callback`。
 3. 复制 Client ID。项目地址（例如 `https://identity.example.com`）就是下面的 `host`。
 

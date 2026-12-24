@@ -12,10 +12,10 @@ Every account has a name and an email address. Ask for more only when your app n
 
 <Where to="profile" />
 
-![Profile collection with groups of fields to tick](/images/en/profile.webp)
+![Profile fields with groups of fields to tick](/images/en/profile.webp)
 
 1. Tick a field, such as a preferred username or phone number. People fill it in under **More about you** in their account.
-2. **Only administrators can change.** People can see the value, but only you can change it, on their page in [User Management](users.md#one-person).
+2. **Only administrators can change.** People can see the value, but only you can change it, on their page in [Users](users.md#one-person).
 3. **Save.**
 
 Turn on the lock for any field another system uses to recognise people. [Synology DSM](../integrations/synology-dsm.md) opens the files of whoever has the matching username.

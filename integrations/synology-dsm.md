@@ -23,7 +23,7 @@ This guide connects Synology DSM's **SSO Client** to your Users.au project so pe
 
 ## 1. Users.au: create the application
 
-In your project's admin, open **Connected applications (OAuth)** and create a client:
+In your project's admin, open **Applications** and create a client:
 
 - **Name**: for example `Synology DSM`
 - **Redirect URI**: the DSM address, for example `https://nas.example.com:5001`. It must match the DSM setting **character for character** (scheme, host, port, trailing slash).
@@ -34,7 +34,7 @@ Keep the Client ID and Client secret. The secret is shown only once.
 
 DSM matches people by `preferred_username`. Users.au sends it only when your project collects it.
 
-1. Open **Profile collection**, turn on **Preferred username**, and under it turn on **Only administrators can change**. Save.
+1. Open **Settings › Profile fields**, turn on **Preferred username**, and under it turn on **Only administrators can change**. Save.
 2. For each person, open their user page, choose **Edit profile**, and in **Administrator-managed profile** set **Preferred username** to their DSM account name.
 
 > **Security:** do not skip "Only administrators can change". If people can edit their own preferred username, anyone with a Users.au account in your project can set it to someone else's DSM account name, including an administrator's, and sign in as them. Values people saved before you turned on the lock stay as they are, so review them.
@@ -65,7 +65,7 @@ Save, then sign out of DSM and use **SSO** → **Continue with …** on the sign
 | --- | --- | --- |
 | Error before or instead of the Users.au sign-in page, `invalid_client` | Users.au | The redirect URI DSM sent doesn't match the registered one. Compare them character for character. To see what DSM sends, open the Users.au sign-in page from DSM and read `redirect_uri=` in the address bar. |
 | "SSO configuration error" after signing in | DSM | DSM rejected the token response. DSM requires an ID token; Users.au issues one for the `openid` scope. Check that the scope includes `openid` and the Client secret is correct. |
-| "The account or password you entered is incorrect" after signing in | DSM | DSM found no matching account. Check, in order: **Account type** is **Local** for local accounts; the username claim is `preferred_username` (Users.au never sends a claim named `username`); Profile collection has Preferred username on; the person's preferred username exactly equals an existing DSM account name. |
+| "The account or password you entered is incorrect" after signing in | DSM | DSM found no matching account. Check, in order: **Account type** is **Local** for local accounts; the username claim is `preferred_username` (Users.au never sends a claim named `username`); Profile fields has Preferred username on; the person's preferred username exactly equals an existing DSM account name. |
 | "No privilege" | DSM | The account matched, but DSM won't let it sign in: it is disabled (for example the built-in `admin`), or its application permission for DSM is set to deny. Use an enabled personal account that is allowed to use DSM. |
 
 When you share a callback address while troubleshooting, hide the value after `code=`. It is a one-time sign-in code.

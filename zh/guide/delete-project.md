@@ -12,7 +12,7 @@ description: "删除 Users.au 项目，30 天保留期内会发生什么，以�
 
 <Where to="delete" />
 
-![危险操作区域和删除项目的按钮](/images/zh/delete-project.webp)
+![删除项目的按钮](/images/zh/delete-project.webp)
 
 1. **删除此项目。** 打开确认窗口。
 

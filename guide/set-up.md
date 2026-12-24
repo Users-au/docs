@@ -8,16 +8,15 @@ Do these steps in order. Most projects are ready for a first test after step 4.
 
 ## 1. Create the project
 
-Open the [Users.au console](https://my.users.au/), create a project and open it. The admin starts with a list of what is still to do.
+Open the [Users.au console](https://my.users.au/), create a project and open it. **Getting Started** lists the four steps to a working sign-in. A step is ticked by itself when it is really done.
 
 <Where to="getting-started" />
 
-![The Getting Started page with progress, tasks and their buttons](/images/en/getting-started.webp)
+![The Getting Started page with its four steps and what to add before going live](/images/en/getting-started.webp)
 
-1. **Continue setup.** Goes to the next open task.
-2. **Completed.** This task is done. You can still change it.
-3. The button of a task opens its settings.
-4. **Preview login page.** Opens the real sign-in page, at any time.
+1. A finished step shows what you have. Press it to change it.
+2. The next step is open and has a button. For your website or app, choose what you build with to read its guide. This step is finished when the first person signs in from there.
+3. **Good to add before you go live.** Not needed for a first test, but worth a look.
 
 ## 2. Name it
 
@@ -36,7 +35,7 @@ Start with **Email, then password** and an email code for new browsers. Both are
 
 ## 4. Connect your website or app
 
-Add it under **Connected applications (OAuth)**, copy the settings, and hand them to your developer or coding assistant. See [Connect an application](connect-app.md).
+Add it under **Applications**, copy the settings, and hand them to your developer or coding assistant. See [Connect an application](connect-app.md).
 
 ## 5. Make it yours
 

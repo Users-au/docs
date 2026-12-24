@@ -12,7 +12,7 @@ description: "已有登录控制器和用户模型的 Laravel 应用，可在 So
 
 ## 登记应用
 
-在 **应用接入（OAuth）** 中创建一个带 Client Secret 的应用。完整填写回调地址，例如 `https://app.example.com/auth/usersau/callback`，并把首页保存为退出登录后的返回地址。
+在 **应用** 中创建一个带 Client Secret 的应用。完整填写回调地址，例如 `https://app.example.com/auth/usersau/callback`，并把首页保存为退出登录后的返回地址。
 
 ## 安装和配置
 

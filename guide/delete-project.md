@@ -12,7 +12,7 @@ Only the project owner can do this.
 
 <Where to="delete" />
 
-![The danger zone with the button to delete the project](/images/en/delete-project.webp)
+![The button to delete the project](/images/en/delete-project.webp)
 
 1. **Delete this project.** Opens the confirmation.
 

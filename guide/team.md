@@ -6,7 +6,7 @@ description: "Invite colleagues to the admin of a Users.au project, remove them 
 
 <Places on="admin" />
 
-The team are the people who can open the project admin. They are not the users of your website: those are under [User Management](users.md).
+The team are the people who can open the project admin. They are not the users of your website: those are under [Users](users.md).
 
 What a person can do there depends on their [role](#roles).
 
@@ -14,14 +14,13 @@ What a person can do there depends on their [role](#roles).
 
 <Where to="team" />
 
-![Team Settings with the owner, the members and the roles](/images/en/team.webp)
+![The Team page with the owner, the members and the roles](/images/en/team.webp)
 
-1. **Transfer ownership.** Makes someone else the owner. Only the owner manages the team, the subscription and [server applications](server-user-management.md), and can delete the project.
-2. **Add.** Invites a person.
-3. The role of a member. Press it to choose another.
-4. **Create role.** Adds a role with your own name for it, such as "Support".
+1. **Add.** Invites a person.
+2. **⋯** Change the role of a member, or remove them. Removing takes their access away at once.
+3. **Create role.** For when none of the ready-made roles fits.
 
-**Remove** takes the person's access away at once.
+The **⋯** of the owner has **Transfer ownership**: it makes another member the owner.
 
 ## Invite someone {#invite}
 
@@ -30,30 +29,34 @@ What a person can do there depends on their [role](#roles).
 ![The Add Team Member window](/images/en/invite.webp)
 
 1. The person's email address.
-2. **Select a role.** You can change it later.
+2. **Select a role.** Below it you read what the role can do. You can change it later.
 3. **Add.** They get an email with a link to join.
 
-Until they accept, they are listed under **Pending Team Invitations**. Press **Cancel** there if you used the wrong address.
+Until they accept, they are in the list with **Invited**. If you used the wrong address, press **⋯**, then **Cancel invitation**.
 
-## Choose what a role can do {#roles}
+## Ready-made roles {#roles}
+
+| | Administrator | Support | Developer | Viewer |
+| --- | --- | --- | --- | --- |
+| Users | Manage | Manage | — | View |
+| Applications and domains | Manage | — | Manage | View |
+| Sign-in, appearance and other settings | Manage | View | View | View |
+| Activity | View | View | — | View |
+| Delete users | ✓ | — | — | — |
+| Delete applications and domains | ✓ | — | — | — |
+
+The **Project Owner** can do everything. Only the owner manages the team, the subscription and [server applications](server-user-management.md), and can delete the project.
+
+## Make your own role {#own-role}
 
 <Where to="role" again />
 
-![The Create role window with a name and four permissions](/images/en/role.webp)
+![A new role called Help desk, with a level for each part of the project](/images/en/role.webp)
 
-1. **Role name.** What your team calls it.
-2. The permissions of the role.
-3. **Save.** You can now choose the role when you invite someone, or press a member's role to change it.
+1. **Start from.** Choose the ready-made role that comes closest. Then you only change what is different.
+2. **A level for each part.** **Hidden**: they do not see it. **View**: they can look, not change. **Manage**: they can work with it.
+3. **Take care with these.** Deleting is switched on separately. It only works for parts set to **Manage**.
 
-| Permission | What it allows |
-| --- | --- |
-| **Read** | Open every page: users, sign-in activity and settings. |
-| **Create** | Add users, applications and sign-in domains. |
-| **Update** | Edit, block and unblock users, send them an invitation, and change settings. |
-| **Delete** | Delete applications and sign-in domains. |
+Only people who may manage applications see their secrets.
 
-A role with **Create**, **Update** or **Delete** can also open the pages. A person who may only look sees the settings, but cannot change them.
-
-The owner can always do everything. No role can manage the team or the subscription, change server applications, or delete the project.
-
-A change to a role applies to all its members at once. To delete a role, first give its members and pending invitations another one.
+A change to a role applies to all its members at once. To change or delete a role you made, press **⋯** beside it. Before you delete a role, give its members and open invitations another one. The ready-made roles cannot be changed: make your own and start from one of them.
