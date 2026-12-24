@@ -40,6 +40,7 @@ export const where = {
   'finish-domain': from('domain', say('In the row of the domain, press **Finish setup**.', '在该域名那一行点**完成设置**。')),
   'new-app': from('apps', say('Press **Create**.', '点**创建**。')),
   app: from('apps', say('In the row of the application, press **View**.', '在该应用那一行点**查看**。')),
+  role: from('team', say('Next to **Roles and permissions**, press **Create role**.', '在**角色与权限**旁边点**新建角色**。')),
   invite: from('team', say('Next to **Team Members**, press **Add**.', '在**团队成员**旁边点**添加**。')),
   delete: from('general', say('Scroll down to **Danger zone**.', '向下找到**危险操作**。')),
   // Parts without a picture of their menus

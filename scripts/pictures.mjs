@@ -171,6 +171,17 @@ export default {
     marks: tools => [[press(tools, 'Transfer ownership', '转让所有权'), 'left'], [press(tools, 'Add', '添加'), 'left'], [press(tools, 'Project Manager', 'Project Manager'), 'left'], [press(tools, 'Create role', '新建角色'), 'left']],
   },
   invite: { path: '/admin/teams', act: async tools => { await press(tools, 'Add', '添加').click(); await tools.page.waitForTimeout(700) }, crop: async ({ page }) => ({ around: [shown(page)], space: 16 }), marks: ({ page, t }) => [shown(page).locator('input').first(), shown(page).getByText(t('Select a role', '选择角色')).first(), [shown(page).getByRole('button', { name: loose(t('Add', '添加')) }).last(), 'left']] },
+  role: {
+    path: '/admin/teams', crop: async ({ page }) => ({ around: [shown(page)], space: 16 }),
+    act: async tools => {
+      await press(tools, 'Create role', '新建角色').click()
+      await tools.page.locator('#team-role-name').fill(tools.t('Support', '客服'))
+      await tools.page.locator('#team-role-description').fill(tools.t('Looks up users and their sign-ins.', '查看用户和登录记录。'))
+      await tools.page.locator('#role-permission-read').check()
+      await tools.page.waitForTimeout(500)
+    },
+    marks: ({ page, t }) => [page.locator('#team-role-name'), [page.locator('#role-permission-read'), 'left'], [shown(page).getByRole('button', { name: loose(t('Save', '保存')) }).last(), 'left']],
+  },
   general: { path: '/admin/settings/general', crop: page(925), marks: tools => [tools.main.locator('input').nth(1), tools.main.locator('input').nth(2), tools.main.locator('input[type=email]'), [press(tools, 'Save', '保存'), 'left']] },
   'delete-project': { path: '/admin/settings/general', crop: async ({ main, t }) => ({ left: 257, right: 1180, top: (await main.getByText(t('Danger zone', '危险操作'), { exact: true }).boundingBox()).y - 40, bottom: (await main.getByRole('button', { name: loose(t('Delete this project', '删除此项目')) }).boundingBox()).y + 80 }), marks: ({ main, t }) => [[main.getByRole('button', { name: loose(t('Delete this project', '删除此项目')) }), 'left']] },
   'sign-in': {
