@@ -64,3 +64,7 @@ dialog.enlarged img { margin: auto; max-width: none; min-width: min(100vw, 1200p
 .vp-doc td:first-child strong { word-break: keep-all; }
 
 .VPNavBarTitle .logo { height: 26px; }
+
+/* Tables of roles: short words in many columns stay whole on a phone. */
+.vp-doc .levels :is(th, td) { word-break: keep-all; }
+.vp-doc .levels :is(th, td):not(:first-child) { padding-inline: 10px; }

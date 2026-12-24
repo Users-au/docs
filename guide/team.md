@@ -36,6 +36,8 @@ Until they accept, they are in the list with **Invited**. If you used the wrong 
 
 ## Ready-made roles {#roles}
 
+<div class="levels">
+
 | | Administrator | Support | Developer | Viewer |
 | --- | --- | --- | --- | --- |
 | Users | Manage | Manage | — | View |
@@ -44,6 +46,8 @@ Until they accept, they are in the list with **Invited**. If you used the wrong 
 | Activity | View | View | — | View |
 | Delete users | ✓ | — | — | — |
 | Delete applications and domains | ✓ | — | — | — |
+
+</div>
 
 The **Project Owner** can do everything. Only the owner manages the team, the subscription and [server applications](server-user-management.md), and can delete the project.
 
