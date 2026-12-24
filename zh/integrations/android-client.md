@@ -10,7 +10,7 @@ description: "在 Kotlin Android 应用中通过 Custom Tab、S256 PKCE 和令�
 
 ## 运行 Starter Kit {#run-the-starter-kit}
 
-用 `--recurse-submodules` 克隆 [Android Starter Kit](https://github.com/Users-au/android-starter-kit)，使用 JDK 17 和 Android SDK Platform 35 在 Android Studio 中打开项目。在装有浏览器的设备或模拟器上运行 **app** 配置。在 Users.au 的**应用接入（OAuth）**中新建 **Android** 应用，将应用 ID 设为 `au.users.starter.android`，并登记回调地址 `au.users.starter.android:/oauth/callback`。
+用 `--recurse-submodules` 克隆 [Android Starter Kit](https://github.com/Users-au/android-starter-kit)，使用 JDK 17 和 Android SDK Platform 35 在 Android Studio 中打开项目。在装有浏览器的设备或模拟器上运行 **app** 配置。在 Users.au 的 **应用接入（OAuth）** 中新建 **Android** 应用，将应用 ID 设为 `au.users.starter.android`，并登记回调地址 `au.users.starter.android:/oauth/callback`。
 
 在示例应用中输入应用详情里的发行方网址和客户端 ID，点击 **Sign in** 打开项目的托管登录页。登录后可以查看个人资料，在有刷新令牌时刷新会话，也可以退出登录。
 

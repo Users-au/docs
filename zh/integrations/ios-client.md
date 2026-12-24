@@ -10,7 +10,7 @@ description: "在 Swift iOS 应用中通过系统登录弹窗、S256 PKCE 和令
 
 ## 运行 Starter Kit {#run-the-starter-kit}
 
-克隆 [iOS Starter Kit](https://github.com/Users-au/ios-starter-kit)，用 Xcode 16 或更高版本打开 `UsersAuStarter.xcodeproj`，在 iPhone 模拟器上运行 **UsersAuStarter** scheme。在 Users.au 的**应用接入（OAuth）**中新建 **iOS** 应用，将 Bundle ID 设为 `au.users.starter.ios`，并登记回调地址 `au.users.starter.ios:/oauth/callback`。
+克隆 [iOS Starter Kit](https://github.com/Users-au/ios-starter-kit)，用 Xcode 16 或更高版本打开 `UsersAuStarter.xcodeproj`，在 iPhone 模拟器上运行 **UsersAuStarter** scheme。在 Users.au 的 **应用接入（OAuth）** 中新建 **iOS** 应用，将 Bundle ID 设为 `au.users.starter.ios`，并登记回调地址 `au.users.starter.ios:/oauth/callback`。
 
 在示例应用中输入应用详情里的发行方网址和客户端 ID。点击 **Sign in** 后，项目的托管登录页会在 [iOS 系统登录弹窗](https://developer.apple.com/documentation/authenticationservices/aswebauthenticationsession)中打开。登录完成后，弹窗关闭并回到应用，可查看个人资料、刷新会话或退出登录。
 

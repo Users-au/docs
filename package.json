@@ -8,7 +8,10 @@
   "scripts": {
     "dev": "vitepress dev",
     "build": "vitepress build",
-    "preview": "vitepress preview"
+    "preview": "vitepress preview",
+    "check": "node scripts/check.mjs",
+    "shots": "node scripts/shots.mjs",
+    "review": "node scripts/review.mjs"
   },
   "devDependencies": {
     "vitepress": "1.6.4"

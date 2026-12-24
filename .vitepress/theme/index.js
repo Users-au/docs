@@ -1,6 +1,8 @@
 import DefaultTheme from 'vitepress/theme'
-import { nextTick, onMounted, watch } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vitepress'
+import Places from './Places.js'
+import Where from './Where.js'
 import './style.css'
 
 // Project administration used to be a single page. Links into its old
@@ -16,8 +18,28 @@ const movedSections = {
   'delete-project': 'delete-project',
 }
 
+// Desktop pictures are small on a phone: a tap shows them in full, and they can be scrolled.
+function enlarge(event) {
+  const picture = event.target.closest?.('.vp-doc img')
+  if (!picture || picture.closest('a')) return
+  const dialog = document.createElement('dialog')
+  dialog.className = 'enlarged'
+  const large = new Image()
+  large.src = picture.currentSrc || picture.src
+  large.alt = picture.alt
+  dialog.append(large)
+  dialog.addEventListener('click', () => dialog.close())
+  dialog.addEventListener('close', () => dialog.remove())
+  document.body.append(dialog)
+  dialog.showModal()
+}
+
 export default {
   extends: DefaultTheme,
+  enhanceApp({ app }) {
+    app.component('Places', Places)
+    app.component('Where', Where)
+  },
   setup() {
     const route = useRoute()
     const router = useRouter()
@@ -30,6 +52,8 @@ export default {
       window.history.replaceState(window.history.state, '', href)
       router.go(href)
     }
+    onMounted(() => document.addEventListener('click', enlarge))
+    onBeforeUnmount(() => document.removeEventListener('click', enlarge))
     onMounted(followMovedSection)
     watch(() => route.path, () => nextTick(followMovedSection))
   },

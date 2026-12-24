@@ -4,11 +4,24 @@ description: "Choose how people create accounts and sign in to your Users.au pro
 
 # Sign-in settings
 
+<Places on="admin" />
+
 Sign-in settings apply to the whole Users.au project. Test each enabled path with a regular account in a separate browser session before requiring it for everyone.
 
 ## Sign-in and access {#sign-in-and-access}
 
-Open **Sign-in and access** in the project admin. The page is arranged by the pages people see when they sign in. **Sign-in steps** at the top stays in view and updates as you change settings. Select a step, or **See the pages**, to open a drawing of each page, for a new browser, a usual browser or a new person. Nothing changes for users until you save; the save step tells you whether any active account would be locked out or must set something up first.
+<Where to="flow" />
+
+![Sign-in and account access: sign-in steps, main way to sign in, other ways, the extra check and new people](/images/en/flow.webp)
+
+1. **See the pages.** Shows what people will see, before you save.
+2. **How people mainly sign in.** Everyone starts with this.
+3. **Other ways people can use.** Email code, passkey, Google and other providers.
+4. **Let people reset a forgotten password by email.** Leave it on unless you reset passwords for them.
+5. **After the password, is another check needed?** An email code or an authenticator app protects people whose password was stolen.
+6. **Let new people create an account.** Turn it off when only invited people may come in.
+
+The page is arranged by the pages people see when they sign in. **Sign-in steps** at the top stays in view and updates as you change settings. Select a step, or **See the pages**, to open a drawing of each page, for a new browser, a usual browser or a new person. Nothing changes for users until you save; the save step tells you whether any active account would be locked out or must set something up first.
 
 | Section | What to configure |
 | --- | --- |
@@ -16,6 +29,18 @@ Open **Sign-in and access** in the project admin. The page is arranged by the pa
 | Other ways people can use | Turn the email code or password, passkeys and each third-party provider on or off. Every row says where people find it. Turning a provider off keeps its app details, so you can turn it back on later. Before you offer a provider, register its callback on your Users.au project domain. A switch that can't change under the current settings says why. For passkeys, also choose whether to suggest adding one after sign-in. |
 | After the password, is another check needed? | **No**: the password is enough. **New browsers need an email code** (recommended, the default): the browser is then remembered for 30 days and asked again after a password change. **An email code every time**. **An authenticator app or passkey every time**, or passkey only: email-code sign-in is turned off, and people who have neither set one up at their next sign-in. The page shows how many active accounts still have to. |
 | New people | Whether new people can create an account. A new account is created only after the code sent to its email address is entered. |
+
+### See the pages before you save {#see-the-pages}
+
+<Where to="flow-pages" again />
+
+![The drawing of the sign-in page beside the settings](/images/en/flow-pages.webp)
+
+1. Choose who is signing in: someone on a **New browser**, on their **Usual browser**, or a **New person**.
+2. Press a step to see its page.
+3. **Check a specific account.** Shows the steps for an example account, such as one with an authenticator app. Nothing is sent and no setting changes.
+
+### How the ways work together {#how-ways-work-together}
 
 When several ways are on, everyone starts with the main one you chose. The password page has a **Use an email code instead** button, and the email code page has **Use a password instead**. Passkey and third-party buttons are on the sign-in page. The sign-in page doesn't switch by account, because that would reveal who has an account and how they sign in.
 
@@ -25,8 +50,44 @@ When you turn on **An authenticator app or passkey every time**, everyone who is
 
 The password reset page gives the same confirmation whether or not an account exists, so it can't be used to find out who has an account.
 
-Set up CAPTCHA under **Bot protection**: configure the provider and the actions it protects, and test it on the project domain before requiring it.
+### Google and other providers {#providers}
+
+People can sign in with an account they already have. You register your project with the provider once, and copy two values.
+
+<Where to="provider" again />
+
+![The Google settings with the redirect address, Client ID and Client Secret](/images/en/provider.webp)
+
+1. **Authorized redirect URIs.** Copy this address into the provider's console. It changes when you change your [primary domain](custom-domain.md).
+2. **Client ID.** Copy it from the provider.
+3. **Client Secret.** Copy it from the provider. It is hidden after saving.
+4. **Save.** Then turn the provider on in the list, and try it in a separate browser window.
+
+The page has the steps for each provider, with links to its console.
+
+## Bot protection {#bot-protection}
+
+Asks for a short check that a real person is there. It covers signing in with an email code, registration and forgotten passwords.
+
+<Where to="captcha" />
+
+![Bot protection with the switch, the verification service and its two keys](/images/en/captcha.webp)
+
+1. **Enable CAPTCHA verification.** Turns the check on.
+2. **Verification service.** Cloudflare Turnstile, or Google reCAPTCHA.
+3. **Site identifier (Site Key).** From your account with the service. Needed when you use your own domain; the built-in keys work only on the project's Users.au address.
+4. **Server secret (Secret Key).** From the same place.
+5. **Save.** Then test registration on your sign-in address before you announce it.
 
 ## Automatic sign-out {#sessions}
 
-In **Automatic sign-out**, set the project session timeout in minutes. It controls the hosted Users.au session. The connected application's session has its own settings. OAuth token lifetimes are set per application under **Token security** in **Connected applications (OAuth)**; see [token lifetimes](api-reference.md#token-lifetimes). Test what happens when the hosted session expires while an application session is still open.
+People who do nothing for this long have to sign in again.
+
+<Where to="session" />
+
+![Automatic sign-out with the allowed minutes without activity](/images/en/session.webp)
+
+1. **Allowed inactivity (minutes).** The line under it says how long that is, for example 24 hours.
+2. **Save.**
+
+It controls the hosted Users.au session. The connected application's session has its own settings. OAuth token lifetimes are set per application under **Token security** in **Connected applications (OAuth)**; see [token lifetimes](api-reference.md#token-lifetimes). Test what happens when the hosted session expires while an application session is still open.

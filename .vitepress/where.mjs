@@ -1,0 +1,72 @@
+// Where each part of Users.au is, and what to press to get there: <Where to="flow" />.
+// scripts/shots.mjs presses the steps of the routes itself, so a renamed or moved menu is noticed.
+import product from '../product.mjs'
+
+const menu = (en, zh) => ({ on: 'menu', label: [en, zh] })
+const say = (en, zh) => ({ say: [en, zh] })
+const route = (path, ...steps) => ({ place: 'admin', path, steps })
+
+/** The page the steps start from, signed in. */
+export const start = '/admin/dashboard'
+
+/** Places the menus lead to. Each gets a picture (to-…) with the steps numbered. */
+export const routes = {
+  overview: route('/admin/dashboard', menu('Overview', '概览')),
+  'getting-started': route('/admin/getting-started', menu('Getting Started', '入门指南')),
+  users: route('/admin/users', menu('User Management', '用户管理')),
+  activity: route('/admin/activity', menu('Sign-in activity', '登录记录')),
+  flow: route('/admin/settings/flow', menu('Sign-in and access', '登录与访问')),
+  captcha: route('/admin/settings/captcha', menu('Bot protection', '人机验证')),
+  session: route('/admin/settings/session', menu('Automatic sign-out', '自动退出登录')),
+  general: route('/admin/settings/general', menu('Project details', '项目基本信息')),
+  profile: route('/admin/settings/profile', menu('Profile collection', '资料收集')),
+  appearance: route('/admin/settings/appearance', menu('Appearance', '外观设置')),
+  domain: route('/admin/settings/custom-domain', menu('Custom Domain', '自定义域名')),
+  addresses: route('/admin/settings/integration', menu('Website and return addresses', '网站与返回地址')),
+  apps: route('/admin/settings/oauth', menu('Connected applications (OAuth)', '应用接入（OAuth）')),
+  team: route('/admin/teams', menu('Team Settings', '团队设置')),
+}
+
+const from = (name, ...more) => ({ ...routes[name], route: name, steps: [...routes[name].steps, ...more] })
+
+export const where = {
+  ...Object.fromEntries(Object.entries(routes).map(([name, found]) => [name, { ...found, route: name }])),
+  // A few steps further than the menus, in words
+  'flow-pages': from('flow', say('At the top of the page, press **See the pages**.', '在页面顶部点**看页面**。')),
+  provider: from('flow', say('In the row of the provider, press **Set up**. For a new one, press **Add or set up third-party providers** first.', '在该服务那一行点**设置**。要新增，先点**添加或设置第三方登录**。')),
+  user: from('users', say('Press the name of the person.', '点这个人的名字。')),
+  'new-user': from('users', say('At the top right, press **Create user**.', '点右上角的**创建用户**。')),
+  'new-domain': from('domain', say('Press **Add a custom domain**.', '点**添加自定义域名**。')),
+  'finish-domain': from('domain', say('In the row of the domain, press **Finish setup**.', '在该域名那一行点**完成设置**。')),
+  'new-app': from('apps', say('Press **Create**.', '点**创建**。')),
+  app: from('apps', say('In the row of the application, press **View**.', '在该应用那一行点**查看**。')),
+  invite: from('team', say('Next to **Team Members**, press **Add**.', '在**团队成员**旁边点**添加**。')),
+  delete: from('general', say('Scroll down to **Danger zone**.', '向下找到**危险操作**。')),
+  // Parts without a picture of their menus
+  'sign-in': { place: 'pages', steps: [say('Your user presses **Sign in** on your website or in your app.', '用户在你的网站或 App 里点**登录**。'), say('To look at it yourself, press **Preview Login Page** at the bottom of the menu in the project admin.', '你自己想看时，在项目后台菜单最下面点**预览登录页面**。')] },
+  account: { place: 'pages', steps: [say('Your user opens the address of your project while signed in, for example from an **Account** link in your app.', '用户登录后打开你项目的登录地址，例如从你应用里的**账户**链接进入。')] },
+  projects: { place: 'console', steps: [say('Open **my.users.au** and sign in.', '打开 **my.users.au** 并登录。'), say('Choose the project from the list.', '在项目列表里选择项目。')] },
+}
+
+const words = {
+  en: {
+    menu: name => `In the menu on the left, press **${name}**.`, foot: name => `At the bottom of the menu on the left, press **${name}**.`,
+    tab: name => `At the top of the page, press **${name}**.`, card: name => `Press **${name}**.`,
+  },
+  zh: {
+    menu: name => `在左侧菜单点**${name}**。`, foot: name => `在左侧菜单最下面点**${name}**。`,
+    tab: name => `在页面上方点**${name}**。`, card: name => `点**${name}**。`,
+  },
+}
+
+/** What to show for a place, in one language: { place, chip, title, color, steps, picture }. */
+export function directions(name, chinese) {
+  const found = where[name]
+  if (!found) throw new Error(`No way to "${name}" in .vitepress/where.mjs`)
+  const text = words[chinese ? 'zh' : 'en'], { chip, title, color } = product.places[found.place]
+  return {
+    place: found.place, chip: chip[+chinese], title: title[+chinese], color,
+    steps: found.steps.map(step => (step.say ? step.say[+chinese] : text[step.on](step.label[+chinese]))),
+    picture: found.route && `/images/${chinese ? 'zh' : 'en'}/to-${found.route}.webp`,
+  }
+}

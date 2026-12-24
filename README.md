@@ -19,15 +19,33 @@ Use the Node.js version in `.nvmrc`.
 ```sh
 npm ci
 npm run dev
-npm run build
+npm run build && npm run check   # what the pull request checks
 npm run preview
 ```
 
 English pages live in the repository root, `guide/` and `integrations/`. Add Chinese counterparts at the same path under `zh/`. Use example domains and placeholder credentials.
 
-Start every page with a `description` in its front matter. The build uses it for the page's meta description, Open Graph tags and the generated `llms.txt`, and adds canonical and `hreflang` links between the English and Chinese pages. Add new pages to the sidebar in `.vitepress/config.mjs`.
+Start every page with a `description` in its front matter. The build uses it for the page's meta description, Open Graph tags and the generated `llms.txt`, and adds canonical and `hreflang` links between the English and Chinese pages. A page is in the menu when it is in `.vitepress/pages.mjs`.
 
 The build publishes Markdown alongside the canonical HTML pages and generates English and Chinese catalogs at `/llms.txt` and `/zh/llms.txt`. The catalogs link to the Markdown files for tools that read plain text.
+
+## When the product changes
+
+The guides change in the same piece of work as Users.au: change the page in both languages, retake its pictures, build, check, and look at the pages at phone width.
+
+`npm run check` fails when a page is missing in one language, a picture does not exist, a number in a picture has no explanation under it, a heading behind a link is gone, or a plan is named. Describe features, not plans, prices or limits: those change.
+
+Before every picture stands `<Where to="flow" />`: which part of Users.au it shows, and what to press to get there. The steps are in `.vitepress/where.mjs`, once for all pages and both languages. They also make a picture (`to-…`): `npm run shots -- to-` presses each step in the product, and fails when one leads somewhere else.
+
+Pictures show a made-up project, never a real one. `scripts/pictures.mjs` says which page to open, what to press and what the numbers point at; one run takes both languages.
+
+```sh
+npm run shots                    # all pictures
+npm run shots -- users team      # only these
+npm run review -- "What is new"  # the built site in a few files, to read before publishing
+```
+
+This needs a checkout of the product (`auth-tenant`), its folder in `PRODUCT`. The logo and pictures of the made-up project are in `scripts/art`.
 
 ## Deployment
 

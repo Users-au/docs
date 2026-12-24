@@ -520,7 +520,7 @@ curl --fail-with-body "$USERSAU_ORIGIN/api/management/v1/users/42/sign-ins?limit
 | 字段 | 含义 |
 | --- | --- |
 | `status` | `success`、`failed` 或 `blocked`。 |
-| `method` | `password`、`passwordless`（邮件验证码）、`oauth`（社交登录，见 `oauth_provider`）、`passkey`、`2fa` 或 `impersonation`（管理员以该用户身份登录）。 |
+| `method` | `password`、`passwordless`（邮箱验证码）、`oauth`（社交登录，见 `oauth_provider`）、`passkey`、`2fa` 或 `impersonation`（管理员以该用户身份登录）。 |
 | `event` | 记录的步骤，例如 `login_success`、`login_failed`、`code_failed`、`2fa_failed` 或 `rate_limited`。 |
 | `city`、`country` | 根据 IP 地址估算的位置，未知时为 `null`。 |
 | `suspicious` | Users.au 标记为可疑时为 `true`。 |
