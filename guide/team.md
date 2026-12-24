@@ -34,6 +34,14 @@ The **⋯** of the owner has **Transfer ownership**: it makes another member the
 
 Until they accept, they are in the list with **Invited**. If you used the wrong address, press **⋯**, then **Cancel invitation**.
 
+An invitation is valid for **7 days**. After that it says **Expired** and can no longer be accepted. To send it once more, press **⋯**, then **Send again**: the 7 days start again.
+
+### How many people {#seats}
+
+Your plan sets how many people can be on the team. At the top of the list you see how many seats are used: the owner, everyone who joined, and invitations that can still be accepted. An expired invitation takes no seat, so it can only be sent again when one is free.
+
+After a change to a smaller plan everyone who joined keeps their access. You can invite again when a seat is free.
+
 ## Ready-made roles {#roles}
 
 <div class="levels">
