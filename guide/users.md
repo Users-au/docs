@@ -52,7 +52,7 @@ The invitation follows the project's sign-in settings:
 - If only passwords are allowed, password recovery is on, and neither passkeys nor multi-factor authentication are required for everyone, the email contains a link to set a password. The link expires after 60 minutes, and you don't need to set a password.
 - Otherwise, set a password when you create the account. The invitation links to the sign-in page.
 
-Sending an invitation doesn't verify the email address; verification happens as usual when the person signs in. If the invitation can't be sent, the account is still created; send it again from the user's details with **Send a sign-in invitation**. You can send one invitation per user each minute, and a blocked user has to be unblocked first.
+You can [write the invitation yourself](emails.md). Sending an invitation doesn't verify the email address; verification happens as usual when the person signs in. If the invitation can't be sent, the account is still created; send it again from the user's details with **Send a sign-in invitation**. You can send one invitation per user each minute, and a blocked user has to be unblocked first.
 
 To bring many people from another service at once, see [Import users](import-users.md). To create users and send invitations from your own server, see [Manage users from your server](server-user-management.md).
 

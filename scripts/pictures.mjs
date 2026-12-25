@@ -175,6 +175,11 @@ export default {
     path: '/admin/settings/webhooks/create', act: async ({ page }) => { await page.locator('#webhook-url').fill('https://api.harbourstudio.example/webhooks/users'); await page.locator('#webhook-description').fill('Customer database') }, crop: rest,
     marks: tools => [tools.page.locator('#webhook-url'), tools.page.locator('#webhook-description'), [tools.main.locator('input[value="user.created"]'), 'left'], [press(tools, 'Add webhook', '添加 webhook'), 'left']],
   },
+  email: {
+    path: '/admin/settings/emails/reset_password', ...wide, act: async ({ page }) => { await page.locator('iframe').contentFrame().getByRole('link').nth(1).waitFor(); await page.waitForTimeout(500) },
+    crop: async ({ main }) => ({ left: 257, right: 1400, top: 60, around: [main.locator('form')], space: 24 }),
+    marks: tools => [[tools.main.locator('#email-language'), 'left'], [tools.page.locator('#email-subject'), 'left'], [tools.main.getByText(tools.t('Insert', '插入'), { exact: true }), 'left'], [tools.main.getByRole('heading', { name: tools.t('Preview', '预览') }), 'right'], [press(tools, 'Send me a test', '给我发一封测试'), 'left'], [press(tools, 'Save', '保存'), 'right']],
+  },
   webhook: {
     path: '/admin/settings/webhooks/1', crop: async tools => ({ left: 257, right: 1180, top: 60, bottom: (await tools.main.getByText(tools.t('Address', '地址'), { exact: true }).first().boundingBox()).y - 12, space: 0 }),
     marks: tools => [[press(tools, 'Send a test', '发送测试'), 'top'], [press(tools, 'Refresh', '刷新'), 'left'], [tools.main.getByRole('button', { name: 'user.created' }).first(), 'left'], [tools.main.getByText('HTTP 503').first(), 'left'], [tools.main.getByRole('switch').first(), 'left']],
