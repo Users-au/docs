@@ -144,6 +144,19 @@ export default {
     path: '/admin/settings/custom-domain', act: async tools => { await tools.main.getByText(/^accounts\./).first().click(); await tools.main.getByText('CNAME').waitFor(); await tools.page.waitForTimeout(500) }, crop: rest,
     marks: tools => [[tools.main.getByText('CNAME'), 'left'], [press(tools, 'Copy', '复制'), 'bottom'], [press(tools, 'Refresh DNS', '刷新 DNS'), 'left']],
   },
+  'company-new': {
+    path: '/admin/settings/company-sign-in/create', act: async ({ page }) => { await page.locator('#sso-name').fill('Coral Freight'); await page.locator('#sso-domain').fill('coralfreight.example'); await page.keyboard.press('Enter') }, crop: rest,
+    marks: tools => [tools.page.locator('#sso-name'), tools.page.locator('#sso-domain'), [press(tools, 'Add company', '添加企业'), 'left']],
+  },
+  'company-connect': {
+    path: '/admin/settings/company-sign-in/2', act: async ({ page }) => { await page.locator('#sso-metadata-url').fill('https://login.microsoftonline.com/7f3c1c1e/federationmetadata/2007-06/federationmetadata.xml') },
+    crop: async tools => ({ left: 257, right: 1180, top: 60, bottom: (await tools.main.getByText(tools.t('3. Try it', '3. 试一下'), { exact: true }).boundingBox()).y - 24, space: 0 }),
+    marks: tools => [tools.page.locator('#sso-answer'), tools.page.locator('#sso-our-entity'), [tools.page.locator('input[name=sso-source]').first(), 'left'], tools.page.locator('#sso-metadata-url'), [press(tools, 'Connect', '连接'), 'left']],
+  },
+  'company-turn-on': {
+    path: '/admin/settings/company-sign-in/1', crop: async tools => ({ left: 520, right: 1180, top: (await tools.main.getByText(tools.t('3. Try it', '3. 试一下'), { exact: true }).boundingBox()).y - 24, bottom: (await tools.page.locator('#sso-name').boundingBox()).y - 40, space: 0 }),
+    marks: tools => [[tools.main.getByRole('status').filter({ hasText: /works|登录正常/ }), 'left'], [press(tools, 'Try sign-in', '试登录'), 'left'], ...[0, 1, 2, 3].map(index => [tools.main.getByRole('switch').nth(index), 'left'])],
+  },
   'webhook-new': {
     path: '/admin/settings/webhooks/create', act: async ({ page }) => { await page.locator('#webhook-url').fill('https://api.harbourstudio.example/webhooks/users'); await page.locator('#webhook-description').fill('Customer database') }, crop: rest,
     marks: tools => [tools.page.locator('#webhook-url'), tools.page.locator('#webhook-description'), [tools.main.locator('input[value="user.created"]'), 'left'], [press(tools, 'Add webhook', '添加 webhook'), 'left']],

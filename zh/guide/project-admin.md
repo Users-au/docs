@@ -35,6 +35,7 @@ Users.au 有三个部分。这些指南里的每张截图前面，都会写明�
 | 选择用户怎么登录 | **登录方式** | [登录设置](sign-in-settings.md) |
 | 防止机器人 | **设置 › 人机验证** | [人机验证](sign-in-settings.md#bot-protection) |
 | 过一段时间自动退出 | **设置 › 自动退出登录** | [自动退出登录](sign-in-settings.md#sessions) |
+| 让企业员工用公司账号登录 | **设置 › 企业登录** | [企业登录](company-sign-in.md) |
 | 查找、添加或封禁用户 | **用户** | [用户与登录记录](users.md) |
 | 收集电话或地址 | **设置 › 资料收集** | [资料收集](profile-fields.md) |
 | 换上自己的徽标和颜色 | **外观** | [外观](appearance.md) |
