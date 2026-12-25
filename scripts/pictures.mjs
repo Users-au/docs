@@ -144,6 +144,14 @@ export default {
     path: '/admin/settings/custom-domain', act: async tools => { await tools.main.getByText(/^accounts\./).first().click(); await tools.main.getByText('CNAME').waitFor(); await tools.page.waitForTimeout(500) }, crop: rest,
     marks: tools => [[tools.main.getByText('CNAME'), 'left'], [press(tools, 'Copy', '复制'), 'bottom'], [press(tools, 'Refresh DNS', '刷新 DNS'), 'left']],
   },
+  'webhook-new': {
+    path: '/admin/settings/webhooks/create', act: async ({ page }) => { await page.locator('#webhook-url').fill('https://api.harbourstudio.example/webhooks/users'); await page.locator('#webhook-description').fill('Customer database') }, crop: rest,
+    marks: tools => [tools.page.locator('#webhook-url'), tools.page.locator('#webhook-description'), [tools.main.locator('input[value="user.created"]'), 'left'], [press(tools, 'Add webhook', '添加 webhook'), 'left']],
+  },
+  webhook: {
+    path: '/admin/settings/webhooks/1', crop: async tools => ({ left: 257, right: 1180, top: 60, bottom: (await tools.main.getByText(tools.t('Address', '地址'), { exact: true }).first().boundingBox()).y - 12, space: 0 }),
+    marks: tools => [[press(tools, 'Send a test', '发送测试'), 'top'], [press(tools, 'Refresh', '刷新'), 'left'], [tools.main.getByRole('button', { name: 'user.created' }).first(), 'left'], [tools.main.getByText('HTTP 503').first(), 'left'], [tools.main.getByRole('switch').first(), 'left']],
+  },
   apps: { path: '/admin/settings/oauth', crop: rest, marks: tools => [[press(tools, 'Add application', '添加应用'), 'left'], [tools.main.getByText('Harbour Studio', { exact: true }).first(), 'left'], tools.main.getByRole('switch').first()] },
   'new-app': {
     path: '/admin/settings/oauth/create', act: async ({ page }) => { await page.locator('#app-name').fill('Booking app'); await page.locator('#display_name').fill('Harbour Studio'); await page.locator('[id="redirect_uris.0"]').fill('https://book.harbourstudio.example/auth/usersau/callback') }, crop: rest,

@@ -15,6 +15,7 @@ export const sections = [
     ['guide/appearance', 'Appearance & return addresses', '外观与返回地址'],
     ['guide/custom-domain', 'Custom sign-in domain', '自定义登录域名'],
     ['guide/connect-app', 'Connect an application', '接入应用'],
+    ['guide/webhooks', 'Webhooks', 'Webhooks'],
     ['guide/team', 'Team', '团队'],
     ['guide/delete-project', 'Delete or restore a project', '删除或恢复项目'],
   ] },
