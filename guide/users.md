@@ -76,6 +76,13 @@ Every completed sign-in and rejected attempt. Entries are kept for one year, the
 
 ![The list of sign-ins with user, method, application, IP address and time](/images/en/activity.webp)
 
-1. **Method.** How the person signed in, and in which application. **Failed** or **Blocked** beside the name marks a refused attempt.
-2. **IP address.** With the approximate place.
-3. **Time.** In the time zone named above the list.
+1. **Period.** From the last 24 hours to the last year. How far back you can look depends on your plan; when a period needs another plan, the page says which one.
+2. **Export CSV.** Downloads the sign-ins you are looking at, with the same period, search and filters. The file also has the browser, the operating system and the reason for a refused attempt. Its times are in UTC.
+3. **Search.** Part of a name or an email address.
+4. **All results.** Only successful, failed or blocked sign-ins.
+5. **All methods.** Only sign-ins with a password, a passkey and so on.
+6. **Method.** How the person signed in, and in which application. **Failed** or **Blocked** beside the name marks a refused attempt.
+7. **IP address.** With the approximate place.
+8. **Time.** In the time zone named above the list.
+
+When there are too many sign-ins for one file, the page asks for a shorter period or a filter.

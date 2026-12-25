@@ -118,7 +118,7 @@ export default {
   },
   activity: {
     path: '/admin/activity', crop: async ({ main }) => ({ left: 257, right: 1180, top: 60, bottom: (await main.locator('tbody tr').nth(9).boundingBox()).y, space: 0 }),
-    marks: ({ main, t }) => [main.getByText(t('Method', '方式'), { exact: true }).first(), main.getByText(t('IP address', 'IP 地址'), { exact: true }).first(), [main.getByText(t('Time', '时间'), { exact: true }).first(), 'left']],
+    marks: ({ page, main, t }) => [[page.locator('select').filter({ hasText: t('Last 24 hours', '最近 24 小时') }), 'left'], [page.getByText(t('Export CSV', '导出 CSV')), 'top'], [main.getByPlaceholder(t('Search by name or email', '按姓名或邮箱搜索')), 'left'], [main.locator('select').filter({ hasText: t('All results', '全部结果') }), 'top'], [main.locator('select').filter({ hasText: t('All methods', '全部方式') }), 'top'], main.getByText(t('Method', '方式'), { exact: true }).first(), main.getByText(t('IP address', 'IP 地址'), { exact: true }).first(), [main.getByText(t('Time', '时间'), { exact: true }).first(), 'left']],
   },
   profile: {
     path: '/admin/settings/profile', act: async ({ page }) => { await page.locator('input[value=preferred_username]').check(); await page.locator('input[value=phone_number]').check(); await page.waitForTimeout(400) }, crop: rest,
@@ -143,6 +143,14 @@ export default {
   'domain-dns': {
     path: '/admin/settings/custom-domain', act: async tools => { await tools.main.getByText(/^accounts\./).first().click(); await tools.main.getByText('CNAME').waitFor(); await tools.page.waitForTimeout(500) }, crop: rest,
     marks: tools => [[tools.main.getByText('CNAME'), 'left'], [press(tools, 'Copy', '复制'), 'bottom'], [press(tools, 'Refresh DNS', '刷新 DNS'), 'left']],
+  },
+  'webhook-new': {
+    path: '/admin/settings/webhooks/create', act: async ({ page }) => { await page.locator('#webhook-url').fill('https://api.harbourstudio.example/webhooks/users'); await page.locator('#webhook-description').fill('Customer database') }, crop: rest,
+    marks: tools => [tools.page.locator('#webhook-url'), tools.page.locator('#webhook-description'), [tools.main.locator('input[value="user.created"]'), 'left'], [press(tools, 'Add webhook', '添加 webhook'), 'left']],
+  },
+  webhook: {
+    path: '/admin/settings/webhooks/1', crop: async tools => ({ left: 257, right: 1180, top: 60, bottom: (await tools.main.getByText(tools.t('Address', '地址'), { exact: true }).first().boundingBox()).y - 12, space: 0 }),
+    marks: tools => [[press(tools, 'Send a test', '发送测试'), 'top'], [press(tools, 'Refresh', '刷新'), 'left'], [tools.main.getByRole('button', { name: 'user.created' }).first(), 'left'], [tools.main.getByText('HTTP 503').first(), 'left'], [tools.main.getByRole('switch').first(), 'left']],
   },
   apps: { path: '/admin/settings/oauth', crop: rest, marks: tools => [[press(tools, 'Add application', '添加应用'), 'left'], [tools.main.getByText('Harbour Studio', { exact: true }).first(), 'left'], tools.main.getByRole('switch').first()] },
   'new-app': {
