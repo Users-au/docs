@@ -171,6 +171,16 @@ export default {
     path: '/admin/settings/company-sign-in/1', crop: async tools => ({ left: 520, right: 1180, top: (await tools.main.getByText(tools.t('3. Try it', '3. 试一下'), { exact: true }).boundingBox()).y - 24, bottom: (await tools.page.locator('#sso-name').boundingBox()).y - 40, space: 0 }),
     marks: tools => [[tools.main.getByRole('status').filter({ hasText: /works|登录正常/ }), 'left'], [press(tools, 'Try sign-in', '试登录'), 'left'], ...[0, 1, 2, 3].map(index => [tools.main.getByRole('switch').nth(index), 'left'])],
   },
+  'company-sync': {
+    path: '/admin/settings/company-sign-in/2', act: async tools => {
+      tools.page.on('dialog', dialog => dialog.accept())
+      if (await press(tools, 'Create token', '生成令牌').count()) await press(tools, 'Create token', '生成令牌').click()
+      else { await press(tools, 'New token', '更换令牌').click(); await tools.page.getByRole('dialog').getByRole('button', { name: tools.t('New token', '更换令牌') }).click() }
+      await tools.page.locator('#directory-token').waitFor(); await tools.page.locator('#directory-token').scrollIntoViewIfNeeded(); await tools.page.waitForTimeout(500)
+    },
+    crop: async tools => { const box = await tools.page.getByTestId('directory').boundingBox(); return { left: 520, right: 1180, top: box.y - 16, bottom: box.y + box.height + 16, space: 0 } },
+    marks: tools => [tools.page.locator('#directory-address'), tools.page.locator('#directory-token'), [press(tools, 'New token', '更换令牌'), 'left'], [press(tools, 'Turn off sync', '关闭同步'), 'right']],
+  },
   'webhook-new': {
     path: '/admin/settings/webhooks/create', act: async ({ page }) => { await page.locator('#webhook-url').fill('https://api.harbourstudio.example/webhooks/users'); await page.locator('#webhook-description').fill('Customer database') }, crop: rest,
     marks: tools => [tools.page.locator('#webhook-url'), tools.page.locator('#webhook-description'), [tools.main.locator('input[value="user.created"]'), 'left'], [press(tools, 'Add webhook', '添加 webhook'), 'left']],

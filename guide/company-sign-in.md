@@ -49,6 +49,8 @@ Give people access to the new application at the company as well. Otherwise the 
 
 Further down you can change the name and domains. **Attribute names** are only needed when email or name are missing after a try. The **sign-in link** takes people straight to their company, for example from its intranet.
 
+To create accounts before the first sign-in and block whoever leaves, turn on [people sync](people-sync.md).
+
 ## What people see {#people}
 
 - Whoever enters an address of the company's domains goes to the company, and back to your app after signing in there. Somebody who is already signed in at the company often sees nothing of it.

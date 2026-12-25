@@ -36,6 +36,7 @@ Each project has its own admin, users, sign-in pages and settings. The menu is o
 | Stop bots | **Settings › Bot protection** | [Bot protection](sign-in-settings.md#bot-protection) |
 | Sign people out after a while | **Settings › Automatic sign-out** | [Automatic sign-out](sign-in-settings.md#sessions) |
 | Let companies sign in with their own accounts | **Settings › Company sign-in** | [Company sign-in](company-sign-in.md) |
+| Create and block accounts from the directory of a company | **Settings › Company sign-in** | [People sync](people-sync.md) |
 | Find, add or block a person | **Users** | [Users and sign-in activity](users.md) |
 | Say what a user may do in my app | **Settings › User roles** | [User roles](user-roles.md) |
 | Ask for a phone number or address | **Settings › Profile fields** | [Profile fields](profile-fields.md) |
