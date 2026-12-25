@@ -35,6 +35,7 @@ Each project has its own admin, users, sign-in pages and settings. The menu is o
 | Choose how people sign in | **Sign-in** | [Sign-in settings](sign-in-settings.md) |
 | Stop bots | **Settings › Bot protection** | [Bot protection](sign-in-settings.md#bot-protection) |
 | Sign people out after a while | **Settings › Automatic sign-out** | [Automatic sign-out](sign-in-settings.md#sessions) |
+| Let companies sign in with their own accounts | **Settings › Company sign-in** | [Company sign-in](company-sign-in.md) |
 | Find, add or block a person | **Users** | [Users and sign-in activity](users.md) |
 | Ask for a phone number or address | **Settings › Profile fields** | [Profile fields](profile-fields.md) |
 | Add my logo and colours | **Appearance** | [Appearance](appearance.md) |
