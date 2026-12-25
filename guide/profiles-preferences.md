@@ -16,6 +16,7 @@ The UserInfo endpoint returns identity fields according to the access token's sc
 | `phone`, `address` | The respective collected claims, when available. |
 | `preferences:read` | Interface preferences in the `urn:usersau:preferences` UserInfo claim and through the preferences API. |
 | `preferences:write` | Update supported preferences through the preferences API. |
+| `roles` | The [roles and permissions](user-roles.md) of the user. |
 
 ## Administrator-managed fields
 

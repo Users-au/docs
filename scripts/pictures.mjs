@@ -100,7 +100,7 @@ export default {
     path: '/admin/users', ...wide, crop: async ({ main }) => ({ left: 257, right: 1400, top: 60, bottom: (await main.getByText('Zoe Patel').first().boundingBox()).y - 14, space: 0 }),
     marks: tools => [
       [press(tools, 'Create user', '创建用户'), 'left'], tools.main.getByPlaceholder(tools.t('Name, email or user ID', '姓名、邮箱或用户 ID')),
-      [tools.main.getByRole('combobox').first(), 'right'], [tools.main.getByText('Max Fischer').filter({ visible: true }).first(), 'left'],
+      [tools.main.getByRole('combobox').first(), 'top'], [tools.main.getByText('Max Fischer').filter({ visible: true }).first(), 'left'],
       [tools.main.getByRole('button', { name: /Max Fischer/ }).filter({ visible: true }).first(), 'left'],
     ],
   },
@@ -174,6 +174,18 @@ export default {
   'webhook-new': {
     path: '/admin/settings/webhooks/create', act: async ({ page }) => { await page.locator('#webhook-url').fill('https://api.harbourstudio.example/webhooks/users'); await page.locator('#webhook-description').fill('Customer database') }, crop: rest,
     marks: tools => [tools.page.locator('#webhook-url'), tools.page.locator('#webhook-description'), [tools.main.locator('input[value="user.created"]'), 'left'], [press(tools, 'Add webhook', '添加 webhook'), 'left']],
+  },
+  'new-role': {
+    path: '/admin/settings/user-roles/create', act: async ({ page, t }) => {
+      await page.locator('#role-name').fill(t('Studio manager', '门店经理')); await page.locator('#role-key').fill('studio-manager')
+      await page.locator('#role-description').fill(t('Runs one studio', '负责一家门店')); await page.locator('#role-permission').fill('studio:manage'); await page.locator('#role-permission').press('Enter')
+      await page.locator('#role-name').click(); await page.waitForTimeout(300)
+    }, crop: rest,
+    marks: tools => [tools.page.locator('#role-name'), tools.page.locator('#role-key'), tools.page.locator('#role-description'), tools.page.locator('#role-permission'), [press(tools, 'Add role', '添加角色'), 'left']],
+  },
+  'user-roles': {
+    path: '/admin/users/2', crop: async tools => ({ left: 257, right: 1180, top: 60, bottom: (await tools.main.getByText(tools.t('Recent sign-in activity', '最近登录记录')).first().boundingBox()).y - 24, space: 0 }),
+    marks: tools => [[tools.page.getByTestId('user-roles').getByRole('listitem').first(), 'bottom'], [press(tools, 'Change roles', '修改角色'), 'left']],
   },
   email: {
     path: '/admin/settings/emails/reset_password', ...wide, act: async ({ page }) => { await page.locator('iframe').contentFrame().getByRole('link').nth(1).waitFor(); await page.waitForTimeout(500) },

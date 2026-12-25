@@ -16,6 +16,7 @@ UserInfo 根据 Access Token 的 scope 和项目收集的资料字段返回身�
 | `phone`、`address` | 返回已收集的对应声明。 |
 | `preferences:read` | 通过 UserInfo 的 `urn:usersau:preferences` 声明或偏好 API 读取界面偏好。 |
 | `preferences:write` | 通过偏好 API 更新受支持的偏好。 |
+| `roles` | 用户的[角色和权限](user-roles.md)。 |
 
 ## 管理员维护的资料字段
 

@@ -38,7 +38,7 @@ Press **⋯** at the top to make a new signing secret or delete the webhook. Del
 | Event | When |
 | --- | --- |
 | `user.created` | An account was made: by signing up, by an administrator, or through the User Management API. |
-| `user.updated` | The name, the email address or its verification changed. `changed` lists `name`, `email` or `email_verified`. |
+| `user.updated` | The name, the email address, its verification or the [roles](user-roles.md) changed. `changed` lists `name`, `email`, `email_verified` or `roles`. |
 | `user.blocked`, `user.unblocked` | Access was blocked or restored. |
 | `user.deleted` | The account was deleted. |
 | `sign_in.succeeded` | Somebody signed in. |
@@ -59,7 +59,8 @@ Every message is a `POST` with JSON of the same shape:
       "email": "jamie@example.com",
       "email_verified": true,
       "blocked_at": null,
-      "created_at": "2026-11-22T19:37:05+00:00"
+      "created_at": "2026-11-22T19:37:05+00:00",
+      "roles": ["member"]
     },
     "changed": ["name"]
   }

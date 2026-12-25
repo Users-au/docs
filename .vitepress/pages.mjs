@@ -15,6 +15,7 @@ export const sections = [
     ['guide/import-users', 'Import users', '导入用户'],
     ['guide/profile-fields', 'Profile fields', '资料收集'],
     ['guide/appearance', 'Appearance & return addresses', '外观与返回地址'],
+    ['guide/user-roles', 'User roles', '用户角色'],
     ['guide/emails', 'Emails to your users', '发给用户的邮件'],
     ['guide/custom-domain', 'Custom sign-in domain', '自定义登录域名'],
     ['guide/connect-app', 'Connect an application', '接入应用'],
