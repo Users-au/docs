@@ -39,6 +39,7 @@ Each project has its own admin, users, sign-in pages and settings. The menu is o
 | Find, add or block a person | **Users** | [Users and sign-in activity](users.md) |
 | Ask for a phone number or address | **Settings › Profile fields** | [Profile fields](profile-fields.md) |
 | Add my logo and colours | **Appearance** | [Appearance](appearance.md) |
+| Write the emails my users get | **Settings › Emails** | [Emails to your users](emails.md) |
 | Change where people go after signing in or out | **Settings › Website and return addresses** | [Return addresses](appearance.md#return-addresses) |
 | Use my own domain for sign-in | **Settings › Custom domain** | [Custom sign-in domain](custom-domain.md) |
 | Connect a website or app | **Applications** | [Connect an application](connect-app.md) |

@@ -26,7 +26,7 @@ Open the [Users.au console](https://my.users.au/), create a project and open it.
 
 1. **Project Name.** People see it on the sign-in page and in emails, so use the name of your product.
 2. **Project Full Name.** The name of your company, for the footer and email signatures.
-3. **Support Email.** Shown in emails to your users, so they know whom to ask.
+3. **Support Email.** Shown in emails to your users, so they know whom to ask. You can [write these emails yourself](emails.md).
 4. **Save.**
 
 ## 3. Choose how people sign in
