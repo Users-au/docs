@@ -1,12 +1,12 @@
 ---
-description: "用自己的域名（例如 auth.example.com）提供 Users.au 登录，并把已接入的网站切换到新地址。"
+description: "用自己的域名（例如 login.example.com）提供 Users.au 登录，并把已接入的网站切换到新地址。"
 ---
 
 # 自定义登录域名
 
 <Places on="admin" />
 
-项目自带一个 Users.au 地址。使用自己的域名后，用户会在熟悉的地址登录，例如 `auth.example.com`。
+项目自带一个 Users.au 地址。使用自己的域名后，用户会在熟悉的地址登录，例如 `login.example.com`。
 
 ## 添加域名 {#add}
 
@@ -14,7 +14,7 @@ description: "用自己的域名（例如 auth.example.com）提供 Users.au 登
 
 ![域名列表和各自的状态](/images/zh/domains.webp)
 
-1. **添加自定义域名。** 填写用户登录时使用的地址。请使用域名的一部分，例如 `auth.`，不要用网站本身的地址。
+1. **添加自定义域名。** 填写用户登录时使用的地址。请使用域名的一部分，例如 `login.`，不要用网站本身的地址。
 2. **主域名。** 用户会被带到这个地址。
 3. 点一个域名打开它，里面有要添加的 DNS 记录。
 4. **尚未生效。** 还没有添加 DNS 记录，或正在检查。
@@ -37,7 +37,7 @@ description: "用自己的域名（例如 auth.example.com）提供 Users.au 登
 
 ## 更新已接入的网站 {#update-the-connected-website}
 
-在网站的 Users.au 设置中，把登录地址改为新地址，例如 `https://auth.example.com`。常见配置项有 `USERSAU_HOST`、**Issuer** 或 **Base URL**。如果网站分别配置了 OAuth 端点，请让 Discovery、授权、Token 交换和 UserInfo 都使用新地址。在 Users.au 的 **应用** 中打开对应应用的配置，可以查看当前地址。如果网站需要重新加载配置或重新部署，完成后再测试。
+在网站的 Users.au 设置中，把登录地址改为新地址，例如 `https://login.example.com`。常见配置项有 `USERSAU_HOST`、**Issuer** 或 **Base URL**。如果网站分别配置了 OAuth 端点，请让 Discovery、授权、Token 交换和 UserInfo 都使用新地址。在 Users.au 的 **应用** 中打开对应应用的配置，可以查看当前地址。如果网站需要重新加载配置或重新部署，完成后再测试。
 
 如果应用使用 OIDC 的 Issuer 来识别账户，请让网站开发人员在切换前把新 Issuer 关联到现有账户。
 

@@ -7,7 +7,7 @@ const target = ({ page, main, t }, { on, label }) => (on === 'card'
   : page.getByRole('link', { name: t(...label), exact: true })).first()
 
 export default Object.fromEntries(Object.entries(routes).map(([name, { path, steps }]) => [`to-${name}`, {
-  path: start, view: 'way', fixed: true, ...(steps.length > 1 && { context: { viewport: { width: 1100, height: 760 } } }),
+  path: start, view: 'way', fixed: true, ...(steps.length > 1 && { context: { viewport: { width: 1100, height: 880 } } }),
   act: async tools => {
     for (const [index, step] of steps.slice(0, -1).entries()) {
       await target(tools, step).click()
@@ -16,7 +16,7 @@ export default Object.fromEntries(Object.entries(routes).map(([name, { path, ste
   },
   marks: tools => steps.map(step => [target(tools, step), step.on === 'card' ? 'corner' : 'right']),
   crop: async tools => {
-    if (steps.length > 1) return { left: 0, right: 1100, top: 0, bottom: 760, space: 0 }
+    if (steps.length > 1) return { left: 0, right: 1100, top: 0, bottom: 880, space: 0 }
     const { y } = await target(tools, steps[0]).boundingBox(), top = Math.max(0, Math.min(y - 230, 1080 - 440))
     return { left: 0, right: 640, top, bottom: top + 440, space: 0 }
   },

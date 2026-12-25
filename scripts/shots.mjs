@@ -32,14 +32,57 @@ if (!(await answers())) {
   for (let i = 0; i < 120 && !(await answers()); i++) await new Promise(done => setTimeout(done, 1000))
 }
 
+// Finds a free place on the ring for each number: the side that pictures.mjs asks for, or else the next one
+// where the number covers no words, icon, checkbox or other number. Returns the middles, and the numbers that fit nowhere.
+function place({ boxes, clip, first }) {
+  const radius = 13, away = 16
+  const things = []
+  const add = ({ left, right, top, bottom }, element, name) => { if (right > left && bottom > top) things.push({ left, right, top, bottom, element, name }) }
+  const visible = element => element.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+  while (walk.nextNode()) {
+    const { data, parentElement } = walk.currentNode
+    if (!data.trim() || !visible(parentElement)) continue
+    const range = document.createRange()
+    range.selectNodeContents(walk.currentNode)
+    // The letters themselves, without the empty space above and below them.
+    for (const { left, right, top, bottom, height } of range.getClientRects()) add({ left, right, top: top + height * 0.2, bottom: bottom - height * 0.2 }, parentElement, data.trim())
+  }
+  for (const small of document.querySelectorAll('svg, img, input[type=checkbox], input[type=radio], [role=switch]')) {
+    const box = small.getBoundingClientRect()
+    if (box.width <= 64 && box.height <= 64 && visible(small)) add(box, small, small.matches('svg, img') ? 'an icon' : 'a checkbox or switch')
+  }
+  const under = ([x, y]) => things.find(({ left, right, top, bottom, element }) => {
+    const px = Math.min(Math.max(x, left), right), py = Math.min(Math.max(y, top), bottom)
+    if (Math.hypot(px - x, py - y) >= radius) return false
+    // Words behind an open box, or cut off, are not in the picture.
+    const seen = document.elementFromPoint(Math.min(Math.max(px, left + 1), right - 1), Math.min(Math.max(py, top + 1), bottom - 1))
+    return seen && (seen.contains(element) || element.contains(seen))
+  })
+  const taken = [], problems = []
+  for (const [index, { x, y, width, height, side }] of boxes.entries()) {
+    const right = x + width, bottom = y + height, across = x + width / 2, down = y + height / 2
+    const places = {
+      left: [x - away, down], right: [right + away, down], corner: [x - 6, y - 6], 'top right': [right + 6, y - 6],
+      'bottom right': [right + 6, bottom + 6], 'bottom left': [x - 6, bottom + 6], top: [across, y - away], bottom: [across, bottom + away],
+    }
+    const free = ([px, py]) => px - radius >= clip.x && py - radius >= clip.y && px + radius <= clip.x + clip.width && py + radius <= clip.y + clip.height
+      && taken.every(([ox, oy]) => Math.hypot(ox - px, oy - py) >= radius * 2) && !under([px, py])
+    const at = [places[side], ...Object.values(places)].find(free)
+    if (!at) problems.push(`number ${first + index} has no free place: at ${side} it covers “${under(places[side])?.name.slice(0, 40) ?? 'the edge or another number'}”`)
+    taken.push(at || places[side])
+  }
+  return { places: taken, problems }
+}
+
 // Rings and numbers are drawn over the page: they move with the words in either language.
-function annotate({ boxes, first }) {
+function annotate({ boxes, places, first }) {
   const layer = document.createElement('div')
   layer.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;z-index:2147483647;pointer-events:none'
-  for (const [index, { x, y, width, height, side }] of boxes.entries()) {
+  for (const [index, { x, y, width, height }] of boxes.entries()) {
+    const at = places[index]
     const ring = document.createElement('div')
     ring.style.cssText = `position:absolute;left:${x - 5}px;top:${y - 5}px;width:${width + 10}px;height:${height + 10}px;box-sizing:border-box;border:2.5px solid #e8590c;border-radius:${Math.min(16, height / 2 + 5)}px`
-    const at = { left: [x - 12, y + height / 2], right: [x + width + 5, y + height / 2], top: [x + width / 2, y - 5], bottom: [x + width / 2, y + height + 5], corner: [x - 6, y - 6] }[side]
     const badge = document.createElement('div')
     badge.textContent = first + index
     badge.style.cssText = `position:absolute;left:${at[0] - 13}px;top:${at[1] - 13}px;width:26px;height:26px;box-sizing:border-box;border:2px solid #fff;border-radius:50%;background:#e8590c;color:#fff;font:700 14px/22px system-ui,sans-serif;text-align:center;box-shadow:0 1px 4px #0005`
@@ -124,7 +167,10 @@ async function take(name, picture, language, again = true) {
       clip.width = Math.min(size.width, x2) - clip.x
       clip.height = Math.min(size.height, y2) - clip.y
     }
-    await page.evaluate(annotate, { boxes, first: picture.first || 1 })
+    const first = picture.first || 1
+    const { places, problems } = await page.evaluate(place, { boxes, clip, first })
+    if (problems.length) throw Object.assign(new Error(problems.join(', ')), { final: true })
+    await page.evaluate(annotate, { boxes, places, first })
     const file = join(root, 'public/images', language, `${name}.webp`)
     mkdirSync(join(file, '..'), { recursive: true })
     const image = await webp(await page.screenshot({ clip }))
@@ -133,7 +179,7 @@ async function take(name, picture, language, again = true) {
     console.log(`${language} ${name}  ${Math.round(clip.width)}×${Math.round(clip.height)}  ${Math.round(image.length / 1024)} KB`)
   } catch (error) {
     // Once more: a busy computer is slow to answer.
-    if (again) { await context.close(); return take(name, picture, language, false) }
+    if (again && !error.final) { await context.close(); return take(name, picture, language, false) }
     process.exitCode = 1
     console.log(`! ${language} ${name}: ${error.message.split('\n').slice(0, 3).join(' ')}`)
     if (process.env.SHOW_FAILED) await page.screenshot({ path: join(process.env.SHOW_FAILED, `${language}-${name}.png`) }).catch(() => {})
