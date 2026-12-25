@@ -12,6 +12,7 @@ export const sections = [
     ['guide/user-pages', 'What your users see', '用户看到的页面'],
     ['guide/company-sign-in', 'Company sign-in (SAML)', '企业登录（SAML）'],
     ['guide/users', 'Users and sign-in activity', '用户与登录记录'],
+    ['guide/import-users', 'Import users', '导入用户'],
     ['guide/profile-fields', 'Profile fields', '资料收集'],
     ['guide/appearance', 'Appearance & return addresses', '外观与返回地址'],
     ['guide/custom-domain', 'Custom sign-in domain', '自定义登录域名'],
