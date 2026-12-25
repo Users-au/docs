@@ -40,7 +40,7 @@ These pages carry your logo and colours. You don't build them, and they work on 
 3. **Use an email code instead.** Shows when the email code is on.
 4. On a new browser, they also type the 6-digit code from their email. The browser is then remembered for 30 days.
 5. **Resend code.** If nothing arrives, they should look in the spam folder first.
-6. A new person enters their name, email address and a password. The account is created after they type the code sent to that address.
+6. A new person enters their name, email address and a password. A password known from a [data leak](sign-in-settings.md#password-protection) is refused. The account is created after they type the code sent to that address.
 7. They agree to your terms and privacy policy.
 
 ## Their account {#account}
