@@ -26,7 +26,7 @@ The **⋯** of the owner has **Transfer ownership**: it makes another member the
 
 <Where to="invite" again />
 
-![The Add Team Member window](/images/en/invite.webp)
+![The Add team member window](/images/en/invite.webp)
 
 1. The person's email address.
 2. **Select a role.** Below it you read what the role can do. You can change it later.
