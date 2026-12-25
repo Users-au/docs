@@ -11,6 +11,7 @@ export const sections = [
     ['guide/sign-in-settings', 'Sign-in settings', '登录设置'],
     ['guide/user-pages', 'What your users see', '用户看到的页面'],
     ['guide/company-sign-in', 'Company sign-in (SAML)', '企业登录（SAML）'],
+    ['guide/people-sync', 'People sync (SCIM)', '人员同步（SCIM）'],
     ['guide/users', 'Users and sign-in activity', '用户与登录记录'],
     ['guide/import-users', 'Import users', '导入用户'],
     ['guide/profile-fields', 'Profile fields', '资料收集'],
