@@ -118,7 +118,7 @@ export default {
   },
   activity: {
     path: '/admin/activity', crop: async ({ main }) => ({ left: 257, right: 1180, top: 60, bottom: (await main.locator('tbody tr').nth(9).boundingBox()).y, space: 0 }),
-    marks: ({ main, t }) => [main.getByText(t('Method', '方式'), { exact: true }).first(), main.getByText(t('IP address', 'IP 地址'), { exact: true }).first(), [main.getByText(t('Time', '时间'), { exact: true }).first(), 'left']],
+    marks: ({ page, main, t }) => [[page.locator('select').filter({ hasText: t('Last 24 hours', '最近 24 小时') }), 'left'], [page.getByText(t('Export CSV', '导出 CSV')), 'top'], [main.getByPlaceholder(t('Search by name or email', '按姓名或邮箱搜索')), 'left'], [main.locator('select').filter({ hasText: t('All results', '全部结果') }), 'top'], [main.locator('select').filter({ hasText: t('All methods', '全部方式') }), 'top'], main.getByText(t('Method', '方式'), { exact: true }).first(), main.getByText(t('IP address', 'IP 地址'), { exact: true }).first(), [main.getByText(t('Time', '时间'), { exact: true }).first(), 'left']],
   },
   profile: {
     path: '/admin/settings/profile', act: async ({ page }) => { await page.locator('input[value=preferred_username]').check(); await page.locator('input[value=phone_number]').check(); await page.waitForTimeout(400) }, crop: rest,
