@@ -37,6 +37,7 @@ Each project has its own admin, users, sign-in pages and settings. The menu is o
 | Sign people out after a while | **Settings › Automatic sign-out** | [Automatic sign-out](sign-in-settings.md#sessions) |
 | Let companies sign in with their own accounts | **Settings › Company sign-in** | [Company sign-in](company-sign-in.md) |
 | Find, add or block a person | **Users** | [Users and sign-in activity](users.md) |
+| Say what a user may do in my app | **Settings › User roles** | [User roles](user-roles.md) |
 | Ask for a phone number or address | **Settings › Profile fields** | [Profile fields](profile-fields.md) |
 | Add my logo and colours | **Appearance** | [Appearance](appearance.md) |
 | Write the emails my users get | **Settings › Emails** | [Emails to your users](emails.md) |

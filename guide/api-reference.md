@@ -47,7 +47,7 @@ No authentication. Returns the issuer and endpoint URLs for the project that ser
   "token_endpoint": "https://identity.example.com/oauth/token",
   "userinfo_endpoint": "https://identity.example.com/api/user",
   "jwks_uri": "https://identity.example.com/.well-known/jwks.json",
-  "scopes_supported": ["openid", "profile", "email", "phone", "address", "preferences:read", "preferences:write"],
+  "scopes_supported": ["openid", "profile", "email", "phone", "address", "preferences:read", "preferences:write", "roles"],
   "id_token_signing_alg_values_supported": ["RS256"],
   "token_endpoint_auth_methods_supported": ["client_secret_basic", "client_secret_post"],
   "code_challenge_methods_supported": ["S256"],
@@ -199,6 +199,7 @@ Returns the signed-in user's claims, filtered by the access token's scopes:
 | `phone` | `phone_number`, `phone_number_verified`, when collected. |
 | `address` | `address` object (`formatted`, `street_address`, `locality`, `region`, `postal_code`, `country`), when collected. |
 | `preferences:read` | `urn:usersau:preferences`, the [preferences snapshot](#preferences). |
+| `roles` | `roles` and `permissions`, the [roles](user-roles.md) of the user. |
 
 `locale` and `zoneinfo` appear only once the user has set them. Claims that have no value, or that the project does not collect, are omitted rather than returned as `null`. Use `sub` (a string) as the identifier; `id` is returned for compatibility. Always match `sub` to the validated ID token before using the profile.
 
@@ -403,10 +404,12 @@ The response contains `access_token`, `token_type` (`Bearer`) and `expires_in` (
 | `GET /api/management/v1/users/{id}/sign-ins` | `users:read` | `200` with the first or next page of sign-ins |
 | `DELETE /api/management/v1/users/{id}/sessions` | `users:block` | `204` |
 | `DELETE /api/management/v1/users/{id}` | `users:delete` | `204` |
+| `GET /api/management/v1/roles` | `users:read` | `200` with the roles of the project in `data` |
+| `PUT /api/management/v1/users/{id}/roles` | `users:roles` | `204` |
 
 ### SDKs and starter kits {#management-sdks}
 
-Install the Node.js SDK with `npm install @users-au/client` (2.3 or later) or the Laravel SDK with `composer require users-au/laravel-client` (3.3 or later).
+Install the Node.js SDK with `npm install @users-au/client` (2.3 or later) or the Laravel SDK with `composer require users-au/laravel-client` (3.3 or later). The role methods need 2.4 and 3.4.
 
 Use `UserManagementClient` from the Node.js SDK's `@users-au/client/server` entry point or resolve it from the Laravel service container. Both clients obtain and reuse tokens for the scope each method needs. Use the starter instructions for the private management credentials and check your application's staff permissions before calling the API.
 
@@ -421,6 +424,8 @@ Use `UserManagementClient` from the Node.js SDK's `@users-au/client/server` entr
 | `inviteUser(input)` | `inviteUser($input)` | `POST /api/management/v1/users` |
 | `resendInvitation(id)` | `resendInvitation($id)` | `POST /api/management/v1/users/{id}/invitations` |
 | `deleteUser(id)` | `deleteUser($id)` | `DELETE /api/management/v1/users/{id}` |
+| `listRoles()` | `listRoles()` | `GET /api/management/v1/roles` |
+| `setUserRoles(id, roles)` | `setUserRoles($id, $roles)` | `PUT /api/management/v1/users/{id}/roles` |
 
 Each method needs the permission listed for its API call in the table above. Failed calls throw `UserManagementError` (Node.js) or `UserManagementException` (Laravel) with the HTTP status and, when available, the error code, `Retry-After` value and invitation status.
 
@@ -442,6 +447,7 @@ The list returns `data` and `next_cursor`. Send the returned value as `cursor` w
 | `limit` | Page size from 1 to 100. Defaults to 50. |
 | `search` | Search by name or email, or supply an exact User ID. |
 | `status` | `active`, `blocked`, `verified` or `unverified`. Omit it to include all statuses. |
+| `role` | The key of a [role](user-roles.md), to list only users who have it. |
 | `cursor` | The opaque `next_cursor` from the previous page. |
 
 For example, `GET /api/management/v1/users/42` returns:
@@ -454,7 +460,8 @@ For example, `GET /api/management/v1/users/42` returns:
     "email": "sam@example.com",
     "email_verified": true,
     "blocked_at": null,
-    "created_at": "2026-12-18T00:00:00+00:00"
+    "created_at": "2026-12-18T00:00:00+00:00",
+    "roles": ["member"]
   }
 }
 ```
@@ -462,6 +469,18 @@ For example, `GET /api/management/v1/users/42` returns:
 The string `id` matches the user's OIDC `sub` on the same project. To edit a user, send JSON containing the fields you want to change. `name` and `email` are editable. Changing the email clears its verification status. To edit optional profile fields, send them in a `profile` object using the names in [Profiles and interface preferences](profiles-preferences.md). The project must allow admins to edit each supplied field.
 
 Blocking a user prevents sign-in across the project and revokes the user's Users.au sessions and tokens. Handle any sessions stored by your own application separately. Unblocking allows the user to sign in again.
+
+### Roles
+
+`GET /api/management/v1/roles` lists the [roles](user-roles.md) of the project, each with `key`, `name`, `description` and `permissions`. Administrators add and change them in the project admin.
+
+To change the roles of a user, send all the roles they should have to `PUT /api/management/v1/users/{id}/roles`. An empty list takes all of them away.
+
+```json
+{"roles": ["instructor", "member"]}
+```
+
+A key that does not exist returns `422`, and nothing changes. New tokens carry the new roles.
 
 ### Create and invite a user
 

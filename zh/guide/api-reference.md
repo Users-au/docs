@@ -47,7 +47,7 @@ GET /.well-known/openid-configuration
   "token_endpoint": "https://identity.example.com/oauth/token",
   "userinfo_endpoint": "https://identity.example.com/api/user",
   "jwks_uri": "https://identity.example.com/.well-known/jwks.json",
-  "scopes_supported": ["openid", "profile", "email", "phone", "address", "preferences:read", "preferences:write"],
+  "scopes_supported": ["openid", "profile", "email", "phone", "address", "preferences:read", "preferences:write", "roles"],
   "id_token_signing_alg_values_supported": ["RS256"],
   "token_endpoint_auth_methods_supported": ["client_secret_basic", "client_secret_post"],
   "code_challenge_methods_supported": ["S256"],
@@ -199,6 +199,7 @@ Authorization: Bearer <access-token>
 | `phone` | 收集时的 `phone_number`、`phone_number_verified`。 |
 | `address` | 收集时的 `address` 对象（`formatted`、`street_address`、`locality`、`region`、`postal_code`、`country`）。 |
 | `preferences:read` | `urn:usersau:preferences`，即[偏好快照](#preferences)。 |
+| `roles` | `roles` 和 `permissions`，即用户的[角色](user-roles.md)。 |
 
 `locale` 和 `zoneinfo` 只有在用户设置后才会出现。没有值或项目未收集的声明会被省略，不会返回 `null`。请使用字符串 `sub` 作为标识，`id` 仅为兼容而保留。使用资料前，务必将 `sub` 与已验证的 ID Token 对照。
 
@@ -403,10 +404,12 @@ curl --fail-with-body "$USERSAU_ORIGIN/oauth/token" \
 | `GET /api/management/v1/users/{id}/sign-ins` | `users:read` | `200`，返回一页登录记录 |
 | `DELETE /api/management/v1/users/{id}/sessions` | `users:block` | `204` |
 | `DELETE /api/management/v1/users/{id}` | `users:delete` | `204` |
+| `GET /api/management/v1/roles` | `users:read` | `200`，`data` 里是项目的角色 |
+| `PUT /api/management/v1/users/{id}/roles` | `users:roles` | `204` |
 
 ### SDK 和 Starter Kit {#management-sdks}
 
-用 `npm install @users-au/client` 安装 Node.js SDK（2.3 或更高版本），或用 `composer require users-au/laravel-client` 安装 Laravel SDK（3.3 或更高版本）。
+用 `npm install @users-au/client` 安装 Node.js SDK（2.3 或更高版本），或用 `composer require users-au/laravel-client` 安装 Laravel SDK（3.3 或更高版本）。角色相关的方法需要 2.4 和 3.4。
 
 Node.js 可以从 `@users-au/client/server` 导入 `UserManagementClient`，Laravel 可以从服务容器解析同名客户端。两种客户端都按操作申请并复用所需权限的令牌。按 starter 指南设置私有的管理应用凭据，并在调用 API 前检查操作人员在你的应用中的权限。
 
@@ -421,6 +424,8 @@ Node.js 可以从 `@users-au/client/server` 导入 `UserManagementClient`，Lara
 | `inviteUser(input)` | `inviteUser($input)` | `POST /api/management/v1/users` |
 | `resendInvitation(id)` | `resendInvitation($id)` | `POST /api/management/v1/users/{id}/invitations` |
 | `deleteUser(id)` | `deleteUser($id)` | `DELETE /api/management/v1/users/{id}` |
+| `listRoles()` | `listRoles()` | `GET /api/management/v1/roles` |
+| `setUserRoles(id, roles)` | `setUserRoles($id, $roles)` | `PUT /api/management/v1/users/{id}/roles` |
 
 每个方法所需的权限与上表中对应 API 调用的权限相同。调用失败时抛出 `UserManagementError`（Node.js）或 `UserManagementException`（Laravel），包含 HTTP 状态码，以及可用时的错误码、`Retry-After` 和邀请状态。
 
@@ -442,6 +447,7 @@ curl --fail-with-body "$USERSAU_ORIGIN/api/management/v1/users?limit=50&status=a
 | `limit` | 每页 1 到 100 条，默认为 50。 |
 | `search` | 按姓名或邮箱搜索，或传入完整的用户 ID。 |
 | `status` | `active`（未封禁）、`blocked`（已封禁）、`verified`（邮箱已验证）或 `unverified`（邮箱未验证）。省略时包含所有状态。 |
+| `role` | [角色](user-roles.md)的标识，只列出拥有它的用户。 |
 | `cursor` | 原样传入上一页响应中的 `next_cursor`。 |
 
 例如，`GET /api/management/v1/users/42` 返回：
@@ -454,7 +460,8 @@ curl --fail-with-body "$USERSAU_ORIGIN/api/management/v1/users?limit=50&status=a
     "email": "sam@example.com",
     "email_verified": true,
     "blocked_at": null,
-    "created_at": "2026-12-18T00:00:00+00:00"
+    "created_at": "2026-12-18T00:00:00+00:00",
+    "roles": ["member"]
   }
 }
 ```
@@ -462,6 +469,18 @@ curl --fail-with-body "$USERSAU_ORIGIN/api/management/v1/users?limit=50&status=a
 字符串 `id` 与该用户在同一项目中的 OIDC `sub` 一致。编辑时提交 JSON，只传需要更改的字段。可以修改 `name` 和 `email`，更改邮箱会清除邮箱验证状态。要编辑可选资料，请将[资料与界面偏好](profiles-preferences.md)中的字段名放入 `profile` 对象。每个提交的字段都需要在项目设置里允许管理员编辑。
 
 封禁会阻止该用户登录整个项目，并撤销其 Users.au 会话和令牌。客户应用自己保存的会话需要由该应用处理。解封后，用户可以重新登录。
+
+### 角色
+
+`GET /api/management/v1/roles` 列出项目的[角色](user-roles.md)，每个角色有 `key`、`name`、`description` 和 `permissions`。角色由管理员在项目后台添加和修改。
+
+修改用户的角色时，把用户应有的全部角色发送到 `PUT /api/management/v1/users/{id}/roles`。空列表表示移除所有角色。
+
+```json
+{"roles": ["instructor", "member"]}
+```
+
+标识不存在时返回 `422`，不做任何修改。之后签发的令牌会带上新的角色。
 
 ### 创建并邀请用户
 

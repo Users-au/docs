@@ -23,6 +23,7 @@ The [Server Starter Kit](https://github.com/Users-au/server-starter-kit) reads t
 | `users:block` | Block and unblock users, and sign them out everywhere. |
 | `users:invite` | Create users and send first sign-in invitations. |
 | `users:delete` | Delete users permanently. |
+| `users:roles` | Change the [roles](user-roles.md) of users. |
 
 ## Get an access token
 
@@ -63,6 +64,7 @@ await users.signOutUser(data[0].id)
 | Invite a new person | `POST /api/management/v1/users` with `name` and `email` |
 | Send the invitation again | `POST /api/management/v1/users/{id}/invitations` |
 | Update a name or email | `PATCH /api/management/v1/users/{id}` |
+| Change what someone may do | `PUT /api/management/v1/users/{id}/roles` with `roles` |
 | Remove someone's access | `POST /api/management/v1/users/{id}/block` |
 | Sign someone out on every device | `DELETE /api/management/v1/users/{id}/sessions` |
 | Check recent sign-ins | `GET /api/management/v1/users/{id}/sign-ins` |

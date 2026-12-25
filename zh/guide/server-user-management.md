@@ -23,6 +23,7 @@ description: "通过服务端应用和 client credentials 授权，从自己的�
 | `users:block` | 封禁和恢复用户，让用户在所有设备下线。 |
 | `users:invite` | 创建用户并发送首次登录邀请。 |
 | `users:delete` | 永久删除用户。 |
+| `users:roles` | 修改用户的[角色](user-roles.md)。 |
 
 ## 获取 Access Token
 
@@ -63,6 +64,7 @@ await users.signOutUser(data[0].id)
 | 邀请新用户 | `POST /api/management/v1/users`，带上 `name` 和 `email` |
 | 重新发送邀请 | `POST /api/management/v1/users/{id}/invitations` |
 | 修改姓名或邮箱 | `PATCH /api/management/v1/users/{id}` |
+| 修改用户可以做什么 | `PUT /api/management/v1/users/{id}/roles`，附上 `roles` |
 | 收回访问权限 | `POST /api/management/v1/users/{id}/block` |
 | 让用户在所有设备下线 | `DELETE /api/management/v1/users/{id}/sessions` |
 | 查看最近的登录 | `GET /api/management/v1/users/{id}/sign-ins` |

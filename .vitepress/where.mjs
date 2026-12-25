@@ -26,6 +26,7 @@ export const routes = {
   addresses: setting('/admin/settings/integration', 'Website and return addresses', '网站与返回地址'),
   domain: setting('/admin/settings/custom-domain', 'Custom domain', '自定义域名'),
   companies: setting('/admin/settings/company-sign-in', 'Company sign-in', '企业登录'),
+  roles: setting('/admin/settings/user-roles', 'User roles', '用户角色'),
   emails: setting('/admin/settings/emails', 'Emails', '邮件'),
   webhooks: setting('/admin/settings/webhooks', 'Webhooks', 'Webhooks'),
   captcha: setting('/admin/settings/captcha', 'Bot protection', '人机验证'),

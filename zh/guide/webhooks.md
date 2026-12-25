@@ -38,7 +38,7 @@ description: "Webhooks：用户被创建、修改、封禁、删除，或有人�
 | 事件 | 何时发送 |
 | --- | --- |
 | `user.created` | 新增了账户：用户自己注册、管理员创建或通过用户管理 API 创建。 |
-| `user.updated` | 姓名、邮箱或邮箱验证状态有变化。`changed` 会列出 `name`、`email` 或 `email_verified`。 |
+| `user.updated` | 姓名、邮箱、邮箱验证状态或[角色](user-roles.md)有变化。`changed` 会列出 `name`、`email`、`email_verified` 或 `roles`。 |
 | `user.blocked`、`user.unblocked` | 用户被封禁或恢复登录。 |
 | `user.deleted` | 账户被删除。 |
 | `sign_in.succeeded` | 有人登录成功。 |
@@ -59,7 +59,8 @@ description: "Webhooks：用户被创建、修改、封禁、删除，或有人�
       "email": "jamie@example.com",
       "email_verified": true,
       "blocked_at": null,
-      "created_at": "2026-11-22T19:37:05+00:00"
+      "created_at": "2026-11-22T19:37:05+00:00",
+      "roles": ["member"]
     },
     "changed": ["name"]
   }
