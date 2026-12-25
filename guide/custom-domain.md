@@ -1,12 +1,12 @@
 ---
-description: "Serve Users.au sign-in from your own domain, such as auth.example.com, and switch connected websites to the new address."
+description: "Serve Users.au sign-in from your own domain, such as login.example.com, and switch connected websites to the new address."
 ---
 
 # Custom sign-in domain
 
 <Places on="admin" />
 
-Your project has an address on Users.au. With a domain of your own, people sign in at an address they know, such as `auth.example.com`.
+Your project has an address on Users.au. With a domain of your own, people sign in at an address they know, such as `login.example.com`.
 
 ## Add your domain {#add}
 
@@ -14,7 +14,7 @@ Your project has an address on Users.au. With a domain of your own, people sign 
 
 ![The list of domains with their status](/images/en/domains.webp)
 
-1. **Add a custom domain.** Enter the address people will use for sign-in. Use a part of your domain, such as `auth.`, not the address of your website.
+1. **Add a custom domain.** Enter the address people will use for sign-in. Use a part of your domain, such as `login.`, not the address of your website.
 2. **Primary domain.** The address people are sent to.
 3. Press a domain to open it. It shows the DNS record to add.
 4. **Not active yet.** The domain still needs its DNS record, or is being checked.
@@ -37,7 +37,7 @@ When the domain is **Verified**, press **Use as primary domain** in its row if y
 
 ## Update the connected website {#update-the-connected-website}
 
-In the website's Users.au settings, change the sign-in address to the new one, for example `https://auth.example.com`. Common field names are `USERSAU_HOST`, **Issuer**, or **Base URL**. If the website configures OAuth endpoints separately, use the new address for discovery, authorization, token exchange and UserInfo. Open **Applications** in Users.au and view the app's configuration for the current URLs. Reload or redeploy the website if it needs that to pick up configuration changes.
+In the website's Users.au settings, change the sign-in address to the new one, for example `https://login.example.com`. Common field names are `USERSAU_HOST`, **Issuer**, or **Base URL**. If the website configures OAuth endpoints separately, use the new address for discovery, authorization, token exchange and UserInfo. Open **Applications** in Users.au and view the app's configuration for the current URLs. Reload or redeploy the website if it needs that to pick up configuration changes.
 
 If your application uses the OIDC issuer as part of its account key, have the website developer map the new issuer to the existing accounts before switching.
 

@@ -114,7 +114,7 @@ export default {
   },
   'new-user': {
     path: '/admin/users/create', act: async ({ page }) => { await page.locator('#new-user-name').fill('Ella Brooks'); await page.locator('#new-user-email').fill('ella@example.com'); await page.locator('#new-user-invitation').check(); await page.waitForTimeout(400) }, crop: rest,
-    marks: tools => [tools.page.locator('#new-user-name'), tools.page.locator('#new-user-email'), tools.page.locator('#new-user-invitation'), tools.page.locator('#new-user-verified'), [press(tools, 'Create user', '创建用户'), 'left']],
+    marks: tools => [tools.page.locator('#new-user-name'), tools.page.locator('#new-user-email'), tools.page.locator('#new-user-invitation'), tools.page.locator('#new-user-verified'), [press(tools, 'Create user', '创建用户'), 'top']],
   },
   activity: {
     path: '/admin/activity', crop: async ({ main }) => ({ left: 257, right: 1180, top: 60, bottom: (await main.locator('tbody tr').nth(9).boundingBox()).y, space: 0 }),
@@ -127,8 +127,8 @@ export default {
   appearance: {
     path: '/admin/settings/appearance', ...wide, crop: async ({ main }) => ({ left: 257, right: 1400, top: 60, around: [main], space: 0 }),
     marks: ({ main, t }) => [
-      [main.getByText(t('Logo', '徽标'), { exact: true }).first(), 'right'], [main.getByText(t('Theme Colors', '主题颜色'), { exact: true }).first(), 'right'],
-      [main.getByText(t('Sign-in form layout', '登录表单布局'), { exact: true }).first(), 'right'], [main.getByText(t('Background Image', '背景图片'), { exact: true }).first(), 'right'],
+      [main.getByText(t('Logo', '徽标'), { exact: true }).first(), 'left'], [main.getByText(t('Theme Colors', '主题颜色'), { exact: true }).first(), 'left'],
+      [main.getByText(t('Sign-in form layout', '登录表单布局'), { exact: true }).first(), 'left'], [main.getByText(t('Background Image', '背景图片'), { exact: true }).first(), 'left'],
       main.getByText(t('Live preview', '即时预览'), { exact: true }).filter({ visible: true }).first(), [main.getByText(t('Preview saved pages', '预览已保存的页面')).filter({ visible: true }).first(), 'right'],
     ],
   },
@@ -138,11 +138,11 @@ export default {
   },
   domains: {
     path: '/admin/settings/custom-domain', crop: page(520),
-    marks: tools => [[press(tools, 'Add a custom domain', '添加自定义域名'), 'left'], [tools.main.getByText(tools.t('Primary domain', '主域名'), { exact: true }), 'right'], [tools.main.getByText(/^accounts\./).first(), 'left'], [tools.main.getByText(tools.t('Not active yet', '尚未生效')), 'left']],
+    marks: tools => [[press(tools, 'Add a custom domain', '添加自定义域名'), 'left'], [tools.main.getByText(tools.t('Primary domain', '主域名'), { exact: true }), 'right'], [tools.main.getByText(/^login\./).first(), 'left'], [tools.main.getByText(tools.t('Not active yet', '尚未生效')), 'left']],
   },
   'domain-dns': {
-    path: '/admin/settings/custom-domain', act: async tools => { await tools.main.getByText(/^accounts\./).first().click(); await tools.main.getByText('CNAME').waitFor(); await tools.page.waitForTimeout(500) }, crop: rest,
-    marks: tools => [[tools.main.getByText('CNAME'), 'left'], [press(tools, 'Copy', '复制'), 'bottom'], [press(tools, 'Refresh DNS', '刷新 DNS'), 'left']],
+    path: '/admin/settings/custom-domain', act: async tools => { await tools.main.getByText(/^login\./).first().click(); await tools.main.getByText('CNAME').waitFor(); await tools.page.waitForTimeout(500) }, crop: rest,
+    marks: tools => [[tools.main.getByText('CNAME'), 'left'], [press(tools, 'Copy', '复制'), 'right'], [press(tools, 'Refresh DNS', '刷新 DNS'), 'left']],
   },
   'company-new': {
     path: '/admin/settings/company-sign-in/create', act: async ({ page }) => { await page.locator('#sso-name').fill('Coral Freight'); await page.locator('#sso-domain').fill('coralfreight.example'); await page.keyboard.press('Enter') }, crop: rest,
@@ -193,7 +193,7 @@ export default {
     path: '/admin/teams', crop: rest,
     marks: tools => [[press(tools, 'Add', '添加'), 'left'], [tools.main.getByRole('button', { name: /Noah Park/ }), 'bottom'], [press(tools, 'Create role', '新建角色'), 'left']],
   },
-  invite: { path: '/admin/teams', act: async tools => { await press(tools, 'Add', '添加').click(); await tools.page.waitForTimeout(700) }, crop: async ({ page }) => ({ around: [shown(page)], space: 16 }), marks: ({ page, t }) => [shown(page).locator('input').first(), shown(page).getByText(t('Select a role', '选择角色')).first(), [shown(page).getByRole('button', { name: loose(t('Add', '添加')) }).last(), 'left']] },
+  invite: { path: '/admin/teams', act: async tools => { await press(tools, 'Add', '添加').click(); await tools.page.waitForTimeout(700) }, crop: async ({ page }) => ({ around: [shown(page)], space: 16 }), marks: ({ page, t }) => [shown(page).locator('input').first(), shown(page).getByText(t('Select a role', '选择角色')).first(), [shown(page).getByRole('button', { name: loose(t('Add', '添加')) }).last(), 'top']] },
   role: {
     path: '/admin/teams',
     act: async tools => {
