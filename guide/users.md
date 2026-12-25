@@ -54,7 +54,7 @@ The invitation follows the project's sign-in settings:
 
 Sending an invitation doesn't verify the email address; verification happens as usual when the person signs in. If the invitation can't be sent, the account is still created; send it again from the user's details with **Send a sign-in invitation**. You can send one invitation per user each minute, and a blocked user has to be unblocked first.
 
-To create users and send invitations from your own server, see [Manage users from your server](server-user-management.md).
+To bring many people from another service at once, see [Import users](import-users.md). To create users and send invitations from your own server, see [Manage users from your server](server-user-management.md).
 
 ## See how sign-in is going {#overview}
 

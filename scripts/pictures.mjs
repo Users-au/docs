@@ -116,6 +116,20 @@ export default {
     path: '/admin/users/create', act: async ({ page }) => { await page.locator('#new-user-name').fill('Ella Brooks'); await page.locator('#new-user-email').fill('ella@example.com'); await page.locator('#new-user-invitation').check(); await page.waitForTimeout(400) }, crop: rest,
     marks: tools => [tools.page.locator('#new-user-name'), tools.page.locator('#new-user-email'), tools.page.locator('#new-user-invitation'), tools.page.locator('#new-user-verified'), [press(tools, 'Create user', '创建用户'), 'top']],
   },
+  // The example account of github.com/firebase/scrypt; nobody real.
+  import: {
+    path: '/admin/users/import', act: async ({ page }) => {
+      const users = [['Ella Brooks', true], ['Noah Reid', true], ['Priya Nair', false]].map(([displayName, hash], i) => ({
+        localId: `kYi4EvWQ${i}`, email: `${displayName.split(' ')[0].toLowerCase()}@example.com`, emailVerified: i < 2, displayName,
+        ...(hash ? { passwordHash: 'lSrfV15cpx95/sZS2W9c9Kp6i/LVgQNDNC/qzrCnh1SAyZvqmZqAjTdn3aoItz+VHjoZilo78198JAdRuid5lQ==', salt: '42xEC+ixf3L2lw==' } : {}),
+      }))
+      await page.locator('#user-import-files').setInputFiles({ name: 'users.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ users })) })
+      await page.locator('#user-import-firebase').fill('hash_config {\n  algorithm: SCRYPT,\n  base64_signer_key: jxspr8Ki0RYycVU8zyk…==,\n  base64_salt_separator: Bw==,\n  rounds: 8,\n  mem_cost: 14,\n}'.replace('…', ''))
+      await page.locator('#user-import-firebase').evaluate(field => { field.scrollTop = 0; field.blur() })
+      await page.waitForTimeout(400)
+    }, crop: rest,
+    marks: tools => [[press(tools, 'Choose files', '选择文件'), 'left'], [tools.page.locator('#user-import-firebase'), 'right'], [tools.main.getByText(tools.t('Keep their password', '保留原密码')), 'left'], [tools.main.getByRole('button', { name: tools.t('Import 3 people', '导入 3 人') }), 'left']],
+  },
   activity: {
     path: '/admin/activity', crop: async ({ main }) => ({ left: 257, right: 1180, top: 60, bottom: (await main.locator('tbody tr').nth(9).boundingBox()).y, space: 0 }),
     marks: ({ page, main, t }) => [[page.locator('select').filter({ hasText: t('Last 24 hours', '最近 24 小时') }), 'left'], [page.getByText(t('Export CSV', '导出 CSV')), 'top'], [main.getByPlaceholder(t('Search by name or email', '按姓名或邮箱搜索')), 'left'], [main.locator('select').filter({ hasText: t('All results', '全部结果') }), 'top'], [main.locator('select').filter({ hasText: t('All methods', '全部方式') }), 'top'], main.getByText(t('Method', '方式'), { exact: true }).first(), main.getByText(t('IP address', 'IP 地址'), { exact: true }).first(), [main.getByText(t('Time', '时间'), { exact: true }).first(), 'left']],

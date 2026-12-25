@@ -41,6 +41,7 @@ export const where = {
   provider: from('flow', say('In the row of the provider, press **Set up**. For a new one, press **Add or set up third-party providers** first.', '在该服务那一行点**设置**。要新增，先点**添加或设置第三方登录**。')),
   user: from('users', say('Press the name of the person.', '点这个人的名字。')),
   'new-user': from('users', say('At the top right, press **Create user**.', '点右上角的**创建用户**。')),
+  import: from('users', say('At the top right, press **Import users**.', '点右上角的**导入用户**。')),
   'new-domain': from('domain', say('Press **Add a custom domain**.', '点**添加自定义域名**。')),
   'finish-domain': from('domain', say('Press the new domain.', '点新添加的域名。')),
   'new-company': from('companies', say('Press **Add company**.', '点**添加企业**。')),
