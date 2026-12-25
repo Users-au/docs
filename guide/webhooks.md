@@ -43,7 +43,7 @@ Press **⋯** at the top to make a new signing secret or delete the webhook. Del
 | `user.deleted` | The account was deleted. |
 | `sign_in.succeeded` | Somebody signed in. |
 | `sign_in.failed` | A sign-in was refused, for example because of a wrong password. |
-| `mfa.enrolled`, `mfa.removed` | An authenticator app was turned on or off. |
+| `mfa.enrolled`, `mfa.removed` | An authenticator app or a number for codes by text message was added or removed. |
 
 Every message is a `POST` with JSON of the same shape:
 

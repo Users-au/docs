@@ -43,7 +43,7 @@ description: "Webhooks：用户被创建、修改、封禁、删除，或有人�
 | `user.deleted` | 账户被删除。 |
 | `sign_in.succeeded` | 有人登录成功。 |
 | `sign_in.failed` | 登录被拒绝，例如密码错误。 |
-| `mfa.enrolled`、`mfa.removed` | 用户开启或关闭了身份验证器应用。 |
+| `mfa.enrolled`、`mfa.removed` | 用户添加或移除了验证器 App，或接收短信验证码的号码。 |
 
 每条消息都是 JSON 格式的 `POST` 请求，结构相同：
 

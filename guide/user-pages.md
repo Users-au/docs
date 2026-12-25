@@ -61,6 +61,21 @@ Each person manages their own account. You don't have to change a password for a
 
 ![The authentication page with two-step verification and passkeys](/images/en/account-security.webp)
 
-1. **Enable.** Adds an authenticator app: from then on, they also type a code from it.
-2. **Add a passkey.** They can then sign in with a fingerprint, face or device PIN.
-3. **Devices signed in.** Shows where they are signed in, and signs other devices out.
+1. **Enable** under **Two Factor Authentication.** Adds an authenticator app: from then on, they also type a code from it.
+2. **Enable** under **Codes by text message.** Adds their mobile number: from then on, they also type a code from a text. Shows when you [turned it on](sign-in-settings.md#text-codes).
+3. **Add a passkey.** They can then sign in with a fingerprint, face or device PIN.
+4. **Devices signed in.** Shows where they are signed in, and signs other devices out.
+
+### The code from the text message {#text-codes}
+
+<Where to="sign-in" again />
+
+<div class="phones">
+
+![The page for the code from the text message](/images/en/sign-in-text.webp)
+
+</div>
+
+1. After the password, they type the 6-digit code from the text. It works for 10 minutes. Phones offer to fill it in.
+2. **Send a new code.** Possible after 30 seconds. The code before it stops working.
+3. **Use a recovery code.** For someone without their phone. They got eight of these when they added the number, and each works once. Someone who has none left asks you to [reset their second step](users.md#one-person).

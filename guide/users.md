@@ -26,11 +26,12 @@ description: "Find, edit and block the people of a Users.au project, create user
 
 1. **Sign in as this user.** Opens your project the way they see it, to help with a problem. It is recorded in their sign-in activity with your user ID.
 2. **Edit profile.** Name, email, and the [profile fields](profile-fields.md) only administrators can change. A new email address has to be verified again.
-3. **Send a sign-in invitation.** Emails the person a link to sign in. For this and the next two, press **⋯** first.
+3. **Send a sign-in invitation.** Emails the person a link to sign in. For this and the next three, press **⋯** first.
 4. **Block access.** They can't sign in, and their Users.au sessions and tokens are revoked. **Restore access** lets them back in.
-5. **Delete user.** Removes the account, its passkeys and connected accounts for good. If you only want to stop someone from signing in, block them instead.
-6. **Account details.** Whether the email is verified, and whether two-step verification is on.
-7. **Recent sign-in activity.** When, how and from where they signed in, and what was refused.
+5. **Reset the second step.** For someone who lost their phone and has no recovery codes. Removes their authenticator app, mobile number and recovery codes; passkeys stay, and they get an email about it. First make sure it is really them, for example with a call. Shows only when they have a second step.
+6. **Delete user.** Removes the account, its passkeys and connected accounts for good. If you only want to stop someone from signing in, block them instead.
+7. **Account details.** Whether the email is verified, and which second step they use.
+8. **Recent sign-in activity.** When, how and from where they signed in, and what was refused.
 
 ## Create a user and send a sign-in invitation {#invite-users}
 

@@ -19,7 +19,8 @@ Sign-in settings apply to the whole Users.au project. Test each enabled path wit
 3. **Other ways people can use.** Email code, passkey, Google and other providers.
 4. **Let people reset a forgotten password by email.** Leave it on unless you reset passwords for them.
 5. **After the password, is another check needed?** An email code or an authenticator app protects people whose password was stolen.
-6. **Let new people create an account.** Turn it off when only invited people may come in.
+6. **Codes by text message.** Lets people get the code of the second step [by text message](#text-codes).
+7. **Let new people create an account.** Turn it off when only invited people may come in.
 
 The page is arranged by the pages people see when they sign in. **Sign-in steps** at the top stays in view and updates as you change settings. Select a step, or **See the pages**, to open a drawing of each page, for a new browser, a usual browser or a new person. Nothing changes for users until you save; the save step tells you whether any active account would be locked out or must set something up first.
 
@@ -44,11 +45,23 @@ The page is arranged by the pages people see when they sign in. **Sign-in steps*
 
 When several ways are on, everyone starts with the main one you chose. The password page has a **Use an email code instead** button, and the email code page has **Use a password instead**. Passkey and third-party buttons are on the sign-in page. The sign-in page doesn't switch by account, because that would reveal who has an account and how they sign in.
 
-The email code also follows Facebook and Microsoft sign-in, because they don't confirm email addresses. Accounts with an authenticator app use it instead of the email code. An email code is not a second factor: two codes to the same mailbox still depend on that mailbox. Only an authenticator app or passkey every time counts as multi-factor authentication.
+The email code also follows Facebook and Microsoft sign-in, because they don't confirm email addresses. Accounts with an authenticator app, or a number for [codes by text message](#text-codes), use that instead of the email code. An email code is not a second factor: two codes to the same mailbox still depend on that mailbox. Only **An authenticator app or passkey every time** counts as multi-factor authentication.
 
 When you turn on **An authenticator app or passkey every time**, everyone who is signed in has to sign in again. Someone who has neither enters their password and a code sent to their email, then sets one up before they get in. With **Passkey only**, or after a third-party sign-in, they add a passkey. Someone who can't receive that email can't sign in until you help them, so check that your users' email addresses work first. You can't save a change that would leave an account with no way to sign in.
 
 The password reset page gives the same confirmation whether or not an account exists, so it can't be used to find out who has an account.
+
+### Codes by text message {#text-codes}
+
+Some people don't want to install an authenticator app. Turn on **Codes by text message** under **After the password, is another check needed?**, and they can add their mobile number instead. After their password they then type a code that is sent to their phone.
+
+- **Who uses it.** Everyone chooses for themselves on their [account page](user-pages.md#security). With **An authenticator app or passkey every time**, a code by text message counts as well, and people can add their number while they sign in. With **Passkey only** it does not count.
+- **Which numbers.** Australian mobile numbers, which start with +61 or 04.
+- **How many texts.** Your plan includes a number of texts for each calendar month; this section shows how many were used. A long text counts as more than one. You get an email before they run out. The last fifth is kept for people who already use text messages, so new numbers can't be added then.
+- **When no texts are left.** Nobody gets a code by email instead, because that would weaken the second step. People sign in with a recovery code, a passkey or their authenticator app, or you [reset their second step](users.md#one-person).
+- **When you turn it off.** People who used it sign in without this step. If everyone needs a second step, they add another one at their next sign-in.
+
+An authenticator app or a passkey is safer: a phone number can be taken over by someone who tricks the phone company. A phone number can't replace the email address on the sign-in page.
 
 ### Google and other providers {#providers}
 

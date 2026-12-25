@@ -74,6 +74,7 @@ export default {
       main.getByText(t('Other ways people can use', '还可以用这些方式')),
       main.getByText(t('Let people reset a forgotten password by email', '允许通过邮件重置忘记的密码')),
       [main.getByText(t('After the password, is another check needed?', '输对密码之后，还要再验证吗？')), 'right'],
+      [main.getByText(t('Codes by text message', '短信验证码'), { exact: true }), 'right'],
       [main.getByText(t('Let new people create an account', '允许新用户注册')), 'right'],
     ],
   },
@@ -108,7 +109,7 @@ export default {
     path: '/admin/users/2', ...wide, crop: async ({ main, t }) => ({ left: 257, right: 1400, top: 60, bottom: (await main.getByText(t('Recent sign-in activity', '最近登录记录')).boundingBox()).y + 230, space: 0 }),
     act: async ({ page }) => { await page.getByTestId('user-menu').getByRole('button').or(page.locator('button[data-testid=user-menu]')).first().click(); await page.waitForTimeout(400) },
     marks: tools => [
-      [press(tools, 'Sign in as this user', '以该用户身份登录'), 'left'], [press(tools, 'Edit profile', '编辑资料'), 'top'], ...[['Send a sign-in invitation', '发送首次登录邀请'], ['Block access', '封禁登录'], ['Delete user', '删除用户']].map(name => [tools.page.getByRole('menuitem', { name: tools.t(...name) }), 'left']),
+      [press(tools, 'Sign in as this user', '以该用户身份登录'), 'left'], [press(tools, 'Edit profile', '编辑资料'), 'top'], ...[['Send a sign-in invitation', '发送首次登录邀请'], ['Block access', '封禁登录'], ['Reset the second step', '重置第二步验证'], ['Delete user', '删除用户']].map(name => [tools.page.getByRole('menuitem', { name: tools.t(...name) }), 'left']),
       tools.main.getByText(tools.t('Account details', '账户详情')), tools.main.getByText(tools.t('Recent sign-in activity', '最近登录记录')),
     ],
   },
@@ -257,7 +258,15 @@ export default {
   },
   'sign-in-password': { customer: true, view: 'phone', fixed: true, act: tools => signIn(tools, 'password'), marks: ({ page, t }) => [page.locator('input[type=password]'), [page.getByText(t('Forgot your password?', '忘记密码？')).first(), 'left'], page.getByRole('button', { name: loose(t('Use an email code instead', '改用邮箱验证码')) })] },
   'sign-in-code': { customer: true, view: 'phone', fixed: true, act: tools => signIn(tools, 'code'), first: 4, marks: ({ page, t }) => [page.locator('input[autocomplete="one-time-code"], input[inputmode=numeric]').first(), [page.getByText(t('Resend code', '重新发送验证码')).first(), 'right']] },
+  'sign-in-text': {
+    customer: true, view: 'phone', fixed: true, act: async ({ page, go }) => {
+      await go('/login'); await page.locator('#email').fill('grace@example.com'); await page.keyboard.press('Enter')
+      await page.locator('input[type=password]').first().fill('password'); await page.keyboard.press('Enter')
+      await page.locator('[data-second-step]').waitFor(); await page.waitForTimeout(400)
+    },
+    marks: ({ page }) => [page.locator('#code input').first(), [page.locator('[data-text-again]'), 'right'], [page.locator('[data-use-recovery]'), 'right']],
+  },
   register: { customer: true, view: 'phone', path: '/register', fixed: true, first: 6, marks: ({ page, t }) => [page.locator('input').first(), page.locator('input[type=checkbox]').first()] },
   'account-profile': { customer: true, act: async tools => { await signIn(tools, 'done'); await tools.go('/account/profile') }, marks: ({ page, t }) => [[page.getByText(t('Manage Account', '管理账户'), { exact: true }).filter({ visible: true }).first(), 'right'], [page.getByText(t('Select A New Photo', '选择新照片')).first(), 'right'], [page.getByRole('button', { name: loose(t('Save', '保存')) }).first(), 'left']] },
-  'account-security': { customer: true, act: async tools => { await signIn(tools, 'done'); await tools.go('/account/mfa') }, marks: ({ page, t }) => [[page.getByRole('button', { name: loose(t('Enable', '启用')) }).first(), 'right'], [page.getByText(t('Add a passkey', '添加通行密钥')).filter({ visible: true }).first(), 'left'], [page.getByText(t('Devices signed in', '已登录的设备')).filter({ visible: true }).first(), 'right']] },
+  'account-security': { customer: true, act: async tools => { await signIn(tools, 'done'); await tools.go('/account/mfa') }, marks: ({ page, t }) => [[page.getByRole('button', { name: loose(t('Enable', '启用')) }).first(), 'right'], [page.locator('[data-text-codes]').getByRole('button', { name: loose(t('Enable', '启用')) }), 'right'], [page.getByText(t('Add a passkey', '添加通行密钥')).filter({ visible: true }).first(), 'left'], [page.getByText(t('Devices signed in', '已登录的设备')).filter({ visible: true }).first(), 'right']] },
 }
