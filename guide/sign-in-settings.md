@@ -65,6 +65,15 @@ People can sign in with an account they already have. You register your project 
 
 The page has the steps for each provider, with links to its console.
 
+## Leaked passwords and password guessing {#password-protection}
+
+Always on. There is nothing to set up.
+
+- **Leaked passwords.** When someone chooses a password that appears in a known data leak, they are asked for a different one. This applies to registration, password changes, password resets and accounts you create. Passwords already in use are not checked. The password never leaves Users.au: only five characters of its fingerprint are compared with the public list of [Have I Been Pwned](https://haveibeenpwned.com/Passwords).
+- **Password guessing.** After many wrong passwords for one account, or from one IP address, signing in with a password pauses for up to 15 minutes. The page says how long to wait. A browser remembered after an email code can go on, and so can a place the person signed in from recently. If one IP address tries many accounts, only remembered browsers can go on there. Resetting the password ends the pause for that account.
+
+A pause appears as **Blocked** in [Sign-in activity](users.md#activity).
+
 ## Bot protection {#bot-protection}
 
 Asks for a short check that a real person is there. It covers signing in with an email code, registration and forgotten passwords.
