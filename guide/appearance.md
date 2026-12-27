@@ -29,7 +29,7 @@ A theme decides where the form stands, what is around it, and the fonts, corners
 
 ![The theme gallery with drawings of the sign-in page in each theme](/images/en/themes.webp)
 
-1. **Filter.** For example only illustrated, dark or simple themes, or those made for your image.
+1. **Filter.** For example only professional, illustrated or dark themes, or those made for your image.
 2. **In use.** The theme your pages have now.
 3. **Try it on my page.** Shows your own sign-in page in that theme, on a computer, tablet and phone. Your users see nothing yet.
 

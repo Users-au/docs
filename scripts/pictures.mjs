@@ -37,6 +37,8 @@ const signIn = async ({ page, go }, until, email = 'jamie@example.com') => {
   // Users.au now opens the project's website, which the demo does not have.
   await page.waitForTimeout(2500)
 }
+// The button that tries one theme of the gallery, by its name: their order changes.
+const tryTheme = ({ main, t }, en, zh) => main.getByText(t(en, zh), { exact: true }).locator('xpath=following::button[1]')
 const wide = { context: { viewport: { width: 1400, height: 900 } } }
 
 export default {
@@ -150,14 +152,15 @@ export default {
   },
   themes: {
     path: '/admin/settings/appearance/themes', ...wide, crop: async ({ main }) => ({ left: 257, right: 1400, top: 60, around: [main], space: 0 }),
+    act: async ({ page, main, t }) => { await main.getByRole('button', { name: t('Professional', '商务'), exact: true }).click(); await page.waitForTimeout(400) },
     marks: ({ main, t }) => [
-      [main.getByRole('button', { name: t('Simple', '简洁'), exact: true }), 'right'], [main.getByText(t('In use', '使用中'), { exact: true }), 'right'],
+      [main.getByRole('button', { name: t('Professional', '商务'), exact: true }), 'top'], [main.getByText(t('In use', '使用中'), { exact: true }), 'right'],
       [main.getByRole('button', { name: t('Try it on my page', '用我的登录页试看'), exact: true }).nth(0), 'right'],
     ],
   },
   'theme-preview': {
     path: '/admin/settings/appearance/themes', ...wide, fixed: true, crop: async () => ({ left: 0, right: 1400, top: 0, bottom: 830, space: 0 }),
-    act: async ({ page, main, t }) => { await main.getByRole('button', { name: t('Try it on my page', '用我的登录页试看'), exact: true }).nth(8).click(); await page.getByRole('button', { name: t('Use this theme', '使用此主题'), exact: true }).waitFor(); await page.waitForTimeout(1200) },
+    act: async ({ page, main, t }) => { await tryTheme({ main, t }, 'Office', '写字楼').click(); await page.getByRole('button', { name: t('Use this theme', '使用此主题'), exact: true }).waitFor(); await page.waitForTimeout(1200) },
     marks: ({ page, t }) => {
       const button = (en, zh) => page.getByRole('dialog').getByRole('button', { name: t(en, zh) }).first()
       return [[button('Previous theme', '上一个主题'), 'left'], [button(/^Computer|^Desktop/, /^桌面|^电脑/), 'left'], [button('Use this theme', '使用此主题'), 'bottom']]
@@ -178,7 +181,7 @@ export default {
   'beside-the-form': {
     path: '/admin/settings/appearance/themes', ...wide, crop: async ({ page }) => { const { y, height } = await page.locator('#login-panel').boundingBox(); return { left: 257, right: 1400, top: Math.max(60, y - 24), bottom: y + height + 16, space: 0 } },
     act: async ({ page, main, t, go }) => {
-      await main.getByRole('button', { name: t('Try it on my page', '用我的登录页试看'), exact: true }).nth(8).click()
+      await tryTheme({ main, t }, 'Colour panel', '主色面板').click()
       const use = page.getByRole('button', { name: t('Use this theme', '使用此主题'), exact: true })
       await use.click()
       await page.getByText(t('Use “Colour panel”?', '使用“主色面板”？'), { exact: true }).waitFor()
