@@ -12,16 +12,17 @@ description: "Brand the hosted Users.au sign-in and account pages, and set where
 
 ![Appearance with its sections on the left and a live preview on the right](/images/en/appearance.webp)
 
-1. **Theme.** The look the pages start from. Press **Change theme** to [see them all](#themes).
-2. **Logo.** Shown above the sign-in form. Add a second one for dark mode if yours is hard to see on black.
-3. **Theme Colors.** The colour of buttons and links.
-4. **Background.** The scene that comes with your theme, an image or a video. [More about backgrounds](#background).
-5. **Live preview.** Follows what you are editing. Switch between computer, tablet and phone, light and dark.
-6. **Preview saved pages.** Opens the real pages.
+1. **Sign-in pages.** The theme these pages start from. Press **Change theme** to [see them all](#themes).
+2. **Account pages.** The theme of the pages where people manage their account. It has [themes of its own](#account-themes).
+3. **Background.** The scene that comes with your sign-in theme, an image or a video. [More about backgrounds](#background).
+4. **Logo.** Shown above the sign-in form and on the account pages. Add a second one for dark mode if yours is hard to see on black.
+5. **Theme Colors.** The colour of buttons and links.
+6. **Live preview.** Follows what you are editing. Switch between computer, tablet and phone, light and dark.
+7. **Preview saved pages.** Opens the real pages.
 
 Press a section to open it, and save each section. Until then only the preview changes.
 
-## Themes {#themes}
+## Themes for the sign-in pages {#themes}
 
 A theme decides where the form stands, what is around it, and the fonts, corners and colours to start from. You can still change the fonts and colours afterwards.
 
@@ -46,6 +47,28 @@ Your logo, main colour and texts stay when you change the theme. Background, car
 Many themes have a scene of their own, drawn in your main colour. Your image stays saved, but such a theme starts with its scene. You can show the image again under **Background**.
 
 A few themes, such as **Cinema**, are always dark. They use your colours and logo for dark mode, so add a logo that can be seen on black.
+
+## Themes for the account pages {#account-themes}
+
+People manage their profile, password, sign-in methods, devices and apps on the [account pages](user-pages.md#account). A theme decides where the menu and the person's name stand, and how the page is laid out.
+
+<Where to="account-themes" again />
+
+![The theme gallery with drawings of the account pages in each theme](/images/en/account-themes.webp)
+
+1. **Account pages.** Next to it are the themes for the sign-in pages. The two are chosen separately.
+2. **In use.** The theme your account pages have now. It is **Classic** until you choose another.
+3. **Try it on my page.** Shows an account page with your logo and colours. Your users see nothing yet.
+
+<Where to="account-themes" again />
+
+![Trying a theme on the account pages with the project's own logo and colours](/images/en/account-theme-preview.webp)
+
+1. **Previous and next theme.** Compare them without going back.
+2. **Computer, tablet or phone, light or dark.**
+3. **Use this theme.** Your users see it as soon as you confirm.
+
+Your logo, colours and fonts stay as they are, and so do your sign-in pages. On a phone the menu folds away or moves to the bottom of the screen.
 
 ## An image or a video as background {#background}
 

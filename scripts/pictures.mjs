@@ -39,6 +39,7 @@ const signIn = async ({ page, go }, until, email = 'jamie@example.com') => {
 }
 // The button that tries one theme of the gallery, by its name: their order changes.
 const tryTheme = ({ main, t }, en, zh) => main.getByText(t(en, zh), { exact: true }).locator('xpath=following::button[1]')
+const accountPages = ({ main, t }) => main.getByRole('link', { name: t('Account pages', '账户页面'), exact: true })
 const wide = { context: { viewport: { width: 1400, height: 900 } } }
 
 export default {
@@ -144,9 +145,9 @@ export default {
   appearance: {
     path: '/admin/settings/appearance', ...wide, crop: async ({ main }) => ({ left: 257, right: 1400, top: 60, around: [main], space: 0 }),
     marks: ({ main, t }) => [
-      [main.getByRole('link', { name: t('Change theme', '更换主题'), exact: true }), 'right'],
-      [main.getByText(t('Logo', '徽标'), { exact: true }).first(), 'left'], [main.getByText(t('Theme Colors', '主题颜色'), { exact: true }).first(), 'left'],
+      [main.getByRole('heading', { name: t(/^Sign-in pages: /, /^登录页面：/) }), 'right'], [main.getByRole('heading', { name: t(/^Account pages: /, /^账户页面：/) }), 'right'],
       [main.locator('#background-images summary').first(), 'left'],
+      [main.getByText(t('Logo', '徽标'), { exact: true }).first(), 'left'], [main.getByText(t('Theme Colors', '主题颜色'), { exact: true }).first(), 'left'],
       main.getByText(t('Live preview', '即时预览'), { exact: true }).filter({ visible: true }).first(), [main.getByText(t('Preview saved pages', '预览已保存的页面')).filter({ visible: true }).first(), 'right'],
     ],
   },
@@ -155,12 +156,28 @@ export default {
     act: async ({ page, main, t }) => { await main.getByRole('button', { name: t('Professional', '商务'), exact: true }).click(); await page.waitForTimeout(400) },
     marks: ({ main, t }) => [
       [main.getByRole('button', { name: t('Professional', '商务'), exact: true }), 'top'], [main.getByText(t('In use', '使用中'), { exact: true }), 'right'],
-      [main.getByRole('button', { name: t('Try it on my page', '用我的登录页试看'), exact: true }).nth(0), 'right'],
+      [main.getByRole('button', { name: t('Try it on my page', '用我的页面试看'), exact: true }).nth(0), 'right'],
     ],
   },
   'theme-preview': {
     path: '/admin/settings/appearance/themes', ...wide, fixed: true, crop: async () => ({ left: 0, right: 1400, top: 0, bottom: 830, space: 0 }),
     act: async ({ page, main, t }) => { await tryTheme({ main, t }, 'Office', '写字楼').click(); await page.getByRole('button', { name: t('Use this theme', '使用此主题'), exact: true }).waitFor(); await page.waitForTimeout(1200) },
+    marks: ({ page, t }) => {
+      const button = (en, zh) => page.getByRole('dialog').getByRole('button', { name: t(en, zh) }).first()
+      return [[button('Previous theme', '上一个主题'), 'left'], [button(/^Computer|^Desktop/, /^桌面|^电脑/), 'left'], [button('Use this theme', '使用此主题'), 'bottom']]
+    },
+  },
+  'account-themes': {
+    path: '/admin/settings/appearance/themes', ...wide, crop: async ({ main }) => ({ left: 257, right: 1400, top: 60, around: [main], space: 0 }),
+    act: async ({ page, main, t }) => { await accountPages({ main, t }).click(); await page.waitForURL('**/account-themes'); await page.waitForTimeout(400) },
+    marks: ({ main, t }) => [
+      [accountPages({ main, t }), 'right'], [main.getByText(t('In use', '使用中'), { exact: true }), 'right'],
+      [main.getByRole('button', { name: t('Try it on my page', '用我的页面试看'), exact: true }).nth(0), 'right'],
+    ],
+  },
+  'account-theme-preview': {
+    path: '/admin/settings/appearance/account-themes', ...wide, fixed: true, crop: async () => ({ left: 0, right: 1400, top: 0, bottom: 830, space: 0 }),
+    act: async ({ page, main, t }) => { await tryTheme({ main, t }, 'Cover', '封面').click(); await page.getByRole('button', { name: t('Use this theme', '使用此主题'), exact: true }).waitFor(); await page.waitForTimeout(1200) },
     marks: ({ page, t }) => {
       const button = (en, zh) => page.getByRole('dialog').getByRole('button', { name: t(en, zh) }).first()
       return [[button('Previous theme', '上一个主题'), 'left'], [button(/^Computer|^Desktop/, /^桌面|^电脑/), 'left'], [button('Use this theme', '使用此主题'), 'bottom']]
