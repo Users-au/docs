@@ -87,15 +87,19 @@ export default {
     path: '/admin/settings/flow', fixed: true,
     act: async ({ page }) => {
       await page.locator('[data-manage-domains]').click()
-      await page.locator('[data-domain-search]').fill('orcagator.com')
-      await page.locator('[data-domain-row="orcagator.com"]').waitFor()
+      for (const [domain, action] of [['example.com', 'block'], ['team.example.com', 'allow']]) {
+        await page.locator('[data-domain-input]').fill(domain)
+        await page.locator('[data-domain-action]').selectOption(action)
+        await page.locator('[data-domain-add]').click()
+        await page.locator('[data-domain-row="' + domain + '"]').waitFor()
+      }
     },
     crop: async ({ panel }) => ({ around: [panel], space: 12 }),
     marks: ({ page }) => [
-      [page.locator('[data-domain-search]'), 'bottom'],
-      [page.locator('[data-domain-row="orcagator.com"] button'), 'left'],
-      [page.locator('[data-domain-new]'), 'corner'],
-      [page.locator('[data-domain-tab="project"]'), 'right'],
+      [page.locator('[data-domain-input]'), 'bottom'],
+      [page.locator('[data-domain-action]'), 'bottom'],
+      [page.locator('[data-domain-add]'), 'bottom'],
+      [page.locator('[data-domain-row="example.com"] button'), 'left'],
       [page.locator('[data-domain-apply]'), 'left'],
     ],
   },

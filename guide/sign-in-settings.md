@@ -22,7 +22,7 @@ Sign-in settings apply to the whole Users.au project. Test each enabled path wit
 6. **Codes by text message.** Lets people get the code of the second step [by text message](#text-codes).
 7. **Let new people create an account.** Turn it off when only invited people may come in.
 8. **Block disposable email signups.** Turn this on under **New people** to use the built-in list immediately after saving. No setup is needed.
-9. **Manage email domains.** Open the list to search it or make exceptions for this project.
+9. **Manage email domains.** Add or delete rules that apply only to this project.
 
 The page is arranged by the pages people see when they sign in. **Sign-in steps** at the top stays in view and updates as you change settings. Select a step, or **See the pages**, to open a drawing of each page, for a new browser, a usual browser or a new person. Nothing changes for users until you save; the save step tells you whether any active account would be locked out or must set something up first.
 
@@ -39,12 +39,12 @@ Users.au checks two public lists daily and keeps a separate list of reported dom
 
 <Where to="flow-domains" again />
 
-![Search the built-in list and manage project rules](/images/en/flow-domains.webp)
+![Manage this project’s email domain rules](/images/en/flow-domains.webp)
 
-1. **Search domains.** Check whether a domain appears in the built-in list. A new disposable domain may be missing.
-2. **Remove.** Allow this domain for this project. Updates keep the exception. Select **Restore** to undo it.
-3. **Add domain.** Enter a domain such as `example.com`, choose **Block** or **Allow**, then select **Add**.
-4. **Project rules.** Review your changes or select **Delete** to return a domain to the default rules. You can add up to 100 domains to each list. Rules include subdomains. Allow rules take priority.
+1. **Enter a domain** such as `example.com`. Only rules you add to this project appear here. The built-in list stays private.
+2. **Choose an action.** Select **Block** to restrict another domain or **Allow** to make an exception. Rules cover subdomains and allow rules take priority.
+3. **Add.** Add up to 100 domains for each action.
+4. **Delete.** Remove a project rule. Built-in protection and other applicable project rules still apply.
 5. **Done.** Return to the settings page, then save and confirm your sign-in rules. **Cancel** discards changes made in the dialog.
 
 ### See the pages before you save {#see-the-pages}
