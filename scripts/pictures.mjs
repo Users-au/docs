@@ -70,7 +70,7 @@ export default {
     ],
   },
   flow: {
-    path: '/admin/settings/flow', crop: async ({ main, t }) => ({ left: 257, right: 1180, top: 60, bottom: (await main.getByText(t('Let new people create an account', '允许新用户注册')).boundingBox()).y + 90, space: 0 }),
+    path: '/admin/settings/flow', crop: async ({ main, t }) => ({ left: 257, right: 1180, top: 60, bottom: await main.locator('[data-section="registration"]').evaluate(el => el.getBoundingClientRect().bottom + 12), space: 0 }),
     marks: ({ main, t }) => [
       [main.getByText(t('See the pages', '看页面')), 'left'],
       main.getByText(t('How people mainly sign in', '用户主要怎么登录')),
@@ -79,6 +79,7 @@ export default {
       [main.getByText(t('After the password, is another check needed?', '输对密码之后，还要再验证吗？')), 'right'],
       [main.getByText(t('Codes by text message', '短信验证码'), { exact: true }), 'right'],
       [main.getByText(t('Let new people create an account', '允许新用户注册')), 'right'],
+      [main.getByText(t('Block disposable email signups', '拦截临时邮箱注册'), { exact: true }), 'right'],
     ],
   },
   'flow-pages': {
