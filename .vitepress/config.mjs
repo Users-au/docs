@@ -197,6 +197,16 @@ export default defineConfig({
   lastUpdated: true,
   srcExclude: ['README.md'],
   sitemap: { hostname },
+  markdown: {
+    config(md) {
+      // Vue would fill in the {{…}} of `code` in a sentence, and show nothing. VitePress only prevents that in blocks.
+      const code = md.renderer.rules.code_inline
+      md.renderer.rules.code_inline = (tokens, index, ...rest) => {
+        tokens[index].attrSet('v-pre', '')
+        return code(tokens, index, ...rest)
+      }
+    },
+  },
   transformPageData(pageData) {
     pageSummaries.set(pagePath(pageData.relativePath), {
       title: pageData.title,
