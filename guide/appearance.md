@@ -49,7 +49,7 @@ A few themes, such as **Cinema**, are always dark. They use your colours and log
 
 ## An image or a video as background {#background}
 
-Every theme can show its own scene, your image or your video. In **Appearance**, open **Background**.
+New projects start without a background image. Every theme can show its own scene, your image or your video. In **Appearance**, open **Background**.
 
 <Where to="appearance" again />
 
