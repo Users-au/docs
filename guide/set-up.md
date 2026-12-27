@@ -8,11 +8,11 @@ Do these steps in order. Most projects are ready for a first test after step 4.
 
 ## 1. Create the project
 
-Open the [Users.au console](https://my.users.au/), create a project and open it. **Getting Started** lists the four steps to a working sign-in. A step is ticked by itself when it is really done.
+Open the [Users.au console](https://my.users.au/), create a project and open it. **Getting Started** lists the five steps to a working sign-in. A step is ticked by itself when it is really done.
 
 <Where to="getting-started" />
 
-![The Getting Started page with its four steps and what to add before going live](/images/en/getting-started.webp)
+![The Getting Started page with its five steps and what to add before going live](/images/en/getting-started.webp)
 
 1. A finished step shows what you have. Press it to change it.
 2. The next step is open and has a button. For your website or app, choose what you build with to read its guide. This step is finished when the first person signs in from there.
@@ -39,7 +39,7 @@ Add it under **Applications**, copy the settings, and hand them to your develope
 
 ## 5. Make it yours
 
-Add your [logo and colours](appearance.md), then your [own domain](custom-domain.md) if you want one. Choose the domain before many people use passkeys: a passkey belongs to the domain it was made on.
+Choose a [theme](appearance.md) for your sign-in pages and add your logo and colour, then your [own domain](custom-domain.md) if you want one. Choose the domain before many people use passkeys: a passkey belongs to the domain it was made on.
 
 ## 6. Add your team
 

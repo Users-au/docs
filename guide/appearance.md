@@ -12,14 +12,73 @@ description: "Brand the hosted Users.au sign-in and account pages, and set where
 
 ![Appearance with its sections on the left and a live preview on the right](/images/en/appearance.webp)
 
-1. **Logo.** Shown above the sign-in form. Add a second one for dark mode if yours is hard to see on black.
-2. **Theme Colors.** The colour of buttons and links.
-3. **Sign-in form layout.** Where the form stands: in the middle, or beside the image.
-4. **Background Image.** Upload a wide picture that also looks good cropped.
+1. **Theme.** The look the pages start from. Press **Change theme** to [see them all](#themes).
+2. **Logo.** Shown above the sign-in form. Add a second one for dark mode if yours is hard to see on black.
+3. **Theme Colors.** The colour of buttons and links.
+4. **Background.** The scene that comes with your theme, an image or a video. [More about backgrounds](#background).
 5. **Live preview.** Follows what you are editing. Switch between computer, tablet and phone, light and dark.
 6. **Preview saved pages.** Opens the real pages.
 
 Press a section to open it, and save each section. Until then only the preview changes.
+
+## Themes {#themes}
+
+A theme decides where the form stands, what is around it, and the fonts, corners and colours to start from. You can still change the fonts and colours afterwards.
+
+<Where to="themes" />
+
+![The theme gallery with drawings of the sign-in page in each theme](/images/en/themes.webp)
+
+1. **Filter.** For example only illustrated, dark or simple themes, or those made for your image.
+2. **In use.** The theme your pages have now.
+3. **Try it on my page.** Shows your own sign-in page in that theme, on a computer, tablet and phone. Your users see nothing yet.
+
+<Where to="themes" again />
+
+![Trying a theme on the project's own sign-in page](/images/en/theme-preview.webp)
+
+1. **Previous and next theme.** Compare them without going back.
+2. **Computer, tablet or phone, light or dark.**
+3. **Use this theme.** Your users see it as soon as you confirm.
+
+Your logo, main colour and texts stay when you change the theme. Background, card and field colours, fonts and shadows you changed go back to those of the new theme.
+
+Many themes have a scene of their own, drawn in your main colour. Your image stays saved, but such a theme starts with its scene. You can show the image again under **Background**.
+
+A few themes, such as **Cinema**, are always dark. They use your colours and logo for dark mode, so add a logo that can be seen on black.
+
+## An image or a video as background {#background}
+
+Every theme can show its own scene, your image or your video. In **Appearance**, open **Background**.
+
+<Where to="appearance" again />
+
+![The section Background with Video chosen, and the preview on the right](/images/en/background.webp)
+
+1. **From the theme**, **Image** or **Video.** With **Image** or **Video**, the image itself is chosen in **Background Image** just below.
+2. **Web address of the video.** The address of an MP4 or WebM file, starting with `https`. Put the file on your own website or storage. The address of a YouTube or Vimeo page does not work.
+
+The video plays without sound, again and again, and has a button to stop it. Keep it short and under about 10 MB.
+
+Choose an image as well. People see it until the video starts, on phones that save power, when their device asks for less motion, and when the video cannot be played.
+
+Themes with the form beside the scene show only the form on a phone. The video is not loaded there.
+
+## Words and a drawing beside the form {#beside-the-form}
+
+Themes where the form stands on one side, such as **Colour panel**, **Mosaic**, **Magazine** and **Postcard**, have room for a message. In **Appearance**, open **Beside the form**.
+
+<Where to="appearance" again />
+
+![The section Beside the form with the words on the left and the preview on the right](/images/en/beside-the-form.webp)
+
+1. **Language.** Write the words once for each language you need. For a language you leave empty, people see the words in your default language.
+2. **Heading** and **Text.** Plain text. In the theme **Colour panel** your project name stands there until you write a heading.
+3. **Drawing.** Only in the theme **Colour panel**: rings, waves or orbits that move slowly, or rings that stand still. They also stand still for people who asked their device for less motion.
+
+For an animation of your own, choose **Image** under **Background** and enter the web address of an animated SVG in **Background Image**. It plays as a picture: scripts inside it do not run, so animate it with CSS or SMIL.
+
+On a phone the words are hidden, except in the theme **Postcard**.
 
 ## Return addresses {#return-addresses}
 
