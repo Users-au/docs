@@ -40,6 +40,7 @@ const from = (name, ...more) => ({ ...routes[name], route: name, steps: [...rout
 export const where = {
   ...Object.fromEntries(Object.entries(routes).map(([name, found]) => [name, { ...found, route: name }])),
   // A few steps further than the menus, in words
+  'flow-domains': from('flow', say('Under **New people**, select **Manage email domains**.', '在**新用户**下点**管理邮箱域名**。')),
   'flow-pages': from('flow', say('At the top of the page, press **See the pages**.', '在页面顶部点**看页面**。')),
   'account-themes': from('themes', say('At the top of the page, press **Account pages**.', '在页面上方点**账户页面**。')),
   provider: from('flow', say('In the row of the provider, press **Set up**. For a new one, press **Add or set up third-party providers** first.', '在该服务那一行点**设置**。要新增，先点**添加或设置第三方登录**。')),

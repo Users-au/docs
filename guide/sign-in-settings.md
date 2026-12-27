@@ -21,7 +21,8 @@ Sign-in settings apply to the whole Users.au project. Test each enabled path wit
 5. **After the password, is another check needed?** An email code or an authenticator app protects people whose password was stolen.
 6. **Codes by text message.** Lets people get the code of the second step [by text message](#text-codes).
 7. **Let new people create an account.** Turn it off when only invited people may come in.
-8. **Block disposable email signups.** Turn this on under **New people**, then save and confirm the change.
+8. **Block disposable email signups.** Turn this on under **New people** to use the built-in list immediately after saving. No setup is needed.
+9. **Manage email domains.** Open the list to search it or make exceptions for this project.
 
 The page is arranged by the pages people see when they sign in. **Sign-in steps** at the top stays in view and updates as you change settings. Select a step, or **See the pages**, to open a drawing of each page, for a new browser, a usual browser or a new person. Nothing changes for users until you save; the save step tells you whether any active account would be locked out or must set something up first.
 
@@ -32,7 +33,19 @@ The page is arranged by the pages people see when they sign in. **Sign-in steps*
 | After the password, is another check needed? | **No**: the password is enough. **New browsers need an email code** (recommended, the default): the browser is then remembered for 30 days and asked again after a password change. **An email code every time**. **An authenticator app or passkey every time**, or passkey only: email-code sign-in is turned off, and people who have neither set one up at their next sign-in. The page shows how many active accounts still have to. |
 | New people | Whether new people can create an account. A new account is created only after the code sent to its email address is entered. |
 
-If people keep creating accounts with temporary inboxes, turn on **Block disposable email signups**. It is off by default. Users.au checks the domain and its parent domains against a local list when someone signs up with a password, an email code or a social account. A listed address can still sign in to an existing account. New users need another email address. The list cannot catch every new domain.
+### Manage email domains {#signup-domains}
+
+Users.au checks two public lists daily and keeps a separate list of reported domains. If an update fails, the last good list stays in use. Registration protection is off by default. When enabled, it checks the domain locally for password, email code and social signups. List providers never receive signup addresses. Existing users can still sign in.
+
+<Where to="flow-domains" again />
+
+![Search the built-in list and manage project rules](/images/en/flow-domains.webp)
+
+1. **Search domains.** Check whether a domain appears in the built-in list. A new disposable domain may be missing.
+2. **Remove.** Allow this domain for this project. Updates keep the exception. Select **Restore** to undo it.
+3. **Add domain.** Enter a domain such as `example.com`, choose **Block** or **Allow**, then select **Add**.
+4. **Project rules.** Review your changes or select **Delete** to return a domain to the default rules. You can add up to 100 domains to each list. Rules include subdomains. Allow rules take priority.
+5. **Done.** Return to the settings page, then save and confirm your sign-in rules. **Cancel** discards changes made in the dialog.
 
 ### See the pages before you save {#see-the-pages}
 

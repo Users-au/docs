@@ -80,6 +80,23 @@ export default {
       [main.getByText(t('Codes by text message', '短信验证码'), { exact: true }), 'right'],
       [main.getByText(t('Let new people create an account', '允许新用户注册')), 'right'],
       [main.getByText(t('Block disposable email signups', '拦截临时邮箱注册'), { exact: true }), 'right'],
+      [main.locator('[data-manage-domains]'), 'right'],
+    ],
+  },
+  'flow-domains': {
+    path: '/admin/settings/flow', fixed: true,
+    act: async ({ page }) => {
+      await page.locator('[data-manage-domains]').click()
+      await page.locator('[data-domain-search]').fill('orcagator.com')
+      await page.locator('[data-domain-row="orcagator.com"]').waitFor()
+    },
+    crop: async ({ panel }) => ({ around: [panel], space: 12 }),
+    marks: ({ page }) => [
+      [page.locator('[data-domain-search]'), 'bottom'],
+      [page.locator('[data-domain-row="orcagator.com"] button'), 'left'],
+      [page.locator('[data-domain-new]'), 'corner'],
+      [page.locator('[data-domain-tab="project"]'), 'right'],
+      [page.locator('[data-domain-apply]'), 'left'],
     ],
   },
   'flow-pages': {
