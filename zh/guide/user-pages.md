@@ -45,7 +45,7 @@ description: "Users.au 项目的用户看到的登录、注册、验证码和账
 
 ## 用户自己的账户 {#account}
 
-每个人管理自己的账户，不需要你帮忙改密码。
+每个人管理自己的账户，不需要你帮忙改密码。图中是 **经典** 主题；换成[其他主题](appearance.md#account-themes)后，内容相同，位置不同。
 
 <Where to="account" />
 

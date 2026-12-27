@@ -45,7 +45,7 @@ These pages carry your logo and colours. You don't build them, and they work on 
 
 ## Their account {#account}
 
-Each person manages their own account. You don't have to change a password for anyone.
+Each person manages their own account. You don't have to change a password for anyone. The pictures show the theme **Classic**; with [another theme](appearance.md#account-themes) the same things stand in other places.
 
 <Where to="account" />
 
