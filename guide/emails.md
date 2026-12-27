@@ -45,6 +45,7 @@ To go back, press **⋯** and **Use the standard text**.
 | `# Welcome` | A heading |
 | `- first` | A list |
 | `[Reset password]({{link}})` on a line of its own | A button |
+| `{{code}}` on a line of its own | The code, large |
 | `[Help](https://www.example.com/help)` | A link |
 
 - Links can lead to your website, your own sign-in domain, or an email address. Enter your website under [Website and return addresses](appearance.md) first.
