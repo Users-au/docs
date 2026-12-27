@@ -46,9 +46,9 @@ To go back, press **⋯** and **Use the standard text**.
 | `- first` | A list |
 | `[Reset password]({{link}})` on a line of its own | A button |
 | `{{code}}` on a line of its own | The code, large |
-| `[Help](https://www.example.com/help)` | A link |
+| `[Ask us](mailto:help@example.com)` | A link to your mailbox |
 
-- Links can lead to your website, your own sign-in domain, or an email address. Enter your website under [Website and return addresses](appearance.md) first.
+- Links can lead to your sign-in page or an email address. Links to a website, your own included, are not accepted: these emails come from Users.au. The logo leads to your sign-in page.
 - HTML is not used; it would appear as text.
 - When a value is not known, such as the place of a sign-in or a first name, its whole line is left out. **Greeting** always fits: “Hi Alex,” or “Hi there,”.
 
