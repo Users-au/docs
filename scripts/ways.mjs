@@ -1,9 +1,10 @@
 // One picture for each way through the menus: every step is pressed, and the last must open the right page.
 import { routes, start } from '../.vitepress/where.mjs'
 
-// The menu stands on the left of every page of the project admin. Cards are on the page Settings.
+// The menu stands on the left of every page of the project admin. Cards are on the page Settings;
+// a button that leads to another page counts as one.
 const target = ({ page, main, t }, { on, label }) => (on === 'card'
-  ? main.getByRole('link').filter({ has: page.getByText(t(...label), { exact: true }) })
+  ? main.getByRole('link').filter({ has: page.getByText(t(...label), { exact: true }) }).or(main.getByRole('link', { name: t(...label), exact: true }))
   : page.getByRole('link', { name: t(...label), exact: true })).first()
 
 export default Object.fromEntries(Object.entries(routes).map(([name, { path, steps }]) => [`to-${name}`, {

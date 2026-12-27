@@ -142,10 +142,55 @@ export default {
   appearance: {
     path: '/admin/settings/appearance', ...wide, crop: async ({ main }) => ({ left: 257, right: 1400, top: 60, around: [main], space: 0 }),
     marks: ({ main, t }) => [
+      [main.getByRole('link', { name: t('Change theme', '更换主题'), exact: true }), 'right'],
       [main.getByText(t('Logo', '徽标'), { exact: true }).first(), 'left'], [main.getByText(t('Theme Colors', '主题颜色'), { exact: true }).first(), 'left'],
-      [main.getByText(t('Sign-in form layout', '登录表单布局'), { exact: true }).first(), 'left'], [main.getByText(t('Background Image', '背景图片'), { exact: true }).first(), 'left'],
+      [main.locator('#background-images summary').first(), 'left'],
       main.getByText(t('Live preview', '即时预览'), { exact: true }).filter({ visible: true }).first(), [main.getByText(t('Preview saved pages', '预览已保存的页面')).filter({ visible: true }).first(), 'right'],
     ],
+  },
+  themes: {
+    path: '/admin/settings/appearance/themes', ...wide, crop: async ({ main }) => ({ left: 257, right: 1400, top: 60, around: [main], space: 0 }),
+    marks: ({ main, t }) => [
+      [main.getByRole('button', { name: t('Simple', '简洁'), exact: true }), 'right'], [main.getByText(t('In use', '使用中'), { exact: true }), 'right'],
+      [main.getByRole('button', { name: t('Try it on my page', '用我的登录页试看'), exact: true }).nth(0), 'right'],
+    ],
+  },
+  'theme-preview': {
+    path: '/admin/settings/appearance/themes', ...wide, fixed: true, crop: async () => ({ left: 0, right: 1400, top: 0, bottom: 830, space: 0 }),
+    act: async ({ page, main, t }) => { await main.getByRole('button', { name: t('Try it on my page', '用我的登录页试看'), exact: true }).nth(8).click(); await page.getByRole('button', { name: t('Use this theme', '使用此主题'), exact: true }).waitFor(); await page.waitForTimeout(1200) },
+    marks: ({ page, t }) => {
+      const button = (en, zh) => page.getByRole('dialog').getByRole('button', { name: t(en, zh) }).first()
+      return [[button('Previous theme', '上一个主题'), 'left'], [button(/^Computer|^Desktop/, /^桌面|^电脑/), 'left'], [button('Use this theme', '使用此主题'), 'bottom']]
+    },
+  },
+  background: {
+    path: '/admin/settings/appearance', ...wide, crop: async ({ page }) => { const { y } = await page.locator('#background-images').boundingBox(); const video = await page.locator('#login_video_url').boundingBox(); return { left: 257, right: 1400, top: Math.max(60, y - 24), bottom: video.y + video.height + 76, space: 0 } },
+    act: async ({ page, main, t }) => {
+      // The video never answers: the preview keeps showing the image, as it does while a video loads.
+      await page.route('https://harbour.example/**', () => {})
+      await main.locator('#background-images summary').first().click()
+      await main.locator('input[name=login_background][value=video]').check()
+      await main.locator('#login_video_url').fill('https://harbour.example/media/morning.mp4')
+      await page.waitForTimeout(800)
+    },
+    marks: ({ page, main, t }) => [[main.getByText(t('From the theme', '主题自带'), { exact: true }), 'right'], [page.locator('label[for=login_video_url]'), 'right']],
+  },
+  'beside-the-form': {
+    path: '/admin/settings/appearance/themes', ...wide, crop: async ({ page }) => { const { y, height } = await page.locator('#login-panel').boundingBox(); return { left: 257, right: 1400, top: Math.max(60, y - 24), bottom: y + height + 16, space: 0 } },
+    act: async ({ page, main, t, go }) => {
+      await main.getByRole('button', { name: t('Try it on my page', '用我的登录页试看'), exact: true }).nth(8).click()
+      const use = page.getByRole('button', { name: t('Use this theme', '使用此主题'), exact: true })
+      await use.click()
+      await page.getByText(t('Use “Colour panel”?', '使用“主色面板”？'), { exact: true }).waitFor()
+      await use.last().click()
+      await page.getByText(t('Your sign-in pages now use “Colour panel”.', '登录页已换成“主色面板”。')).first().waitFor()
+      await go('/admin/settings/appearance')
+      await page.locator('#login-panel summary').click()
+      await page.locator('#panel_heading').fill(t('Every boat, one harbour', '所有船只，同一个港湾'))
+      await page.locator('#panel_text').fill(t('Bookings, crews and invoices in one place.', '预订、船员和账单，都在一个地方。'))
+      await page.waitForTimeout(800)
+    },
+    marks: ({ page }) => [[page.locator('label[for=panel_locale]'), 'right'], [page.locator('label[for=panel_heading]'), 'right'], [page.locator('label[for=panel_motion]'), 'right']],
   },
   addresses: {
     path: '/admin/settings/integration', act: async ({ main }) => { await main.locator('summary').click() }, crop: rest,

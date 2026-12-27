@@ -20,6 +20,7 @@ export const routes = {
   activity: route('/admin/activity', menu('Sign-in activity', '登录记录')),
   flow: route('/admin/settings/flow', menu('Sign-in', '登录方式')),
   appearance: route('/admin/settings/appearance', menu('Appearance', '外观')),
+  themes: route('/admin/settings/appearance/themes', menu('Appearance', '外观'), card('Change theme', '更换主题')),
   apps: route('/admin/settings/oauth', menu('Applications', '应用')),
   general: setting('/admin/settings/general', 'Project details', '项目基本信息'),
   profile: setting('/admin/settings/profile', 'Profile fields', '资料收集'),
