@@ -20,7 +20,7 @@ Your own Users.au account and the list of your projects. Open [my.users.au](http
 
 Each project has its own admin, users, sign-in pages and settings. The menu is on the left. On a phone, open it with the menu button at the top.
 
-![The project admin with its menu on the left: project name at the top, seven pages below it, then Settings and the sign-in page preview at the bottom](/images/en/admin-map.webp)
+![The project admin with its menu on the left: project name at the top, seven pages below it, then Settings and Test sign-in flow at the bottom](/images/en/admin-map.webp)
 
 1. **Switch Project.** Opens another of your projects.
 2. **Users.** The people who sign in. **Sign-in activity** below it shows when they did.
@@ -28,7 +28,7 @@ Each project has its own admin, users, sign-in pages and settings. The menu is o
 4. **Appearance.** Your logo, colours and pictures.
 5. **Applications.** The websites and apps that use this sign-in.
 6. **Settings.** What you set once: project details, profile fields, domain, bot protection, team and billing.
-7. **Preview sign-in page.** Opens the real sign-in page of the project.
+7. **Test sign-in flow.** Opens the real sign-in page of the project in a new tab, so you can try signing in. You stay signed in to the project admin.
 
 | I want to… | Menu | Guide |
 | --- | --- | --- |

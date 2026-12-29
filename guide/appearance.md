@@ -18,7 +18,7 @@ description: "Brand the hosted Users.au sign-in and account pages, and set where
 4. **Logo.** Shown above the sign-in form and on the account pages. Add a second one for dark mode if yours is hard to see on black.
 5. **Theme Colors.** The colour of buttons and links.
 6. **Live preview.** Follows what you are editing. Switch between computer, tablet and phone, light and dark.
-7. **Preview saved pages.** Opens the real pages.
+7. **Test sign-in flow.** Opens your real sign-in page in a new tab, with the saved settings. You stay signed in to the project admin; a user signed in to this project in the same browser is signed out.
 
 Press a section to open it, and save each section. Until then only the preview changes.
 
