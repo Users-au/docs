@@ -60,7 +60,7 @@ export const where = {
   invite: from('team', say('Next to **Team Members**, press **Add**.', '在**团队成员**旁边点**添加**。')),
   delete: from('general', say('Scroll to the bottom of the page.', '滑到页面最下面。')),
   // Parts without a picture of their menus
-  'sign-in': { place: 'pages', steps: [say('Your user presses **Sign in** on your website or in your app.', '用户在你的网站或 App 里点**登录**。'), say('To look at it yourself, press **Preview sign-in page** at the bottom of the menu in the project admin.', '你自己想看时，在项目后台菜单最下面点**预览登录页面**。')] },
+  'sign-in': { place: 'pages', steps: [say('Your user presses **Sign in** on your website or in your app.', '用户在你的网站或 App 里点**登录**。'), say('To look at it yourself, press **Test sign-in flow** at the bottom of the menu in the project admin.', '你自己想看时，在项目后台菜单最下面点**体验登录流程**。')] },
   account: { place: 'pages', steps: [say('Your user opens the address of your project while signed in, for example from an **Account** link in your app.', '用户登录后打开你项目的登录地址，例如从你应用里的**账户**链接进入。')] },
   projects: { place: 'console', steps: [say('Open **my.users.au** and sign in.', '打开 **my.users.au** 并登录。'), say('Choose the project from the list.', '在项目列表里选择项目。')] },
 }

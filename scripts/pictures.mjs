@@ -48,7 +48,7 @@ export default {
     path: '/admin/dashboard', context: { viewport: { width: 1100, height: 720 } }, fixed: true, crop: async () => ({ left: 0, right: 900, top: 0, bottom: 720, space: 0 }),
     marks: ({ page, t }) => [
       [page.getByText(t('Switch Project', '切换项目')).first(), 'right'],
-      ...[['Users', '用户'], ['Sign-in', '登录方式'], ['Appearance', '外观'], ['Applications', '应用'], ['Settings', '设置'], ['Preview sign-in page', '预览登录页面']].map(name => [page.getByRole('link', { name: t(...name), exact: true }).first(), 'right']),
+      ...[['Users', '用户'], ['Sign-in', '登录方式'], ['Appearance', '外观'], ['Applications', '应用'], ['Settings', '设置'], ['Test sign-in flow', '体验登录流程']].map(name => [page.getByRole('link', { name: t(...name), exact: true }).first(), 'right']),
     ],
   },
   overview: {
@@ -170,7 +170,7 @@ export default {
       [main.getByRole('heading', { name: t(/^Sign-in pages: /, /^登录页面：/) }), 'right'], [main.getByRole('heading', { name: t(/^Account pages: /, /^账户页面：/) }), 'right'],
       [main.locator('#background-images summary').first(), 'left'],
       [main.getByText(t('Logo', '徽标'), { exact: true }).first(), 'left'], [main.getByText(t('Theme Colors', '主题颜色'), { exact: true }).first(), 'left'],
-      main.getByText(t('Live preview', '即时预览'), { exact: true }).filter({ visible: true }).first(), [main.getByText(t('Preview saved pages', '预览已保存的页面')).filter({ visible: true }).first(), 'right'],
+      main.getByText(t('Live preview', '即时预览'), { exact: true }).filter({ visible: true }).first(), [main.getByText(t('Test sign-in flow', '体验登录流程')).filter({ visible: true }).first(), 'right'],
     ],
   },
   themes: {
