@@ -50,7 +50,7 @@ To go back, press **⋯** and **Use the standard text**.
 
 - Links can lead to your sign-in page or an email address. Links to a website, your own included, are not accepted: these emails come from Users.au. The logo leads to your sign-in page.
 - HTML is not used; it would appear as text.
-- When a value is not known, such as the place of a sign-in or a first name, its whole line is left out. **Greeting** always fits: “Hi Alex,” or “Hi there,”.
+- When a value is not known, such as the place of a sign-in or a first name, its whole line is left out. **Greeting** always fits: “Hi Alex,” or “Hi there,”. The standard text has no greeting when the first name is not known.
 
 ## Which language is used {#language}
 
