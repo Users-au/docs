@@ -37,6 +37,12 @@ To go back, press **⋯** and **Use the standard text**.
 | Passkey added, passkey removed | A user changed their passkeys | |
 | Two-factor authentication on, off | A user turned it on or off | |
 
+## Turn an email off {#switch}
+
+**New sign-in** has a switch in the list of emails. Turn it off if your users should not get an email for each new device or place. The sign-in still shows under **Sign-in activity**.
+
+All other emails always go out. Your users need the codes and links to get in, and the emails about passwords, passkeys and two-factor authentication tell them when somebody else changed their account.
+
 ## Format {#format}
 
 | Write | To get |
